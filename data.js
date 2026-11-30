@@ -336,7 +336,7 @@ const latestUpdates = [
     {
         date: "2026-12-01",
         content: "免費好用區全新上線：「小櫻劇場工作日常」3D 劇場裝台模擬器登場！免安裝、開網頁就能陪小櫻卸貨、搬航空箱與點交燈具，支援賽璐璐動漫風與柔和公仔風切換 <a href='./game/index.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('sakura_theater_game_TickerPlay', 'TickerPlay')\">點此立即遊玩</a>！",
-        content_en: "New in Free Tools: 'Sakura's Theater Life' 3D Theater Load-In Simulator is now live! Play directly in your browser—unload flight cases, unpack lighting gear with Sakura & Shota <a href='./game/index.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('sakura_theater_game_TickerPlay', 'TickerPlay')">Play Now</a>!"
+        content_en: "New in Free Tools: 'Sakura's Theater Life' 3D Theater Load-In Simulator is now live! Play directly in your browser—unload flight cases, unpack lighting gear with Sakura & Shota <a href='./game/index.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('sakura_theater_game_TickerPlay', 'TickerPlay')\">Play Now</a>!"
     },
     {
         date: "2026-11-22",
