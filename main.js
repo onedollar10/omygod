@@ -67,6 +67,15 @@ function renderFreeTools() {
         const btnText = currentLang === "en" ? translations.en[btnKey] : translations.zh[btnKey];
         const manualBtnText = currentLang === "en" ? translations.en.manual_btn : translations.zh.manual_btn;
         const manualUrl = currentLang === "en" ? (item.manual_en || item.manual) : item.manual;
+        const shortsLabel = currentLang === "en" ? "🎬 YouTube Shorts Episodes" : "🎬 小櫻劇場 Shorts 集數";
+        const shortsHtml = item.shorts_episodes && item.shorts_episodes.length
+            ? `<div class="shorts-section">
+                    <div class="shorts-label">${shortsLabel}</div>
+                    <div class="ep-grid">
+                        ${item.shorts_episodes.map(s => `<a href="${s.url}" class="ep-btn" target="_blank" rel="noopener noreferrer" title="${s.title}" onclick="trackClick('${item.id}_${s.ep}', 'ShortsClick')">${s.ep}</a>`).join("")}
+                    </div>
+               </div>`
+            : "";
 
         return `
             <div class="card" id="${item.id}">
@@ -78,6 +87,7 @@ function renderFreeTools() {
                 </ul>
                 ${item.url ? `<a href="${item.url}" class="btn" target="_blank" style="margin-right:8px" onclick="trackClick('${item.id}_${item.btn_key || "link"}', 'FreeToolClick')">${btnText}</a>` : ""}
                 ${manualUrl ? `<a href="${manualUrl}" class="btn" style="margin-top:10px; background:linear-gradient(45deg, #7bdcff, #568fff); color:#051427;" target="_blank" onclick="trackClick('${item.id}_Manual', 'ManualView')">${manualBtnText}</a>` : ""}
+                ${shortsHtml}
             </div>
         `;
     }).join("");

@@ -266,6 +266,22 @@ const freeTools = [
             "🎮 Instant Browser Play: Built with 3D Three.js engine — opens directly in a dedicated window with zero installation",
             "📦 Authentic Load-In Workflow: Unload flight cases, unpack moving heads & DMX cables with voice radio guidance",
             "🎨 Dual Render Styles: Switch between Anime Cel-Shaded and Soft Figure styles with 360° camera inspection"
+        ],
+        shorts_episodes: [
+            { ep: "EP01", url: "https://www.youtube.com/shorts/WuSlV8SQcHU", title: "EP01 電腦燈混色原理？前輩破防怒吼：是綠色啊！" },
+            { ep: "EP02", url: "https://www.youtube.com/shorts/7JujQnRuL3A", title: "EP02 劇場有鬼？鬼怪要打什麼光？" },
+            { ep: "EP03", url: "https://www.youtube.com/shorts/jvQCny_PuaA", title: "EP03 貼馬克地貼用什麼顏色？" },
+            { ep: "EP04", url: "https://www.youtube.com/shorts/zFM97iR7qEI", title: "EP04 燈光師被前女友劈腿？什麼是原諒的顏色？" },
+            { ep: "EP05", url: "https://www.youtube.com/shorts/36fhynQhcEY", title: "EP05 燈光師最怕聽到的色號！Lee 124 到底是什麼顏色？" },
+            { ep: "EP06", url: "https://www.youtube.com/shorts/_3UzOUaAZFs", title: "EP06 把追蹤燈打到我臉上？" },
+            { ep: "EP07", url: "https://www.youtube.com/shorts/8pxs-A4eV_c", title: "EP07 叫學妹幫桌子貼馬克？" },
+            { ep: "EP08", url: "https://www.youtube.com/shorts/kuywpJ75Bdo", title: "EP08 劇場燈桿暴跌！跟我的股票一樣不要再跌啦！" },
+            { ep: "EP09", url: "https://www.youtube.com/shorts/0qdSx4WqKzw", title: "EP09 桿子3號跟5號暴跌！跟我的股票一樣阿阿阿" },
+            { ep: "EP10", url: "https://www.youtube.com/shorts/cd5jCdxjyu0", title: "EP10 6 Port 75號 = Dimmer 2635！跟今天大盤一樣阿阿阿" },
+            { ep: "EP11", url: "https://www.youtube.com/shorts/t31KFaTC2nk", title: "EP11 說好的特殊景呢？！立起來瞬間學長當場破防崩潰...是綠幕啊！" },
+            { ep: "EP12", url: "https://www.youtube.com/shorts/LjZuhmX4WDg", title: "EP12 Apex 控台當機整片變綠！" },
+            { ep: "EP13", url: "https://www.youtube.com/shorts/LG0456irHB8", title: "EP13 條燈梯居然沒電升不上去！" },
+            { ep: "EP14", url: "https://www.youtube.com/shorts/wVOwWELLzs8", title: "EP14 控台上面綠色數字是幹什麼的？" }
         ]
     },
     {
