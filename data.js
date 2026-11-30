@@ -248,6 +248,27 @@ const apps = [
 
 const freeTools = [
     {
+        id: "sakura_theater_game",
+        name: "小櫻劇場工作日常",
+        name_en: "Sakura's Theater Life (3D Simulator)",
+        tagline: "3D 劇場裝台模擬器 · 瀏覽器免安裝直接開玩",
+        tagline_en: "3D Theater Load-In Simulator · Play Directly in Your Browser",
+        description: "跟著燈光新人小櫻與翔太前輩一起體驗劇場日常！從卸貨口降下貨車尾門、搬推航空箱、開箱清點電腦搖頭燈與 DMX 線材，到進劇場裝台與調燈，點擊即可開啟新視窗直接遊玩！",
+        description_en: "Join lighting rookie Sakura and senior director Shota in daily theater load-in! Lower the truck liftgate, move flight cases, unpack moving heads and DMX cables, and explore the 3D stage directly in a new browser window!",
+        url: "./game/index.html",
+        btn_key: "btn_play_now",
+        features: [
+            "🎮 免安裝即開即玩：純網頁 3D Three.js 引擎打造，點擊立即開啟獨立遊戲視窗",
+            "📦 劇場裝台實境體驗：卸貨、推箱、開箱清點燈具與線材，搭配角色語音對講機互動",
+            "🎨 雙渲染風格切換：支援賽璐璐動漫風與柔和公仔風，滑鼠 360° 自由旋轉檢視燈具細節"
+        ],
+        features_en: [
+            "🎮 Instant Browser Play: Built with 3D Three.js engine — opens directly in a dedicated window with zero installation",
+            "📦 Authentic Load-In Workflow: Unload flight cases, unpack moving heads & DMX cables with voice radio guidance",
+            "🎨 Dual Render Styles: Switch between Anime Cel-Shaded and Soft Figure styles with 360° camera inspection"
+        ]
+    },
+    {
         id: "pdf_calculator",
         name: "PDF 計算機",
         name_en: "PDF Calculator",
@@ -312,6 +333,11 @@ const freeTools = [
 ];
 
 const latestUpdates = [
+    {
+        date: "2026-12-01",
+        content: "免費好用區全新上線：「小櫻劇場工作日常」3D 劇場裝台模擬器登場！免安裝、開網頁就能陪小櫻卸貨、搬航空箱與點交燈具，支援賽璐璐動漫風與柔和公仔風切換 <a href='./game/index.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('sakura_theater_game_TickerPlay', 'TickerPlay')\">點此立即遊玩</a>！",
+        content_en: "New in Free Tools: 'Sakura's Theater Life' 3D Theater Load-In Simulator is now live! Play directly in your browser—unload flight cases, unpack lighting gear with Sakura & Shota <a href='./game/index.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('sakura_theater_game_TickerPlay', 'TickerPlay')">Play Now</a>!"
+    },
     {
         date: "2026-11-22",
         content: "免費好用區重磅更新：全新上架「LightNet Tester 燈光網路測試器」（一鍵線路健檢、sACN/Art-Net 4 實測與區網掃描）<a href='https://drive.google.com/file/d/1bzzeeY8qM57DD8HNVC-wSdDICc8MNhWS/view?usp=sharing' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('lightnet_tester_TickerDownload', 'TickerDownload')\">點此免費下載</a>，以及「螢幕 RTSP / NDI 串流工具」升級支援 NDI 區網廣播與硬體加速編碼 <a href='https://drive.google.com/file/d/1ogYynkXlvQdouko_J0Tt317vr9CHQzJQ/view?usp=sharing' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('rtsp_tool_TickerDownload', 'TickerDownload')\">點此下載新版</a>！",

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>小櫻劇場生活 — 3D 劇場裝台模擬器</title>
+    <script type="module" crossorigin src="./assets/index-qhkkS6cS.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C1dbb63c.css">
+  </head>
+  <body>
+    <canvas id="app-canvas" data-testid="game-canvas"></canvas>
+
+    <!-- 動態 UI 掛載根節點（M4 啟動新版引擎前可清空 #legacy-prototype-hud） -->
+    <div id="ui-root">
+      <div id="legacy-prototype-hud">
+        <!-- 左上角標題與目前任務清單（既有原型相容層） -->
+        <div class="hud-header">
+          <div class="badge">STAGE 01 · LOADING DOCK DEMO</div>
+          <h1>🌸 小櫻劇場大進館：卸貨口試玩</h1>
+          <div class="task-card">
+            <div class="task-item" id="task-1">
+              <span class="dot">○</span>
+              <span>1. 走到右側黃色按鈕，按 <b>E</b> 降下貨車液壓尾門</span>
+            </div>
+            <div class="task-item" id="task-2">
+              <span class="dot">○</span>
+              <span>2. 搬下疊箱並將 4 個航空箱平鋪至發光整理格 (<b id="placed-count">0/4</b>)</span>
+            </div>
+            <div class="task-item" id="task-3">
+              <span class="dot">○</span>
+              <span>3. 打開所有航空箱，清點燈具與線材 (<b id="unpacked-count">0/4</b>)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中央下方動態互動提示膠囊 -->
+        <div class="interact-prompt hidden" id="interact-prompt">
+          <span class="key-cap">E</span>
+          <span id="interact-text">互動</span>
+        </div>
+
+        <!-- 左下角翔太前輩對講機語音彈窗 -->
+        <div class="radio-box">
+          <div class="radio-header">
+            <span class="radio-led"></span>
+            <span>對講機 CH-1 ｜ 翔太前輩 (燈光總監)</span>
+          </div>
+          <p id="radio-msg">「小櫻！器材貨車剛停好在卸貨口了，先去按右邊的按鈕把液壓尾門降下來吧！」</p>
+        </div>
+
+        <!-- 右上角精簡操作與風格切換面板 -->
+        <aside class="control-panel">
+          <div class="panel-section">
+            <div class="section-title">操作方式 (Controls)</div>
+            <div class="help-lines">
+              <div><kbd>W A S D</kbd> / 方向鍵：移動小櫻</div>
+              <div><kbd>Shift</kbd>：元氣小跑</div>
+              <div><kbd>E</kbd> / <kbd>空白鍵</kbd>：開門 / 搬推箱 / 開箱</div>
+              <div>滑鼠左鍵拖曳：旋轉視角 ｜ 滾輪：拉近看燈具</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-title">小櫻渲染風格</div>
+            <div class="btn-grid">
+              <button class="ctrl-btn active" data-style="toon">賽璐璐動漫風</button>
+              <button class="ctrl-btn" data-style="pbr">柔和公仔風</button>
+            </div>
+          </div>
+
+          <div class="panel-section toggles">
+            <label class="toggle-row">
+              <span>動漫線稿描邊</span>
+              <input type="checkbox" id="toggle-outline" checked />
+            </label>
+            <button class="ctrl-btn reset-btn" id="btn-reset">🔄 重新整理本關箱子</button>
+          </div>
+        </aside>
+
+        <!-- 過關慶祝橫幅 -->
+        <div class="clear-banner hidden" id="clear-banner">
+          <div class="clear-inner">
+            <div class="clear-badge">STAGE 01 CLEAR!</div>
+            <h2>🎉 卸貨與開箱驗收完成！</h2>
+            <p>電腦搖頭燈、聚光燈、LED 染色燈、C-Clamp 掛勾與 DMX 線材全數點交完畢！<br/>你可以用滑鼠拉近 360° 細看開箱後的發光燈具，下一步就能推進貨梯上主舞台囉！</p>
+            <button class="ctrl-btn active" id="btn-continue">太棒了！自由參觀燈具</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
