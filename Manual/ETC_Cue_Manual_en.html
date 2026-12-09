@@ -370,6 +370,8 @@
                     <li><a href="#project">Project Management</a></li>
                     <li><a href="#export">Export Features</a></li>
                     <li><a href="#console-browser">Console Data Browser (Tab 2)</a></li>
+                    <li><a href="#fixture-monitor">✨ Fixture Monitor (Single-Channel Console)</a></li>
+                    <li><a href="#magic-sheet">🗺️ Auto Magic Sheet (XYZ & Custom Canvas)</a></li>
                     <li><a href="#shutter-framing">Adaptive Shutter & Baseline Follower</a></li>
                     <li><a href="#troubleshoot">Troubleshooting</a></li>
                 </ul>
@@ -410,6 +412,14 @@
                     <div class="feature-card">
                         <h4>🎨 Palette 7-in-1</h4>
                         <p>Unified workbench for Color, Beam, Int, Focus palettes + Preset, Macro, Snapshot.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>✨ Fixture Monitor</h4>
+                        <p>Single-screen zero-scroll fixture console with auto-detected GOBO wheels, color wheels, shutters, dual prisms, and CIE color picker.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🗺️ Auto Magic Sheet</h4>
+                        <p>One-click Augment3D XYZ auto-layout, plus fast matrix/line/arc generators and draw-line channel selection.</p>
                     </div>
                     <div class="feature-card">
                         <h4>✂️ Adaptive Shutter</h4>
@@ -504,7 +514,32 @@
                         <th>Function</th>
                     </tr>
                     <tr>
-                        <td>Video Preview</td>
+                        <td><strong>Tab 1: 📸 Screenshot & Recording</strong></td>
+                        <td>Top Main Tab 1</td>
+                        <td>Live stage video preview, Cue/CH mode switching, video recording, and auto-capture log table.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 2: 📋 Console Data Browser</strong></td>
+                        <td>Top Main Tab 2</td>
+                        <td>8 core modules, 11 Dashboard cards, live Cue writeback, Palette 7-in-1, plus GOBO &amp; Shutter settings.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 3: ✨ Fixture Monitor</strong></td>
+                        <td>Top Main Tab 3</td>
+                        <td>Single-fixture live console displaying intensity, dual GOBO wheels, shutters, dual prisms, CIE color, and beam controls on one screen.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 4: 🗺️ XYZ Auto Plot</strong></td>
+                        <td>Top Main Tab 4</td>
+                        <td>Reads console Augment3D XYZ coordinates to auto-arrange all fixtures, with type grouping, smart grid, Z-filter, and export to custom pages.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 5+: 📄 Custom Layouts &amp; ＋</strong></td>
+                        <td>Top Main Tab 5+</td>
+                        <td>Click "＋" to create a new Magic Sheet page with matrix/line/arc generators, floorplan import, alignment tools, and draw-line selection.</td>
+                    </tr>
+                    <tr>
+                        <td>Video Preview (Tab 1)</td>
                         <td>Top Left</td>
                         <td>Real-time video feed display</td>
                     </tr>
@@ -870,8 +905,7 @@
                         <li>Different time: Automatically updates duration and recaptures image.</li>
                     </ul>
                 </div>
-
-            
+            </section>
 
             <!-- CH Mode Operation -->
             <section id="ch-mode">
@@ -1171,9 +1205,9 @@
                         <td>Visual graphic Cue execution sheet linked with live NDI/video preview, providing operators and stage managers with clear visual cues.</td>
                     </tr>
                     <tr>
-                        <td><strong>Fixture Monitor</strong></td>
-                        <td>🎛️ <code>chanmon</code></td>
-                        <td>Real-time fixture parameter monitoring with hardware-grade visualizers (quadrant Pan/Tilt gyro, dual Gobo wheels, CMY/RGB color, and physical 4-blade framing).</td>
+                        <td><strong>GOBO / Shutter Settings</strong></td>
+                        <td>🎡 / 🔪</td>
+                        <td>Centralized setup for fixture GOBO graphics (including manual/PDF cropper wizard) and shutter baseline groups. For live single-fixture control, use the top-level "✨ Fixture Monitor" tab.</td>
                     </tr>
                 </table>
 
@@ -1186,6 +1220,221 @@
                         <li><strong>📋 Preset</strong>: Multi-parameter presets applicable to current selected channels with a single double-click.</li>
                         <li><strong>⚙️ Macro & 📸 Snapshot</strong>: Fast execution of automated macros or instant workspace recall.</li>
                         <li><strong>⚡ Global Double-Click Fire</strong>: Double-click any row in any sub-tab to instantly fire the corresponding OSC command, controlling stage lighting in real time!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Fixture Monitor -->
+            <section id="fixture-monitor">
+                <h2>✨ Fixture Monitor — How to Use</h2>
+
+                <p>The <strong>"✨ Fixture Monitor"</strong> tab is a dedicated single-screen, zero-scroll console for monitoring and controlling one fixture at a time. It automatically adapts to the selected channel's capabilities—showing only the GOBO wheels, shutters, prisms, color wheels, or optical sliders that the fixture actually has.</p>
+
+                <h3>1. Opening Fixture Monitor &amp; Using the Top Command Bar</h3>
+                <div class="step-box">
+                    <h4>Two Ways to Open</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>From the Main Tab Bar</strong>: Click the <strong>"✨ Fixture Monitor"</strong> tab at the top of the window.</li>
+                        <li><strong>From Any Magic Sheet</strong>: <strong>Double-click any fixture</strong> on "🗺️ XYZ Auto Plot" or a "📄 Custom Layout" page to select that channel and jump straight into Fixture Monitor.</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h4>Shared Top Command Bar</h4>
+                    <p>A shared 32px command bar appears at the top of Fixture Monitor, XYZ Auto Plot, and all Custom Layout pages:</p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Connection Button (<code>🟢 TCP 3032</code> / <code>🟡 UDP (Connect 3032)</code>)</strong>: Green means connected to the console; if yellow, click it to reconnect and sync live output.</li>
+                        <li><strong><code>LIVE</code> / <code>BLIND</code> Badge &amp; Command Line</strong>: Displays the console's active mode, current command line, and selected <code>CH</code>.</li>
+                        <li><strong><code>⚡ Auto Sync</code> / <code>⏸ Sync Paused</code></strong>: Keeps the monitor synced with console changes in real time. Click to pause if you do not want the screen to jump while testing.</li>
+                        <li><strong><code>🔄 Sync All CH</code></strong>: Manually refreshes Patch, XYZ, and live channel parameters from the console.</li>
+                    </ul>
+                </div>
+
+                <h3>2. Top Channel Control Bar</h3>
+                <div class="step-box">
+                    <h4>Selecting Channels, Probing Fixtures &amp; Dimmer Control</h4>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Switch &amp; Lock Channel</strong>: Click <code>◀</code> / <code>▶</code> to step through patched channels, or type a number in the <code>CH:</code> box and press <code>Enter</code>. Check <strong>"Lock"</strong> to stay on the current channel even when you select other channels on the console.</li>
+                        <li><strong>Manual Refresh</strong>: Click <strong>"🔄 Read"</strong> to fetch the latest live values for the current channel.</li>
+                        <li><strong>Probe Fixture Type (Recommended First Step)</strong>: Click <strong>"🔍 Probe Fixture"</strong> to automatically detect GOBO graphics, color wheel swatches, and mode names (updates to <code>✅ Official Lib</code> or <code>✅ Probed</code>). <strong>Right-click</strong> the button (or left-click once probed) to open options: "📥 Re-fetch GOBOs from Console/Show", "🔍 Re-probe Current Fixture", or "🌐 Probe All Fixtures in Show".</li>
+                        <li><strong>Quick Intensity Control</strong>: Drag the <strong>Intensity slider (0%–100%)</strong> or click quick buttons: <code>Out</code>, <code>50%</code>, <code>Full</code>, <code>HL</code> (Highlight), <code>Home</code>, or <code>Sneak</code>.</li>
+                    </ol>
+                </div>
+
+                <h3>3. Three-Column Control Layout</h3>
+                <p>Controls are organized into three columns. Unused sections (such as shutters on a non-framing light) hide automatically to keep the workspace clean:</p>
+
+                <table>
+                    <tr>
+                        <th>Column</th>
+                        <th>Panel</th>
+                        <th>How to Operate</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Left</strong></td>
+                        <td><strong>🎡 Dual GOBO Wheels</strong><br>(GOBO 1 &amp; GOBO 2)</td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>Click any slot on the circular wheel to select that GOBO.</li>
+                                <li>Use the buttons below to switch <strong>Wheel Mode</strong> (e.g., Snap / Shake / Spin) and <strong>Gobo Mode</strong> (Index / Rot).</li>
+                                <li>A wheel spin speed slider appears automatically when Spin mode is selected; use the Index/Speed slider for fine angle or rotation speed.</li>
+                                <li><strong>Right-click</strong> any slot to assign or learn a custom image, or drag an image file directly onto a slot.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Center</strong></td>
+                        <td><strong>✂️ Shutter Framing</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>The live canvas displays the current 4-blade beam shape in real time.</li>
+                                <li>Drag <code>Blade A–D Thrust</code> and <code>Angle A–D</code> sliders to shape each blade, or drag <code>🌀 Frame Rotation</code> to rotate the assembly.</li>
+                                <li>Click <strong>"All Out / Home"</strong> to retract all four blades back to zero.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Center</strong></td>
+                        <td><strong>💎 Dual Prisms / Beam Fx</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>Automatically displays slot buttons or a dropdown with <code>◀</code> / <code>▶</code> controls depending on prism slot count.</li>
+                                <li>Switch prism modes (Index / Rotate) and adjust speed/angle with the slider below.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Right</strong></td>
+                        <td><strong>🎨 CIE 1931 Color &amp; Color Wheel</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li><strong>CIE 1931 Picker</strong>: Click or drag anywhere on the chromaticity chart, fine-tune <code>X</code> / <code>Y</code> values, or click the White reset button.</li>
+                                <li><strong>Color Wheel</strong>: Click any color swatch button to change color, and select Color Wheel modes below.</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Right</strong></td>
+                        <td><strong>🔭 Optical &amp; Beam Effects</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>Automatically shows sliders available for the fixture (Zoom, Edge, Iris, Frost, CTO, Strobe, etc.) along with dynamic mode buttons (Strobe, Iris, Animation, Frost modes).</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    <h4>💡 Need to batch-crop GOBOs from a manual or set Shutter Baselines?</h4>
+                    <p>To crop an entire GOBO wheel from a fixture manual (PDF or image) or manage master/follower shutter calibration across multiple fixtures, open <strong>"📋 Console Data Browser" → "🎡 GOBO Settings" or "🔪 Shutter Settings"</strong>. Any saved changes sync automatically to Fixture Monitor and all Magic Sheet pages.</p>
+                </div>
+            </section>
+
+            <!-- Auto Magic Sheet -->
+            <section id="magic-sheet">
+                <h2>🗺️ Auto Magic Sheet — XYZ Auto Plot &amp; Custom Layouts</h2>
+
+                <p>The Magic Sheet workspace lets you build interactive lighting plots in two ways: use <strong>"🗺️ XYZ Auto Plot"</strong> to automatically arrange fixtures from your console's 3D coordinates in one click, or click the <strong>" ＋ "</strong> tab on the far right to create <strong>"📄 Custom Layout"</strong> pages with fast matrix, line, and arc generators.</p>
+
+                <h3>1. 🗺️ XYZ Auto Plot (One-Click Automatic Layout)</h3>
+                <div class="step-box">
+                    <h4>Step-by-Step Usage</h4>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Auto-Scan on Open</strong>: Click the <strong>"🗺️ XYZ Auto Plot"</strong> tab. On first visit, it automatically queries Augment3D coordinates from the console and arranges your plot. Click <strong>"📡 Re-read Console XYZ"</strong> anytime if you move fixtures on the console.</li>
+                        <li><strong>Choose a Layout Mode</strong> (toolbar dropdown):
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li><strong>🗺️ True Stage Scale (XY Meters)</strong>: Places fixtures using real stage proportions; stacked fixtures at the exact same XY spot are slightly fanned out so every channel remains clickable.</li>
+                                <li><strong>⊞ Smart Anti-Collision Grid</strong>: Snaps fixtures onto a clean grid and automatically pushes overlapping fixtures outward so none cover each other.</li>
+                                <li><strong>📦 Group by Fixture Type (3D Row Alignment)</strong>: Groups fixtures by model inside labeled dashed boxes, neatly organizing rows and elevation tiers (overhead trusses vs. floor lights), and also includes fixtures without XYZ coordinates.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Filter &amp; View Controls</strong>:
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li><strong>Z Height Filter</strong>: Filter by "All Heights", "Overhead (Z &gt; 3.0m)", "Mid / Side (1.25–3.0m)", or "Floor (Z ≤ 1.25m)".</li>
+                                <li><strong>Scale &amp; Upstage Top</strong>: Adjust display scale (<code>px/m</code>) and toggle whether Upstage faces the top of the screen.</li>
+                                <li><strong>⛶ Fit All</strong>: Zooms the canvas so every fixture fits cleanly inside the window.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Select Channels &amp; Export to Custom Page</strong>:
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li>Click or drag-select fixtures to select channels on the console. Enable <strong>"〰️ Draw-Line Select"</strong> to drag a line across fixtures and select them in the exact order drawn.</li>
+                                <li>Click <strong>"➕ Copy to Custom Page"</strong> to turn the auto-generated plot into an editable Custom Layout page for further tweaking.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>2. 📄 Custom Magic Sheet Pages (Create, Arrange &amp; Live Control)</h3>
+
+                <div class="info-box">
+                    <h4>Tab Management &amp; Auto-Save</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Add a New Page</strong>: Click the <strong>" ＋ "</strong> tab at the far right of the main tab bar to create a new page and enter Edit Mode immediately.</li>
+                        <li><strong>Rename / Duplicate / Delete</strong>: <strong>Double-click</strong> a tab title to rename it, <strong>right-click</strong> for Rename / Duplicate / Delete options, or click the <code>×</code> button on a custom tab to close and remove it.</li>
+                        <li><strong>Save &amp; Portable Files</strong>: Every edit is auto-saved automatically. You can also use <strong>"💾 Save As"</strong> / <strong>"📂 Load"</strong> on the toolbar to export or import standalone <code>.etcmagic.json</code> files.</li>
+                    </ul>
+                </div>
+
+                <p>Use the mode toggle at the top-left of any custom page: switch to <strong>"✏️ Edit Mode"</strong> to build and align your plot, and switch to <strong>"🎬 Live Mode"</strong> during rehearsals or shows to lock items in place and control lights safely.</p>
+
+                <h4>A. Edit Mode (Fast Layout, Background &amp; Alignment)</h4>
+                <div class="step-box">
+                    <ol style="margin-left: 20px;">
+                        <li><strong>⚡ Matrix Quick Generator</strong>:
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li>Click <strong>"⚡ Matrix Generator"</strong> and enter a channel range (e.g., <code>1-24</code>, <code>1 thru 24</code>, <code>61-74, 81+82</code>, step <code>1-24/2</code>, or click <strong>"Load Patch"</strong>).</li>
+                                <li>Choose a pattern: <strong>"⊞ Matrix / Grid"</strong> (columns, spacing, Snake alternating rows, horizontal/vertical flip), <strong>"📏 Line / Angle"</strong> (spacing and tilt angle), or <strong>"🌙 Arc / Circle"</strong> (radius, start/end angles, and auto-rotate toward center).</li>
+                                <li>Pick an icon style (⬛ Rounded Box / ⚪ Circle / 🔦 Moving Head) and size, then click "⚡ Generate on Canvas".</li>
+                            </ul>
+                        </li>
+                        <li><strong>Add Items &amp; Floorplan</strong>: Use <strong><code>+ Single CH</code></strong>, <strong><code>🖼️ Background</code></strong> (import PNG/JPG/BMP/SVG stage plans), <strong><code>▬ Truss Line</code></strong>, or <strong><code>🔤 Text</code></strong>. You can also double-click or batch-insert unplaced channels from the left-side <strong>"💡 Patch List"</strong> (placed channels show <code>✅</code>).</li>
+                        <li><strong>Layers Panel (Left Sidebar)</strong>: Add/delete layers, double-click to rename, toggle visibility (<code>👁️</code>) or lock (<code>🔒</code>), reorder layers, and adjust layer opacity (e.g., dim and lock your stage floorplan).</li>
+                        <li><strong>Align, Distribute &amp; Renumber</strong>: Select multiple fixtures to use the second toolbar: <strong>Align (Left/Center/Right/Top/Middle/Bottom)</strong>, <strong>Distribute Horizontally/Vertically</strong>, <strong>"⊞ Tidy Spacing"</strong>, <strong>"📐 Match Size"</strong>, and <strong>"🔢 Sort / Renumber CH"</strong> (automatically renumber by left-to-right, snake, or center-out order).</li>
+                    </ol>
+                </div>
+
+                <h4>B. Canvas Shortcuts</h4>
+                <table>
+                    <tr>
+                        <th>Action / Shortcut</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Mouse Wheel</strong></td>
+                        <td>Zoom in/out centered on the cursor</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Space + Left Drag (or Middle Drag)</strong></td>
+                        <td>Pan around the canvas</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>Ctrl+Z</code> / <code>Ctrl+Y</code></strong></td>
+                        <td>Undo / Redo</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>Ctrl+D</code> / <code>Ctrl+A</code> / <code>Delete</code></strong></td>
+                        <td>Duplicate selected / Select all unlocked / Delete selected (Edit Mode)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Arrow Keys / <code>Shift + Arrows</code></strong></td>
+                        <td>Nudge selected items by 2px / 10px (Edit Mode)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Double-Click Fixture</strong></td>
+                        <td>Select channel and jump straight to "✨ Fixture Monitor"</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Double-Click Empty Space or <code>Esc</code></strong></td>
+                        <td>Clear selection and send Clear Command Line (Live Mode)</td>
+                    </tr>
+                </table>
+
+                <h4>C. Live Mode (Selecting, Draw-Line &amp; Quick Console Actions)</h4>
+                <div class="step-box">
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Click, Box-Select &amp; Draw-Line Order</strong>: Click or drag a box to select fixtures. Turn on <strong>"〰️ Draw-Line Select"</strong> and drag across fixtures to select them in the exact order your line passes through—great for quick chases or fan effects.</li>
+                        <li><strong>Quick Buttons &amp; Save Group</strong>: Use <strong><code>At Full</code></strong>, <strong><code>At 0</code></strong>, <strong><code>Clear</code></strong>, and <strong><code>Sneak</code></strong> directly on the toolbar, or click <strong>"💾 Save Group"</strong> to store your ordered selection as a console Group (with optional symmetric Subgroup).</li>
+                        <li><strong>Visual Filters &amp; GOBO Display</strong>: In the top-right, switch between <strong><code>👁️ Show All</code> / <code>💡 Lit Only</code> / <code>🎡 GOBO/Prism/Shutter Only</code></strong> (non-matching fixtures dim automatically) and toggle GOBO display (<code>Icon + #</code> / <code># Only</code> / <code>Icon Only</code>).</li>
                     </ul>
                 </div>
             </section>
@@ -1321,6 +1570,22 @@
                     </ul>
                 </div>
 
+                <div class="step-box">
+                    <h4>Q8: GOBO icons or Color Wheel swatches are missing in "✨ Fixture Monitor"?</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Click <strong>"🔍 Probe Fixture"</strong> on the top bar (or right-click it and choose <strong>"🌐 Probe All Fixtures in Show"</strong>) to load GOBO graphics and color swatches from the console or official fixture library.</li>
+                        <li>For custom fixtures, open <strong>"📋 Console Data Browser" → "🎡 GOBO Settings"</strong> to import or crop GOBO images from your fixture manual.</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <h4>Q9: "🗺️ XYZ Auto Plot" says no XYZ data is available?</h4>
+                    <ul style="margin-left: 20px;">
+                        <li>Make sure your console show file has Augment3D XYZ positions assigned to fixtures and that the top command bar is connected (ideally showing <code>🟢 TCP 3032</code>).</li>
+                        <li>Click <strong>"📡 Re-read Console XYZ"</strong> on the toolbar. Even without XYZ data, switching to <strong>"📦 Group by Fixture Type"</strong> will automatically lay out all patched fixtures cleanly.</li>
+                    </ul>
+                </div>
+
                 <h3>Developer & Technical Support</h3>
                 <div class="info-box" style="background: linear-gradient(135deg, #e8f4fd 0%, #f0f7ff 100%); border-left: 5px solid #2a5298;">
                     <h4>About the Developer & Official Resources</h4>
@@ -1342,7 +1607,7 @@
                 <footer class="footer">
             <p><strong>ETC Cue Screenshot Logger & Console Data Browser v2.0 Flagship Edition</strong></p>
             <p>Developer: onedoller</p>
-            <p>Last Updated: 2026-09-23</p>
+            <p>Last Updated: 2026-12-06</p>
             <p style="margin-top: 20px; opacity: 0.8;">This document applies to ETC Cue Screenshot Logger & Console Data Browser v2.0</p>
         </footer>
     </div>

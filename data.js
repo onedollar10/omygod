@@ -104,23 +104,25 @@ const software = [
         name_en: "ETC Cue Photo Tool",
         tagline: "排練自動隨 Cue 拍照存檔 · 切割燈光斑即時還原",
         tagline_en: "Automated Cue-by-Cue Photo Logging · Real-Time Shutter Framing Visualizer",
-        description: "解決舞台排練時「手動拍照做 Cue 記錄手忙腳亂」、「切割燈現場盲調看不見光斑歪斜」的痛點。控台每下一記 Cue 自動拍照錄影、免按確認直接回寫 Cue 備註，並將切割燈切刀姿態精準還原為現場實際投射光斑！",
-        description_en: "Solves the rush of manual Cue logging and the difficulty of blind shutter adjustments on stage. Automatically captures photos and video as Cues fire, updates Cue notes live, and renders real moving light shutter framing.",
+        description: "解決舞台排練時「手動拍照做 Cue 記錄手忙腳亂」、「切割燈現場盲調看不見光斑歪斜」的痛點。控台每下一記 Cue 自動拍照錄影、免按確認直接回寫 Cue 備註，並內建一屏單燈「燈光監視器」、四刀切刀光斑還原與 Augment3D 自動燈位／自訂 Magic Sheet！",
+        description_en: "Solves the rush of manual Cue logging and blind shutter adjustments on stage. Automatically captures photos and video as Cues fire, updates Cue notes live, and includes a zero-scroll Fixture Monitor, live shutter framing, and Augment3D Auto-Plot / Custom Magic Sheet!",
         url: "products/etc-cue-photo.html",
         manual: "Manual/ETC_Cue_Manual.html",
         manual_en: "Manual/ETC_Cue_Manual_en.html",
         video: "https://www.youtube.com/playlist?list=PLaSodMfnFBsA",
         features: [
             "🎯 自動隨 Cue 拍照錄影：控台執行 Cue 自動精準截圖與錄影，一鍵匯出 Excel/PDF 報告",
+            "✨ 燈光監視器（一屏單燈操控）：整合真實圓形雙 GOBO 轉盤、CIE 1931 選色盤、四刀切刀與雙稜鏡即時雙向操控",
             "✂️ 切割燈光斑所見即所得：自適應刀盤動態校正，現場切刀角度與形狀即時在畫布還原",
             "⭐ 燈具切刀基準跟隨：設定一顆基準燈，同桿位跟隨燈具自動同步，告別重複設定",
-            "📋 控台資料直覺透視：Cue 標籤備註直接修改免按 Enter、調色盤雙擊立即套用"
+            "📋 控台資料與 XYZ / Magic Sheet：Cue 備註直改回寫、Augment3D 自動燈位圖與自訂編排 Direct Selects"
         ],
         features_en: [
             "🎯 Auto Cue Capture & Recording: Fires with Cues, logs video timestamps, exports to Excel/PDF reports",
+            "✨ Fixture Monitor (Single-Channel Deck): Real circular dual GOBO wheels, CIE 1931 color picker, 4-blade shutters & dual prisms on one screen",
             "✂️ WYSIWYG Shutter Framing: Live adaptive canvas visualizes real beam shape and blade angles",
             "⭐ Blade Baseline Follower: Calibrate one master fixture, followers auto-sync across positions",
-            "📋 Intuitive Console Telemetry: Two-way Cue List editing without Enter confirmation, quick Palette fire"
+            "📋 Console Browser & XYZ / Magic Sheet: Two-way Cue editing, Augment3D Auto-Plot, and custom Magic Sheet with Direct Selects"
         ]
     },
     {
@@ -177,8 +179,8 @@ const software = [
         name_en: "OSC Timecode Tool",
         tagline: "放音樂即同步發送時間碼 · 劇場排練隨點隨放精準對位",
         tagline_en: "Audio Playback with Auto Timecode Sync · Rehearsal Precision",
-        description: "解決排練時「音樂與燈光時間碼難以同步」、「昂貴時間碼發射硬體門檻高」的痛點。點擊播放音樂即同步向 ETC 燈控台發送時間碼，還能用燈控台直接遙控播放音樂！",
-        description_en: "Solves rehearsal timecode desync and eliminates the need for expensive timecode hardware. Plays audio while transmitting OSC/LTC/MTC timecode to ETC consoles, with DMX remote control.",
+        description: "解決排練時「音樂與燈光時間碼難以同步」、「手動打點與排畫面耗時」的痛點。播放音樂即同步向 ETC 燈控台發送時間碼並支援 DMX 遙控，更內建 AI 音樂辨識自動打點與 AI 燈光畫面製作工作台！",
+        description_en: "Solves rehearsal timecode desync and tedious manual cue programming. Plays audio while transmitting OSC/LTC/MTC timecode with DMX remote control, plus built-in AI Music Analysis and AI Lighting Design Studio!",
         url: "products/osc-tool.html",
         manual: "Manual/osc time codeManual.html",
         manual_en: "Manual/osc_time_code_Manual_en.html",
@@ -186,12 +188,16 @@ const software = [
         features: [
             "⏱️ 音樂播放即同步時間碼：支援 LTC、MTC 與 OSC，燈光隨音軌精準走位",
             "🎵 視覺化波形與 Cue 點標記：排練跳段、段落重來點擊波形立即同步控台",
-            "📡 燈控台遠端遙控播放：燈光師在控台直接下 DMX 指令遠端播放、暫停音樂"
+            "📡 燈控台遠端遙控播放：燈光師在控台直接下 DMX 指令遠端播放、暫停音樂",
+            "✨ AI 音樂辨識自動打點：自動抓出歌曲 BPM、段落與重音拍點，支援音波拖曳微調並存成樂譜",
+            "💡 AI 燈光畫面製作：依歌曲樂譜與控台燈具自動設計整首歌燈光畫面，寫入 ETC Eos 並支援即時微調"
         ],
         features_en: [
             "⏱️ Auto Audio-to-Timecode Sync: Real-time LTC, MTC, and OSC output to lighting desk",
             "🎵 Visual Waveform & Cue Markers: Click anywhere on the waveform to sync console instantly",
-            "📡 Remote Console Trigger: Control audio play/pause directly via sACN DMX cues"
+            "📡 Remote Console Trigger: Control audio play/pause directly via sACN DMX cues",
+            "✨ AI Music Analysis & Auto-Marking: Detects BPM, song sections, and beats with interactive waveform fine-tuning",
+            "💡 AI Lighting Design Studio: Automatically designs full-song lighting looks from your blueprint, writes to ETC Eos, and refines live"
         ]
     },
     {
@@ -349,6 +355,16 @@ const freeTools = [
 ];
 
 const latestUpdates = [
+    {
+        date: "2026-12-09",
+        content: "OSC Timecode Tool v6.0 重磅新增 AI 雙階段工作台！「✨ AI 音樂辨識」自動抓拍點與段落並支援音波拖曳微調，「💡 AI 燈光畫面製作」直接依樂譜與控台燈具自動設計畫面並寫入 ETC Eos！歡迎 <a href='products/osc-tool.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('osc_tool_ai_TickerDetails', 'TickerDetails')\">了解詳情</a> / <a href='Manual/osc%20time%20codeManual.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('osc_tool_ai_TickerManual', 'TickerManual')\">查看說明書</a>",
+        content_en: "OSC Timecode Tool v6.0 AI Dual-Stage Upgrade: New '✨ AI Music Analysis' for auto beat/section Cue marking and '💡 AI Lighting Design Studio' to design & write full-song looks straight to ETC Eos! <a href='products/osc-tool.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('osc_tool_ai_TickerDetails', 'TickerDetails')\">Learn More</a> / <a href='Manual/osc_time_code_Manual_en.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('osc_tool_ai_TickerManual', 'TickerManual')\">View Manual</a>"
+    },
+    {
+        date: "2026-12-09",
+        content: "ETC Cue Photo Tool v2.0 全面進化！新增「✨ 燈具監視器（真實圓形雙 GOBO / CIE 色盤）」、「🗺️ Augment3D XYZ 自動燈位圖」、「📄 自訂編排 Magic Sheet & Direct Selects」與「🎡 GOBO PDF 說明書自動切圖精靈」！歡迎 <a href='products/etc-cue-photo.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('etc_cue_photo_v2_TickerDetails', 'TickerDetails')\">了解詳情</a> / <a href='Manual/ETC_Cue_Manual.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('etc_cue_photo_v2_TickerManual', 'TickerManual')\">查看說明書</a>",
+        content_en: "ETC Cue Photo Tool v2.0 Major Evolution: Added '✨ Fixture Monitor (Real Circular GOBO & CIE Picker)', '🗺️ Augment3D XYZ Auto-Plot', '📄 Custom Magic Sheet & Direct Selects', and '🎡 GOBO PDF Manual Auto-Cropper'! <a href='products/etc-cue-photo.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('etc_cue_photo_v2_TickerDetails', 'TickerDetails')\">Learn More</a> / <a href='Manual/ETC_Cue_Manual_en.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('etc_cue_photo_v2_TickerManual', 'TickerManual')\">View Manual</a>"
+    },
     {
         date: "2026-12-01",
         content: "免費好用區全新上線：「小櫻劇場工作日常」3D 劇場裝台模擬器登場！免安裝、開網頁就能陪小櫻卸貨、搬航空箱與點交燈具，支援賽璐璐動漫風與柔和公仔風切換 <a href='./game/index.html' style='color:var(--primary); font-weight:bold;' target='_blank' onclick=\"trackClick('sakura_theater_game_TickerPlay', 'TickerPlay')\">點此立即遊玩</a>！",

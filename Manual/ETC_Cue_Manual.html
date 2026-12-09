@@ -381,6 +381,8 @@
                     <li><a href="#project">專案管理</a></li>
                     <li><a href="#export">匯出功能</a></li>
                     <li><a href="#console-browser">控台資料瀏覽器 (Tab 2)</a></li>
+                    <li><a href="#fixture-monitor">✨ 燈具監視器 (單燈操控台)</a></li>
+                    <li><a href="#magic-sheet">🗺️ 自動編排 Magic Sheet (XYZ 與自訂畫布)</a></li>
                     <li><a href="#shutter-framing">自適應刀盤與基準追隨</a></li>
                     <li><a href="#troubleshoot">故障排除</a></li>
                 </ul>
@@ -421,6 +423,14 @@
                     <div class="feature-card">
                         <h4>🎨 Palette 7合1</h4>
                         <p>整併 Color/Beam/Int/Focus 調色盤與 Preset/Macro/Snapshot</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>✨ 燈具監視器</h4>
+                        <p>一屏零捲軸單燈操控台，自動偵測並顯示 GOBO 圖案、色輪、切刀、雙稜鏡與 CIE 選色</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🗺️ 自動編排 Magic Sheet</h4>
+                        <p>依 Augment3D XYZ 一鍵排好全場燈位，或用矩陣／直線／弧形工具快速排版並畫線選燈</p>
                     </div>
                     <div class="feature-card">
                         <h4>✂️ 自適應刀盤</h4>
@@ -522,7 +532,22 @@
                     <tr>
                         <td><strong>Tab 2: 📋 控台資料瀏覽器</strong></td>
                         <td>頂部主分頁 2</td>
-                        <td>8 大核心模組導航、Dashboard 11 大數據卡片、Cue 清單即時回寫、Palette 7合1 工作台與燈具即時監控可視化畫布。</td>
+                        <td>8 大核心模組導航、Dashboard 11 大數據卡片、Cue 清單即時回寫、Palette 7合1 工作台，以及「🎡 GOBO 設定 / 🔪 切刀設定」。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 3: ✨ 燈具監視器</strong></td>
+                        <td>頂部主分頁 3</td>
+                        <td>單燈即時監控與操控中心，一屏顯示亮度、雙層 GOBO 轉盤、切刀、雙稜鏡、CIE 選色與光學特效。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 4: 🗺️ XYZ 自動燈位</strong></td>
+                        <td>頂部主分頁 4</td>
+                        <td>自動讀取控台 Augment3D 座標排好全場燈位，支援依品項分組、防撞網格、Z 高度篩選與一鍵轉存自訂頁。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tab 5+: 📄 自訂編排 & ＋</strong></td>
+                        <td>頂部主分頁 5 起</td>
+                        <td>點擊「＋」立即新增空白 Magic Sheet 頁面，可用矩陣/直線/弧形快速排燈、匯入底圖、對齊整隊及畫線順序選燈。</td>
                     </tr>
                     <tr>
                         <td>視訊預覽區 (Tab 1)</td>
@@ -1197,9 +1222,9 @@
                         <td>圖文並茂的 Cue 播放工作清單，可與視訊/NDI 即時預覽畫面深度聯動，提供燈光操作員與舞台監督直觀導航。</td>
                     </tr>
                     <tr>
-                        <td><strong>燈具監控</strong></td>
-                        <td>🎛️ <code>chanmon</code></td>
-                        <td>即時燈具參數監控與硬體級可視化畫布（四象限雲台、雙圖案輪、CMY 色彩與物理四刀切刀）。</td>
+                        <td><strong>GOBO / 切刀設定</strong></td>
+                        <td>🎡 / 🔪</td>
+                        <td>集中設定全場各燈型的 GOBO 圖案（含說明書切圖精靈）與切刀基準群組；單燈即時操控請使用頂層分頁「✨ 燈具監視器」。</td>
                     </tr>
                 </table>
 
@@ -1212,6 +1237,221 @@
                         <li><strong>📋 Preset</strong>：整合多屬性預設，雙擊立即套用至控台當前選取燈具。</li>
                         <li><strong>⚙️ Macro & 📸 Snapshot</strong>：快速執行巨集或調用版面快照。</li>
                         <li><strong>⚡ 全域雙擊 Fire</strong>：在任一子分頁中<strong>雙擊項目</strong>，軟體立即發射專屬 OSC Fire 指令，控台現場燈光秒速響應！</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 燈具監視器 (單燈操控台) -->
+            <section id="fixture-monitor">
+                <h2>✨ 燈具監視器 — 單燈操控使用辦法</h2>
+
+                <p>「✨ 燈具監視器」是專為單顆燈具設計的一屏式即時監控與操控台。它會自動依照該顆燈具實際擁有的功能（例如是否有 GOBO、切刀、稜鏡、混色或色輪），動態顯示對應的控制按鈕與圖形轉盤，無需上下捲動即可一目了然並直接控燈。</p>
+
+                <h3>一、如何進入與共用頂部指令列</h3>
+                <div class="step-box">
+                    <h4>兩種快速進入方式</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>從主分頁進入</strong>：直接點擊軟體最上方的 <strong>「✨ 燈具監視器」</strong> 分頁。</li>
+                        <li><strong>從 Magic Sheet 跳轉</strong>：在「🗺️ XYZ 自動燈位」或「📄 自訂編排」畫布上，<strong>雙擊任一顆燈具</strong>，就會自動選取該燈並跳進燈具監視器。</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h4>頂部共用即時指令列說明</h4>
+                    <p>「✨ 燈具監視器」、「🗺️ XYZ 自動燈位」與所有「📄 自訂編排」分頁的最上方都有一條共用指令列，方便隨時掌握控台狀態：</p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>連線按鈕（<code>🟢 TCP 3032</code> / <code>🟡 UDP (連 3032)</code>）</strong>：綠燈表示已直接連線控台；若顯示黃燈，點一下即可重新連線並同步實機狀態。</li>
+                        <li><strong><code>LIVE</code> / <code>BLIND</code> 徽章與指令欄</strong>：即時顯示目前控台處於 Live 還是 Blind 模式，以及當下輸入的指令與選取的 <code>CH</code> 編號。</li>
+                        <li><strong><code>⚡ 自動同步</code> / <code>⏸ 同步暫停</code></strong>：開啟時會即時跟隨控台畫面更新；若排燈或測試時不想一直跳動，可點一下暫停。</li>
+                        <li><strong><code>🔄 同步全場 CH</code></strong>：手動向控台重新抓取全場 Patch 與所有燈具的目前狀態。</li>
+                    </ul>
+                </div>
+
+                <h3>二、頂部單燈控制列操作</h3>
+                <div class="step-box">
+                    <h4>選燈、探測燈型與亮度控制</h4>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>切換與鎖定燈具</strong>：點擊 <code>◀</code> / <code>▶</code> 依順序切換上/下一顆燈，或在 <code>CH:</code> 輸入框打入燈號後按 <code>Enter</code>。勾選 <strong>「鎖定」</strong> 後，控台切換其他燈時，監視器會固定停留在這顆燈方便微調。</li>
+                        <li><strong>讀取最新狀態</strong>：點擊 <strong>「🔄 讀取」</strong> 可手動重新抓取這顆燈目前在控台上的所有數值。</li>
+                        <li><strong>探測燈型（首次使用建議點擊）</strong>：點擊 <strong>「🔍 探測燈型」</strong>，軟體會自動辨識該燈型的 GOBO 圖案、色輪真實顏色與各種模式名稱（顯示 <code>✅ 官方庫</code> 或 <code>✅ 已探測</code>）。對該按鈕按<strong>右鍵</strong>（或已探測後按左鍵）可開啟選單，選擇「📥 從控台 / Show 重新抓回 GOBO 圖案」、「🔍 重新探測目前燈型」或「🌐 一次探測本場全部燈型」。</li>
+                        <li><strong>快速調光</strong>：直接拖曳 <strong>亮度推桿（0% ~ 100%）</strong>，或點擊快捷鍵 <code>Out</code>、<code>50%</code>、<code>Full</code>、<code>HL</code>（Highlight）、<code>Home</code>、<code>Sneak</code> 立即控制現場燈光。</li>
+                    </ol>
+                </div>
+
+                <h3>三、三大操控面板使用說明</h3>
+                <p>畫面分為左、中、右三大欄位；如果當前選取的燈具沒有某項功能（例如傳統鎢絲燈沒有 GOBO 和切刀），該區塊會自動隱藏，讓介面保持乾淨整潔：</p>
+
+                <table>
+                    <tr>
+                        <th>欄位</th>
+                        <th>功能區塊</th>
+                        <th>操作辦法</th>
+                    </tr>
+                    <tr>
+                        <td><strong>左欄</strong></td>
+                        <td><strong>🎡 雙層 GOBO 轉盤</strong><br>（GOBO 1 & GOBO 2）</td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>直接點擊圓形轉盤上的圖案即可切換 GOBO。</li>
+                                <li>下方按鈕可切換<strong>「輪盤模式」</strong>（如 Snap / Shake / Spin）與<strong>「旋轉模式」</strong>（Index / Rot）。</li>
+                                <li>切換到 Spin 自轉模式時，下方會出現「輪盤自轉速度」推桿；另有「Index / Speed」雙向推桿可調角度與轉速。</li>
+                                <li>對圓盤槽位按<strong>右鍵</strong>可手動更換/學習圖案，也可直接把圖片檔拖曳到槽位上。</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>中欄</strong></td>
+                        <td><strong>✂️ 切刀光斑與控制</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>上方畫布即時顯示目前四把刀片切出來的光斑形狀。</li>
+                                <li>拖曳 <code>刀A~D推</code> 與 <code>角A~D</code> 調整各刀推進深度與傾斜角度；拖曳 <code>🌀 刀旋轉</code> 可旋轉整組切刀。</li>
+                                <li>點擊 <strong>「全退刀」</strong> 可一鍵將所有刀片歸零還原。</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>中欄</strong></td>
+                        <td><strong>💎 雙稜鏡 / Beam Fx</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>依燈具稜鏡格數自動顯示按鈕或下拉選單（含 <code>◀</code> / <code>▶</code> 切換）。</li>
+                                <li>支援切換稜鏡模式（如定位 / 旋轉）與調整「轉速 / 角度」推桿。</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>右欄</strong></td>
+                        <td><strong>🎨 CIE 1931 選色與色輪</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li><strong>CIE 1931 色域圖</strong>：直接在色盤上點擊或拖曳選色，也可手動調整 <code>X</code> / <code>Y</code> 數值或點白光按鈕歸位。</li>
+                                <li><strong>色輪</strong>：直接點擊實色色票按鈕換色，下方可切換色輪模式。</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>右欄</strong></td>
+                        <td><strong>🔭 光學與特效參數</strong></td>
+                        <td>
+                            <ul style="margin-left: 16px; margin-bottom: 0;">
+                                <li>自動列出該燈可用的光學推桿（如 Zoom、Edge、Iris、Frost、CTO、Strobe 等）與動態模式列（頻閃、光圈、動畫、霧化模式），拖曳或點擊即可即時操控。</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="tip-box">
+                    <h4>💡 想批次修改 GOBO 圖案或設定切刀基準？</h4>
+                    <p>如果您想從燈具說明書（PDF 或圖片）一次裁切整組 GOBO 圖案，或是設定多顆同型號燈具的切刀方向與基準追隨，請切換到 <strong>「📋 控台資料瀏覽器」→「🎡 GOBO 設定」或「🔪 切刀設定」</strong>。儲存後，所有圖案與設定都會自動同步更新到「✨ 燈具監視器」與 Magic Sheet！</p>
+                </div>
+            </section>
+
+            <!-- 自動編排 Magic Sheet -->
+            <section id="magic-sheet">
+                <h2>🗺️ 自動編排 Magic Sheet — XYZ 自動燈位與自訂編排操作辦法</h2>
+
+                <p>新版內建完整的 Magic Sheet 燈位編排系統，提供兩種上手方式：您可以使用 <strong>「🗺️ XYZ 自動燈位」</strong> 直接讀取控台 3D 座標一鍵排好全場燈具，也可以點擊頂部分頁列最右邊的 <strong>「 ＋ 」</strong> 建立 <strong>「📄 自訂編排」</strong> 頁面，用快速矩陣與對齊工具排出專屬燈圖。</p>
+
+                <h3>一、🗺️ XYZ 自動燈位（一鍵自動排好全場燈）</h3>
+                <div class="step-box">
+                    <h4>操作步驟與工具列功能</h4>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>自動讀取並排燈</strong>：點擊頂部分頁 <strong>「🗺️ XYZ 自動燈位」</strong>，第一次進入會自動向控台讀取 Augment3D 燈位座標並排列完成。若您在控台上修改過燈位，可點擊 <strong>「📡 重新讀取控台 XYZ」</strong> 更新。</li>
+                        <li><strong>選擇排列模式</strong>（工具列下拉選單）：
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li><strong>🗺️ 真實舞台比例 (XY 公尺)</strong>：照控台裡的真實舞台尺寸擺放；如果有燈具上下重疊在同一位置，系統會自動稍微錯開方便點擊。</li>
+                                <li><strong>⊞ 智能防撞網格 (四象限展開)</strong>：自動把燈具對齊到整齊的網格上，重疊的燈會自動往外側推開不互撞。</li>
+                                <li><strong>📦 依燈具品項分組 (3D 同排對齊)</strong>：依燈具型號自動分區加上彩色虛線外框與標題，同一排與不同高度（高空吊桿 / 地板燈）會整齊分段列好，連尚未設定 XYZ 座標的燈具也會一併整理在畫面中。</li>
+                            </ul>
+                        </li>
+                        <li><strong>高度篩選與畫面調整</strong>：
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li><strong>Z 高度</strong>：可切換顯示「全部高度」、「高空吊桿 (Z &gt; 3.0m)」、「側光中層 (1.25~3.0m)」或「地板燈 (Z ≤ 1.25m)」。</li>
+                                <li><strong>比例 &amp; Upstage 在上方</strong>：可微調顯示比例（px/m），並決定舞台上區（Upstage）是否朝畫面上方。</li>
+                                <li><strong>⛶ 全覽</strong>：按一下即可縮放畫面，讓全部燈具完整出現在視窗內。</li>
+                            </ul>
+                        </li>
+                        <li><strong>選燈與轉存為自訂頁</strong>：
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li>直接點擊或框選燈具就能同步選取控台 CH；打開 <strong>「〰️ 畫線選燈」</strong> 後，按住滑鼠左鍵畫過一排燈具即可依畫線順序選燈。</li>
+                                <li>排好後點擊 <strong>「➕ 轉存為自訂編排頁」</strong>，就能把這份自動排好的燈位複製到新的自訂分頁，繼續加底圖或手動微調！</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>二、📄 自訂編排 Magic Sheet（建立、快速排燈與演出互動）</h3>
+
+                <div class="info-box">
+                    <h4>分頁管理與自動存檔</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>新增頁面</strong>：點擊主分頁列最右邊的 <strong>「 ＋ 」</strong>，立即建立新的自訂編排頁並進入編排模式。</li>
+                        <li><strong>改名 / 複製 / 刪除</strong>：<strong>雙擊分頁名稱</strong>可重新命名；對分頁按<strong>右鍵</strong>可選擇「重新命名」、「複製此頁」或「刪除此頁」；點擊分頁上的 <code>×</code> 可直接關閉刪除。</li>
+                        <li><strong>存檔與匯出</strong>：畫布上的任何修改都會自動存檔；也可以點擊工具列右方的 <strong>「💾 另存」</strong> / <strong>「📂 載入」</strong>，將版面匯出或匯入為 <code>.etcmagic.json</code> 檔案帶著走。</li>
+                    </ul>
+                </div>
+
+                <p>每個自訂編排頁左上角都有模式切換按鈕：編排時請切到 <strong>「✏️ 編排模式」</strong>，演出或操作控台時切到 <strong>「🎬 演出互動模式」</strong>（物件會鎖定不動，避免誤拖）。</p>
+
+                <h4>1. 編排模式操作辦法（排燈、加底圖、對齊整隊）</h4>
+                <div class="step-box">
+                    <ol style="margin-left: 20px;">
+                        <li><strong>⚡ 矩陣快速生成（一次排好整排/整區燈）</strong>：
+                            <ul style="margin-left: 20px; margin-top: 6px;">
+                                <li>點擊 <strong>「⚡ 矩陣快速生成」</strong>，輸入 CH 範圍（支援 <code>1-24</code>、<code>1 thru 24</code>、<code>61-74, 81+82</code>、跳號 <code>1-24/2</code>，或直接點 <strong>「帶入 Patch」</strong>）。</li>
+                                <li>選擇排列方式：<strong>「⊞ 矩陣排列」</strong>（可設每列顆數、間距、S 型蛇形折返、左右/上下翻轉）、<strong>「📏 直線 / 斜線排列」</strong>（可設間距與傾斜角度）或 <strong>「🌙 弧形 / 圓形排列」</strong>（可設半徑、起訖角度與自動面向圓心旋轉）。</li>
+                                <li>挑選圖示樣式（⬛ 圓角方塊 / ⚪ 圓形燈頭 / 🔦 電腦燈外型）與尺寸後，點擊「⚡ 立即生成到畫布」。</li>
+                            </ul>
+                        </li>
+                        <li><strong>手動加入元素與底圖</strong>：點擊工具列的 <strong><code>+ 單顆 CH</code></strong>、<strong><code>🖼️ 底圖</code></strong>（匯入 PNG/JPG/BMP/SVG 舞台平面圖）、<strong><code>▬ Truss線</code></strong> 或 <strong><code>🔤 文字</code></strong>；也可以從左側 <strong>「💡 Patch 燈具清單」</strong> 雙擊或批次選取尚未擺放的燈具放入畫布（已放的燈會標示 <code>✅</code>）。</li>
+                        <li><strong>圖層管理（左側欄）</strong>：可新增/刪除圖層、雙擊圖層改名、點 <code>👁️</code> 隱藏、點 <code>🔒</code> 鎖定、調整上下層順序與圖層透明度（例如把舞台底圖調淡並鎖定，排燈時才不會誤選底圖）。</li>
+                        <li><strong>對齊、分散與自動重編 CH</strong>：框選多顆燈具後，第二排工具列提供 <strong>靠左/置中/靠右/靠上/垂直置中/靠下</strong>、<strong>水平/垂直分散</strong>、<strong>「⊞ 固定間距整隊」</strong>、<strong>「📐 統一尺寸」</strong>，以及 <strong>「🔢 排序/重編CH」</strong>（可依左到右、上到下、蛇形或由內向外自動重新指定 CH 編號或批次偏移）。</li>
+                    </ol>
+                </div>
+
+                <h4>2. 畫布常用滑鼠與鍵盤快捷鍵</h4>
+                <table>
+                    <tr>
+                        <th>操作 / 快捷鍵</th>
+                        <th>功能說明</th>
+                    </tr>
+                    <tr>
+                        <td><strong>滑鼠滾輪</strong></td>
+                        <td>以滑鼠游標為中心放大 / 縮小畫布</td>
+                    </tr>
+                    <tr>
+                        <td><strong>空白鍵 + 左鍵拖曳（或中鍵拖曳）</strong></td>
+                        <td>平移移動畫布視角</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>Ctrl+Z</code> / <code>Ctrl+Y</code></strong></td>
+                        <td>復原 (Undo) / 重做 (Redo)</td>
+                    </tr>
+                    <tr>
+                        <td><strong><code>Ctrl+D</code> / <code>Ctrl+A</code> / <code>Delete</code></strong></td>
+                        <td>複製選取物件 / 全選未鎖定物件 / 刪除選取物件（編排模式）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>方向鍵 / <code>Shift + 方向鍵</code></strong></td>
+                        <td>微調選取物件位置（2px / 10px，編排模式）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>雙擊燈具方塊</strong></td>
+                        <td>選取該燈並直接跳轉至「✨ 燈具監視器」</td>
+                    </tr>
+                    <tr>
+                        <td><strong>雙擊空白處 或 <code>Esc</code></strong></td>
+                        <td>取消所有選取並清除控台指令列（演出互動模式）</td>
+                    </tr>
+                </table>
+
+                <h4>3. 演出互動模式操作辦法（選燈、畫線與快速控燈）</h4>
+                <div class="step-box">
+                    <ul style="margin-left: 20px;">
+                        <li><strong>點擊 / 框選 / 畫線順序選燈</strong>：一般模式下點擊或框選可選取燈具；開啟 <strong>「〰️ 畫線順序選燈」</strong> 後，按住滑鼠左鍵依序畫過一排燈，就會按照您畫過的先後順序選燈送給控台，非常適合用來做順序 Chase 或對稱選燈。</li>
+                        <li><strong>快捷控燈與一鍵存 Group</strong>：選好燈具後，可直接點工具列上的 <strong><code>At Full</code></strong>、<strong><code>At 0</code></strong>、<strong><code>Clear</code></strong>、<strong><code>Sneak</code></strong>，或點擊 <strong>「💾 存 Group」</strong> 輸入編號直接存入控台（還可選擇是否自動包成左右對稱 Subgroup）。</li>
+                        <li><strong>視覺濾鏡與 GOBO 顯示切換</strong>：右上角可切換 <strong><code>👁️ 顯示全部</code> / <code>💡 僅高亮亮燈</code> / <code>🎡 僅高亮 GOBO/稜鏡/切刀</code></strong>（未符合的燈具會自動淡化），以及切換 GOBO 顯示方式（<code>圖案+編號</code> / <code>僅編號</code> / <code>僅圖案</code>）。</li>
                     </ul>
                 </div>
             </section>
@@ -1349,6 +1589,22 @@
                     </ul>
                 </div>
 
+                <div class="step-box">
+                    <h4>Q8: 「✨ 燈具監視器」上看不到 GOBO 圖案或色輪顏色？</h4>
+                    <ul>
+                        <li>點擊上方控制列的「🔍 探測燈型」按鈕（或按右鍵選擇「🌐 一次探測本場全部燈型」），讓軟體讀取控台或官方燈庫的圖案與色輪資料。</li>
+                        <li>若為特殊自訂燈具，可到「📋 控台資料瀏覽器」→「🎡 GOBO 設定」手動匯入或裁切說明書圖案。</li>
+                    </ul>
+                </div>
+
+                <div class="step-box">
+                    <h4>Q9: 「🗺️ XYZ 自動燈位」顯示尚無 XYZ 資料怎麼辦？</h4>
+                    <ul>
+                        <li>確認控台的 Show 檔已在 Augment3D 中為燈具設定 XYZ 座標，且頂部指令列已連線控台（建議顯示 <code>🟢 TCP 3032</code>）。</li>
+                        <li>點擊工具列的「📡 重新讀取控台 XYZ」重新抓取；若燈具尚未設定 XYZ，切換至「📦 依燈具品項分組」模式也能把全場燈具一次排出來使用。</li>
+                    </ul>
+                </div>
+
                 <h3>開發者資訊與技術支援</h3>
                 <div class="info-box" style="background: linear-gradient(135deg, #e8f4fd 0%, #f0f7ff 100%); border-left: 5px solid #2a5298;">
                     <h4>作者與官方資源</h4>
@@ -1369,7 +1625,7 @@
                 <footer class="footer">
             <p><strong>ETC Cue 截圖記錄器 & 控台資料瀏覽器 v2.0 旗艦整合版</strong></p>
             <p>開發者：onedoller</p>
-            <p>更新日期：2026-09-23</p>
+            <p>更新日期：2026-12-06</p>
             <p style="margin-top: 20px; opacity: 0.8;">本文件適用於 ETC Cue 截圖記錄器 & 控台資料瀏覽器 v2.0</p>
         </footer>
     </div>

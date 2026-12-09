@@ -353,6 +353,8 @@
                     <li><a href="#mtc">MTC Timecode Output</a></li>
                     <li><a href="#settings">Unified Settings Window</a></li>
                     <li><a href="#mark-cue">Marking Cues</a></li>
+                    <li><a href="#ai-music">✨ AI Music Analysis & Auto-Marking</a></li>
+                    <li><a href="#ai-lighting">💡 AI Lighting Design Studio</a></li>
                     <li><a href="#wav">WAV Audio Export</a></li>
                     <li><a href="#sacn">sACN DMX Remote Control</a></li>
                     <li><a href="#troubleshoot">Troubleshooting</a></li>
@@ -363,7 +365,7 @@
             <section id="intro">
                 <h2>Introduction</h2>
                 <p><strong>OSC Absolute Timecode Tool</strong> is a professional timecode synchronization utility designed for lighting designers and technical crews. It communicates with ETC/EOS consoles via OSC protocol and supports both SMPTE LTC (Audio) and MTC (MIDI) timecode output.</p>
-                <p>Version 6.0 introduces MTC (MIDI Timecode) support, enabling digital transmission via MIDI interfaces or virtual MIDI ports, alongside a brand new Unified Settings window.</p>
+                <p>Version 6.0 introduces MTC (MIDI Timecode) support, a brand new Unified Settings window, and two new AI-powered workspaces: <strong>AI Music Analysis</strong> for automatic beat/section Cue marking and <strong>AI Lighting Design Studio</strong> for generating and refining ETC Eos lighting looks.</p>
 
                 <div class="screenshot">
                     <img src="../pic/osc_timecode_tool 5.2 manual_images/Interface_Overview.png" alt="Main Interface Overview">
@@ -407,6 +409,14 @@
                     <div class="feature-card">
                         <h4>🎛️ sACN Remote</h4>
                         <p>Remote playback control via DMX network (sACN).</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>✨ AI Music Analysis</h4>
+                        <p>Automatically detect song sections and beats to generate Cue markers and visual mood prompts.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💡 AI Lighting Design</h4>
+                        <p>Turn your song markers into complete lighting scenes, write them to ETC Eos, and fine-tune live.</p>
                     </div>
                 </div>
             </section>
@@ -776,6 +786,10 @@
                         <p>Enable DMX remote control and customize DMX channel mapping.</p>
                     </div>
                     <div class="feature-card">
+                        <h4>🤖 AI Settings</h4>
+                        <p>Enter your Gemini API Key, select the analysis model, and test connection (shared across both AI workspaces).</p>
+                    </div>
+                    <div class="feature-card">
                         <h4>ℹ️ About</h4>
                         <p>View software version, developer info, and official website links.</p>
                     </div>
@@ -846,6 +860,174 @@
                         <td>Broadcast all logged Cues to the console.</td>
                     </tr>
                 </table>
+            </section>
+
+            <!-- AI Music Analysis & Auto-Marking -->
+            <section id="ai-music">
+                <h2>✨ AI Music Analysis & Auto-Marking (Stage 1)</h2>
+                <p>With <strong>AI Music Analysis</strong>, the software automatically detects your track's sections, accents, and beat-aligned Cue points so you don't have to mark everything manually. Once saved, the song blueprint is reused directly in Stage 2 (AI Lighting Design) without needing to re-analyze the audio.</p>
+
+                <div class="info-box">
+                    <h4>🔑 Before You Start: Set Up Your Gemini API Key</h4>
+                    <p>Before using AI features for the first time, open <strong>"⚙️ Settings → AI Settings"</strong> from the main window (or click <strong>"⚙️ AI Settings"</strong> inside either AI workspace):</p>
+                    <ol style="margin-left: 20px; margin-top: 8px;">
+                        <li>Click the Google AI Studio link on the page to obtain an API Key and paste it into the <strong>Gemini API Key</strong> field.</li>
+                        <li>Choose a model (the default recommended model works great, or click <strong>Refresh Models</strong> to load available options).</li>
+                        <li>Click <strong>Test API Connection</strong> — once it succeeds, your settings are saved automatically (or click <strong>Save AI Settings</strong>).</li>
+                    </ol>
+                    <p style="margin-top: 8px;"><em>* If you don't have an API Key yet, you can still use the local offline analysis mode in Stage 1 for basic beat marking. Stage 2 (AI Lighting Design) requires a valid API Key.</em></p>
+                </div>
+
+                <div class="screenshot">
+                    <img src="../pic/osc_timecode_tool 5.2 manual_images/ai_settings.png" alt="AI Settings Tab">
+                    <div class="screenshot-caption">Fig 13: Unified Settings Window → AI Settings Tab (Gemini API Key & Model Selection)</div>
+                </div>
+
+                <h3>Step 1: Open the Analysis Window</h3>
+                <div class="step-box">
+                    <h4>How to Start</h4>
+                    <ol style="margin-left: 20px;">
+                        <li>In the main <strong>🎵 Music & Timecode</strong> tab, click <strong>"Add Files to Playlist"</strong> and load your audio track.</li>
+                        <li>Wait until the waveform finishes loading — the purple <strong>"✨ Analyze Music" (✨ 分析音樂)</strong> button at the top will become active. Click it to open the Stage 1 window.</li>
+                    </ol>
+                </div>
+
+                <h3>Step 2: Choose Analysis Options & Run</h3>
+                <div class="screenshot">
+                    <img src="../assets/products/osc-tool/feature_ai_music.png" alt="AI Music Analysis Workspace">
+                    <div class="screenshot-caption">Fig 14: Stage 1 AI Music Analysis & Interactive Storyboard Workspace</div>
+                </div>
+                <table>
+                    <tr>
+                        <th>Option</th>
+                        <th>How to Use</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Analysis Mode</strong></td>
+                        <td>
+                            • <strong>Gemini + V6 Beat-Synced (Recommended)</strong>: AI listens to the song to understand genre, structure, and visual mood while snapping markers to beats.<br>
+                            • <strong>Local Offline Analysis</strong>: Runs locally without internet or an API Key for basic beat and section marking.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Marker Density</strong></td>
+                        <td>Choose between <strong>Simple</strong> (major looks only), <strong>Standard</strong> (major looks + transitions), or <strong>Detailed</strong> (includes accents and hits).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Snap to Beat</strong></td>
+                        <td>When enabled, generated and dragged markers automatically align to the nearest beat (hold <code>Shift</code> while dragging to freely fine-tune).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Start Cue / Numbering</strong></td>
+                        <td>Set the starting Cue number for the track and choose between ETC-style numbering (whole numbers for main looks, decimals for accents) or sequential integers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Extra Notes for AI (Optional)</strong></td>
+                        <td>Add specific requests such as "keep a long fade out on the chorus" or "mark the drum break at 2:30".</td>
+                    </tr>
+                </table>
+                <p>Click <strong>"✨ Start Music Analysis"</strong> and wait for the progress bar to finish. You will see the song's BPM, genre, section breakdown, and suggested Cue list.</p>
+
+                <h3>Step 3: Audition & Fine-Tune on the Waveform</h3>
+                <div class="step-box">
+                    <h4>Interactive Editing Tips</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Audition:</strong> Click anywhere on the waveform, click a marker line, or press <strong>▶</strong> on any row in the list to jump playback to that exact moment.</li>
+                        <li><strong>Move Markers:</strong> Drag any marker line left or right directly on the waveform to adjust its timing.</li>
+                        <li><strong>Add / Remove Markers:</strong> <strong>Double-click</strong> the waveform to add a new Cue point; uncheck a row (or click <strong>✕</strong>) to exclude or delete it.</li>
+                        <li><strong>Edit Details:</strong> Click directly in the table to edit <strong>Timecode</strong>, <strong>Level</strong> (L1 Main Look / L2 Transition / L3 Accent), <strong>Dynamics</strong> (hit, build, drop, pause, etc.), <strong>Up/Dn fade times</strong>, <strong>Label</strong>, and <strong>Notes</strong>.</li>
+                        <li><strong>Visual Style Prompt:</strong> Review or edit the auto-generated visual style prompt below the summary — it will carry over automatically into Stage 2.</li>
+                    </ul>
+                </div>
+
+                <h3>Step 4: Apply Markers & Save Blueprint</h3>
+                <p>When everything looks right, click <strong>"✅ Apply & Save Blueprint"</strong> at the bottom right:</p>
+                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                    <li>Applies the Cue markers for the current song to the main window (other songs in your playlist remain untouched).</li>
+                    <li>Saves the song blueprint automatically and syncs it to the <strong>💡 AI Lighting Design</strong> tab.</li>
+                    <li>You can also use <strong>➕ Append</strong> to add markers without replacing existing ones, or <strong>🔄 Renumber</strong> to tidy up Cue numbers.</li>
+                </ul>
+            </section>
+
+            <!-- AI Lighting Design Studio -->
+            <section id="ai-lighting">
+                <h2>💡 AI Lighting Design Studio (Stage 2)</h2>
+                <p>After saving your Stage 1 markers, click the <strong>"💡 AI Lighting Design" (💡 AI 燈光設計)</strong> tab at the very top of the window. This workspace reads your saved song blueprint and your console's fixture layout to automatically design lighting looks and write them straight into your ETC Eos console.</p>
+
+                <div class="screenshot">
+                    <img src="../assets/products/osc-tool/feature_ai_lighting.png" alt="AI Lighting Design Studio">
+                    <div class="screenshot-caption">Fig 15: Stage 2 AI Lighting Design Studio (Console Scan, Storyboard, Quick & Natural-Language Fine-Tuning)</div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Prerequisites</h4>
+                    <p>• A valid Gemini API Key is configured in <strong>⚙️ AI Settings</strong>.</p>
+                    <p>• Your computer is connected to an ETC Eos console (or local Eos Nomad / Augment3D).</p>
+                    <p>• You have already clicked <strong>"✅ Apply & Save Blueprint"</strong> in Stage 1 for the current song.</p>
+                </div>
+
+                <h3>Standard Workflow (Left Panel, Top to Bottom)</h3>
+                <div class="step-box">
+                    <h4>1. Connect & Scan Console Fixtures</h4>
+                    <ol style="margin-left: 20px;">
+                        <li>Enter your <strong>Console IP</strong> in Section 1 (keep <code>127.0.0.1</code> for local Eos Nomad).</li>
+                        <li>Click <strong>"🔍 Scan Console 3D Positions & Fixture Capabilities"</strong> so the tool knows what fixtures are patched and where they sit.</li>
+                        <li><em>(Optional)</em> Click <strong>"📋 View Fixtures & Excluded Channels"</strong> to check off any dedicated fixtures (such as band key lights, followspots, or specials) that you don't want AI to touch, then click <strong>Save Exclusions</strong>.</li>
+                    </ol>
+                </div>
+
+                <div class="step-box">
+                    <h4>2. Upload Light Plot for Special Fixtures (Optional)</h4>
+                    <p>If you have a stage plot or light plot (PDF / PNG / JPG), load it in Section 2 and click <strong>"👁️ Identify Performers & Specials from Plot"</strong> so AI can automatically recognize dedicated fixtures and add them to the exclusion list.</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>3. Customize Style & Reference Photos (Optional)</h4>
+                    <p>In Section 3, edit the <strong>Lighting Style Prompt</strong> to steer colors and mood (e.g., "cool blue and magenta contrast, big energetic chorus"), or leave it blank to let AI decide. You can also upload 1–3 <strong>Concert Reference Photos</strong> to guide the look.</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>4. Build Master Library, Design Looks & Write to Console</h4>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>Build Master Library:</strong> On your first run with a showfile, click <strong>"🧱 Build / Update 501+ Master Library"</strong>. (If you already hand-focused performer positions on site, check <strong>Keep Live Performer Focus Palettes</strong> to protect them.)</li>
+                        <li><strong>Step A — Generate Lighting Design:</strong> Click <strong>"🎨 Step A: Design Looks from Blueprint"</strong> and wait for the progress bar. Results are saved automatically and reload whenever you return to this song.</li>
+                        <li><strong>Step B — Write to Console:</strong> Once happy with the storyboard in the center panel, click <strong>"🚀 Step B: Write Song Cues to Cue List 1"</strong>. All Cue looks, fade times, and MTC timestamps are written directly to the console (safe mode is checked by default so only the current song's Cue range is touched).</li>
+                    </ol>
+                </div>
+
+                <h3>Live Preview, Locking & Fine-Tuning (Center & Right Panels)</h3>
+                <p>After writing to the console, you can review and adjust individual Cues on the fly without redoing the whole song:</p>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>How to Use</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Click-to-Preview</strong></td>
+                        <td>Keep <strong>Click to Go_To_Cue</strong> checked in the center panel. Clicking any Cue row immediately calls that Cue live on your console while displaying its lighting breakdown and design notes on the right.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔒 Lock Finished Cues</strong></td>
+                        <td>Click the <strong>🔓</strong> icon on the left of a Cue row to lock it (<strong>🔒</strong>). If you re-run Step A to try a new style, all locked Cues are preserved untouched.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>⚡ One-Click Quick Adjustments</strong></td>
+                        <td>Use the 6 quick-action buttons on the right (such as <em>Wide Audience Fan</em>, <em>Slow Ballad Pan Sweep</em>, <em>Symmetrical Wave</em>, <em>Mirrored Circles</em>, <em>2-Beat Sharp Pulse</em>, or <em>Freeze All Motion to Static</em>) to instantly tweak and overwrite the console.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>💬 Natural Language Fine-Tuning</strong></td>
+                        <td>Choose whether to adjust <strong>Current Cue Only</strong> or <strong>Entire Song</strong>, type what you want (e.g., "brighten lead vocal front light to 80% and change backlight to deep blue"), and click <strong>"✨ AI Fine-Tune & Overwrite Console"</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📸 Augment3D Visual Self-Check</strong></td>
+                        <td>Select a Cue and click <strong>"📸 Screenshot Self-Check (Augment3D)"</strong>. The tool captures the 3D preview for AI to inspect and automatically refine on the console (if auto-capture isn't available, a file picker lets you choose a screenshot manually).</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <h4>🎵 Run the Full Show with Timecode</h4>
+                    <p>When you're ready to watch the full song run in sync, click <strong>"🎵 Back to Music Page (Play MTC)"</strong> at the top right and hit Play!</p>
+                </div>
             </section>
 
             <!-- WAV Audio Export -->
@@ -921,6 +1103,17 @@
                         <td>Wrong audio device</td>
                         <td>Check Settings > Timecode.</td>
                     </tr>
+                    <tr>
+                        <td>"✨ Analyze Music" disabled / No markers in Stage 2</td>
+                        <td>Track not loaded or Stage 1 not applied</td>
+                        <td>Load an audio track until the waveform appears, then click "✅ Apply & Save Blueprint" in Stage 1 before opening Stage 2.</td>
+                    </tr>
+                    <tr>
+                        <td>AI connection error</td>
+                        <td>Missing or invalid API Key</td>
+                        <td>Open Settings > AI Settings, verify your Gemini API Key, and click Test API Connection.</td>
+                    </tr>
+                </table>
                 <div class="info-box" style="background: linear-gradient(135deg, #e8f4fd 0%, #f0f7ff 100%); border-left: 5px solid #2a5298; margin-top: 25px; padding: 20px; border-radius: 8px;">
                     <h3 style="color: #1e3c72; margin-top: 0;">Developer Info & Official Resources</h3>
                     <p style="margin: 6px 0;"><strong>💻 Developer:</strong> onedoller</p>

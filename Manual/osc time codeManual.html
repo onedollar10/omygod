@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSC Absolute Timecode Tool v5.2 使用說明書</title>
+    <title>OSC Absolute Timecode Tool v6.0 使用說明書</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
     <script>
@@ -341,8 +341,6 @@
 <body>
     <div class="container">
         <header class="header">
-            <a href="https://www.youtube.com/playlist?list=PLPMNpDVjAk9o" target="_blank" rel="noopener noreferrer" class="video-toggle">🎬 線上教學影片</a>
-            <a href="https://onedollar10.github.io/omygod/index.html" target="_blank" rel="noopener noreferrer" class="video-toggle" style="right: 320px;">🌐 個人官方網站</a>
             <a href="osc_time_code_Manual_en.html" class="lang-toggle">English Version</a>
             <h1>OSC Absolute Timecode Tool</h1>
             <p class="version">版本 6.0 使用說明書</p>
@@ -364,6 +362,8 @@
                     <li><a href="#mtc">MTC 時間碼輸出</a></li>
                     <li><a href="#settings">統一設定視窗</a></li>
                     <li><a href="#mark-cue">Cue 標記</a></li>
+                    <li><a href="#ai-music">✨ AI 音樂辨識與自動標記</a></li>
+                    <li><a href="#ai-lighting">💡 AI 燈光畫面製作</a></li>
                     <li><a href="#wav">WAV 音軌輸出</a></li>
                     <li><a href="#sacn">sACN DMX 遙控</a></li>
                     <li><a href="#troubleshoot">故障排除</a></li>
@@ -374,7 +374,7 @@
             <section id="intro">
                 <h2>軟體簡介</h2>
                 <p><strong>OSC Absolute Timecode Tool</strong> 是一款專業的時間碼同步工具，專為舞台燈光設計師與技術人員打造。它能透過 OSC 協定與 ETC/EOS 燈控台通訊，並支援輸出標準 SMPTE LTC（音訊格式）與 MTC（MIDI 格式）時間碼。</p>
-                <p>v6.0 版本引入了 MTC (MIDI Timecode) 支援，讓使用者能透過 MIDI 介面或虛擬 MIDI 埠進行數位傳輸，並整合了全新的統一設定視窗。</p>
+                <p>v6.0 版本引入了 MTC (MIDI Timecode) 支援、全新的統一設定視窗，並新增 <strong>AI 音樂辨識</strong>與 <strong>AI 燈光畫面製作</strong>工作台，協助您快速完成音樂分鏡打點與 ETC Eos 燈光畫面編排。</p>
 
                 <div class="screenshot">
                     <img src="../pic/osc_timecode_tool 5.2 manual_images/Interface_Overview.png" alt="軟體主畫面">
@@ -418,6 +418,14 @@
                     <div class="feature-card">
                         <h4>🎛️ sACN 遙控</h4>
                         <p>透過 DMX 網路遙控播放</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>✨ AI 音樂辨識</h4>
+                        <p>自動分析歌曲段落與拍點，一鍵產生 Cue 標記與風格建議</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>💡 AI 燈光畫面製作</h4>
+                        <p>依音樂分鏡自動設計燈光畫面，並直接寫入控台與微調</p>
                     </div>
                 </div>
             </section>
@@ -831,6 +839,10 @@
                         <p>啟用 DMX 遙控功能，並自定義每個動作的 DMX 通道。</p>
                     </div>
                     <div class="feature-card">
+                        <h4>🤖 AI 設定</h4>
+                        <p>填寫 Gemini API Key、選擇分析模型並測試連線（AI 音樂辨識與 AI 燈光設計共用）。</p>
+                    </div>
+                    <div class="feature-card">
                         <h4>ℹ️ 關於</h4>
                         <p>查看軟體版本、開發者資訊與官方網站連結。</p>
                     </div>
@@ -921,6 +933,174 @@
                         <td>按「Resend」重新發送所有 Cue</td>
                     </tr>
                 </table>
+            </section>
+
+            <!-- AI 音樂辨識與自動標記 -->
+            <section id="ai-music">
+                <h2>✨ AI 音樂辨識與自動標記（階段 1）</h2>
+                <p>透過「AI 音樂辨識」功能，您可以讓軟體自動幫整首歌抓出段落結構、重音拍點與建議的 Cue 位置，不必從頭到尾手動聽歌打點。分析完成後還會存成歌曲樂譜，讓下一步「AI 燈光畫面製作」直接沿用，不必重複分析。</p>
+
+                <div class="info-box">
+                    <h4>🔑 使用前準備：設定 Gemini API Key</h4>
+                    <p>首次使用 AI 功能前，請先點擊主視窗右上角 <strong>「⚙️ 設定」→「AI 設定」</strong>（或在 AI 視窗中直接點擊 <strong>「⚙️ AI 設定」</strong>）：</p>
+                    <ol style="margin-left: 20px; margin-top: 8px;">
+                        <li>點擊頁面中的 <strong>「🔗 前往 Google AI Studio 取得免費/付費 API Key」</strong> 取得金鑰並貼入欄位。</li>
+                        <li>選擇分析模型（預設推薦模型即可，也可點 <strong>「🔄 讀取可用模型」</strong> 更新清單）。</li>
+                        <li>點擊 <strong>「🧪 測試 API 連線」</strong>，確認顯示成功後系統會自動儲存（或按 <strong>「💾 儲存 AI 設定」</strong>）。</li>
+                    </ol>
+                    <p style="margin-top: 8px;"><em>※ 若您暫時沒有 API Key，階段 1 仍可使用「純本地 V6 離線分析」進行基本自動打點；但階段 2 的 AI 燈光畫面製作需設定 API Key 才能使用。</em></p>
+                </div>
+
+                <div class="screenshot">
+                    <img src="../pic/osc_timecode_tool 5.2 manual_images/ai_settings.png" alt="AI 設定視窗">
+                    <div class="screenshot-caption">圖 13：統一設定視窗 → AI 設定分頁（設定 Gemini API Key 與分析模型）</div>
+                </div>
+
+                <h3>步驟一：開啟分析視窗</h3>
+                <div class="step-box">
+                    <h4>操作步驟</h4>
+                    <ol style="margin-left: 20px;">
+                        <li>在主畫面（<strong>🎵 音樂與 Timecode</strong> 頁）點擊 <strong>「Add Files to Playlist」</strong> 加入並載入要分析的歌曲。</li>
+                        <li>等待中央波形顯示完成後，頂部紫色的 <strong>「✨ 分析音樂」</strong> 按鈕即會亮起，點擊即可開啟分析視窗。</li>
+                    </ol>
+                </div>
+
+                <h3>步驟二：選擇分析方式並開始分析</h3>
+                <div class="screenshot">
+                    <img src="../assets/products/osc-tool/feature_ai_music.png" alt="AI 音樂辨識與標記工作台">
+                    <div class="screenshot-caption">圖 14：階段 1 AI 音樂分析與互動分鏡腳本工作台</div>
+                </div>
+                <table>
+                    <tr>
+                        <th>選項</th>
+                        <th>怎麼選 / 用途說明</th>
+                    </tr>
+                    <tr>
+                        <td><strong>分析模式</strong></td>
+                        <td>
+                            • <strong>Gemini + V6 精準對拍 (推薦)</strong>：AI 聽歌分析曲風、段落與畫面感覺，並自動對準拍點。<br>
+                            • <strong>純本地 V6 離線分析</strong>：不需網路與 API Key，直接在電腦自動抓拍點與段落。
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>標點密度</strong></td>
+                        <td>依演出需求選擇 <strong>簡約 (僅大畫面)</strong>、<strong>標準 (大畫面 + 轉折)</strong> 或 <strong>細緻 (含重音小碎點)</strong>。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>對齊拍點</strong></td>
+                        <td>勾選後，系統產生或您手動拖曳的標點都會自動貼齊最近拍點（拖曳時按住 <code>Shift</code> 可暫時自由微調）。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>起始 Cue / 編號規則</strong></td>
+                        <td>可設定本曲起始 Cue 號，並選擇「大畫面整數 / 小碎點小數點 (ETC)」或「全部整數遞增」。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>給 AI 補充 (選填)</strong></td>
+                        <td>想提醒 AI 的特殊需求可寫在這裡，例如：「副歌留長餘暉」、「2:30 抽鼓停頓要特別標記」。</td>
+                    </tr>
+                </table>
+                <p>設定完成後，點擊 <strong>「✨ 開始分析音樂（僅聽這一次）」</strong>，等待進度條跑完即可看到整首歌的 BPM、曲風、段落結構與建議標點。</p>
+
+                <h3>步驟三：在音波與清單中試聽微調</h3>
+                <div class="step-box">
+                    <h4>互動調整小技巧</h4>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>試聽位置：</strong>單擊音波空白處或標線，或點擊清單右側的 <strong>「▶」</strong>，即可直接跳到該點播放音樂。</li>
+                        <li><strong>移動標點：</strong>在音波上直接左右拖曳標線，就能調整該 Cue 的時間點。</li>
+                        <li><strong>新增 / 刪除標點：</strong>在音波上<strong>雙擊</strong>可手動新增標點；取消清單最左側的勾選（或點 <strong>「✕」</strong>）可移除不需要的點。</li>
+                        <li><strong>修改細節：</strong>清單中的 <strong>Timecode</strong>、<strong>層級</strong>（點擊切換 L1 大畫面 / L2 轉折 / L3 重音）、<strong>起伏</strong>（點擊切換重擊、漸強、急停等節奏感）、<strong>Up/Dn 秒數</strong>、<strong>Label</strong> 與 <strong>Notes</strong> 皆可直接點擊修改。</li>
+                        <li><strong>視覺風格提示詞：</strong>摘要區下方的 <strong>「🎨 本曲視覺風格提示詞」</strong> 會自動填入 AI 建議的色調與氛圍，您可以直接改寫，稍後會自動帶入燈光設計頁。</li>
+                    </ul>
+                </div>
+
+                <h3>步驟四：套用標點並儲存樂譜</h3>
+                <p>確認標點滿意後，點擊視窗右下角的 <strong>「✅ 套用並存成樂譜 (供燈光頁直接設計)」</strong>：</p>
+                <ul style="margin-left: 20px; margin-bottom: 15px;">
+                    <li>會將本曲的 Cue 標點寫入主視窗（不會影響播放清單中其他歌曲的 Cue）。</li>
+                    <li>同時自動存成歌曲樂譜並同步到「💡 AI 燈光設計」頁面。</li>
+                    <li>若您只想在原有標點後面追加，可點 <strong>「➕ 附加到本曲」</strong>；需要重整編號可點 <strong>「🔄 依勾選重編 Cue 號」</strong>。</li>
+                </ul>
+            </section>
+
+            <!-- AI 燈光畫面製作 -->
+            <section id="ai-lighting">
+                <h2>💡 AI 燈光畫面製作（階段 2）</h2>
+                <p>完成階段 1 的音樂標點後，點擊軟體最上方的 <strong>「💡 AI 燈光設計」</strong> 分頁，即可進入 AI 燈光設計工作台。這裡會直接讀取剛剛存好的歌曲樂譜與您的控台燈具資訊，自動幫您設計整首歌的燈光畫面並寫入 ETC Eos 控台。</p>
+
+                <div class="screenshot">
+                    <img src="../assets/products/osc-tool/feature_ai_lighting.png" alt="AI 燈光設計工作台">
+                    <div class="screenshot-caption">圖 15：階段 2 AI 燈光設計工作台（控台掃描、樂譜分鏡、快捷與自然語言微調）</div>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ 使用前確認</h4>
+                    <p>• 請確認已在 <strong>⚙️ AI 設定</strong> 填妥有效的 Gemini API Key。</p>
+                    <p>• 請確認電腦已連上 ETC Eos 控台（或本機 Eos Nomad / Augment3D）。</p>
+                    <p>• 請先在階段 1 按過 <strong>「✅ 套用並存成樂譜」</strong>，讓本曲已有 Cue 標點。</p>
+                </div>
+
+                <h3>標準操作流程（左欄由上到下依序操作）</h3>
+                <div class="step-box">
+                    <h4>1. 連線並掃描控台燈具</h4>
+                    <ol style="margin-left: 20px;">
+                        <li>在區塊 1 輸入 <strong>控台 IP</strong>（本機 Nomad 維持預設 <code>127.0.0.1</code>）。</li>
+                        <li>點擊 <strong>「🔍 掃描控台 3D 座標與燈具能力」</strong>，讓軟體了解現場有哪些燈具與位置。</li>
+                        <li>（選用）若現場有樂手專屬面光、追光或道具燈不希望 AI 動到，可點 <strong>「📋 檢視燈具與專屬排除 Ch」</strong> 勾選排除並按下 <strong>「💾 儲存排除設定」</strong>。</li>
+                    </ol>
+                </div>
+
+                <div class="step-box">
+                    <h4>2. 上傳燈圖辨識專屬燈（選用）</h4>
+                    <p>如果您手邊有舞台圖或燈圖（支援 PDF / PNG / JPG），可在區塊 2 點 <strong>「選擇檔案」</strong> 匯入，再按 <strong>「👁️ Gemini 看燈圖辨識樂手與專屬燈」</strong>，讓 AI 自動幫您找出舞台點位與專屬燈並加入排除名單。</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>3. 調整視覺風格與演唱會參考照（選用）</h4>
+                    <p>在區塊 3 的 <strong>「本曲燈光風格提示詞」</strong> 中，可以修改您想要的配色與氛圍（例如：「冷藍與紫紅對比、副歌大氣炸開」），也可以留空由 AI 自由發揮。若有喜歡的舞台感覺，可點 <strong>「🎬 演唱會參考照 → 選圖」</strong> 上傳 1~3 張參考圖片。</p>
+                </div>
+
+                <div class="step-box">
+                    <h4>4. 建立母素材、生成畫面並寫入控台</h4>
+                    <ol style="margin-left: 20px;">
+                        <li><strong>建立母素材庫：</strong>首次在此控台檔案使用時，先點擊 <strong>「🧱 建立 / 更新 501+ 母素材庫」</strong>（若現場已有手調人物光位不想被蓋掉，請勾選上方的 <strong>「保留現場手調人物光位」</strong>）。</li>
+                        <li><strong>步驟 A — 生成畫面設計：</strong>點擊 <strong>「🎨 步驟 A：AI 依樂譜設計畫面（免重聽歌・自動存檔）」</strong>，等待頂部進度條完成。設計完成後會自動存檔，之後切歌回來或重開軟體都會自動載入。</li>
+                        <li><strong>步驟 B — 寫入控台：</strong>確認中欄分鏡沒問題後，點擊 <strong>「🚀 步驟 B：寫入本曲 Cue 至 Cue List 1」</strong>，系統會自動把所有 Cue 的畫面、淡入淡出時間與 MTC 時間碼寫入控台（預設勾選安全模式，只清除本曲 Cue 區段，不會影響其他歌曲）。</li>
+                    </ol>
+                </div>
+
+                <h3>預覽、鎖定與即時微調（中欄與右欄）</h3>
+                <p>寫入控台後，您可以直接在工作台中一邊看畫面一邊微調，不滿意的地方不需要整首重做：</p>
+                <table>
+                    <tr>
+                        <th>功能</th>
+                        <th>使用方式</th>
+                    </tr>
+                    <tr>
+                        <td><strong>點選即預覽</strong></td>
+                        <td>確認中欄勾選 <strong>「點選即 Go_To_Cue」</strong>，點清單中的任一個 Cue，控台就會立刻跳到該畫面供您檢視，右欄同時會顯示該 Cue 的設計理念與各組燈具亮度/色盤明細。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔒 鎖定滿意的 Cue</strong></td>
+                        <td>點選 Cue 列左側的 <strong>「🔓」</strong> 變成 <strong>「🔒」</strong>，之後如果重新執行步驟 A 換風格重畫，已鎖定的 Cue 畫面會完整保留不被覆蓋。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>⚡ 一鍵快捷微調</strong></td>
+                        <td>右欄提供 6 顆常用快速調整按鈕（如：<em>往觀眾席大展開</em>、<em>抒情慢 Pan 橫掃</em>、<em>對稱慢浪 CanCan</em>、<em>4Bar 鏡像雙圓</em>、<em>2Beat 銳利脈衝</em>、<em>全部動態改靜態定格</em>），點擊即可立刻修改並覆寫控台。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>💬 文字指令微調</strong></td>
+                        <td>在右欄選擇套用範圍（<strong>只改目前 Cue</strong> 或 <strong>套用整首 Cue</strong>），輸入您想要的效果（例如：「把主唱面光加亮到 80%，背景改深藍色」），點 <strong>「✨ AI 微調並覆寫控台」</strong> 即可即時更新。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📸 Augment3D 截圖自檢</strong></td>
+                        <td>選取想要檢查的 Cue 後點 <strong>「📸 擷圖自檢目前 Cue (Augment3D)」</strong>，軟體會擷取目前 3D 預覽畫面交由 AI 檢查構圖並自動微調覆寫控台（若未能自動擷圖，會跳出視窗讓您手動選取截圖）。</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <h4>🎵 回到音樂頁同步試跑</h4>
+                    <p>全部寫入與微調完成後，點擊右上角 <strong>「🎵 切回音樂頁播放 MTC」</strong>，按下播放即可搭配控台與 MTC 時間碼完整試跑整首歌的燈光秀！</p>
+                </div>
             </section>
 
             <!-- WAV 輸出 -->
@@ -1054,6 +1234,15 @@
                     </ul>
                 </div>
 
+                <div class="step-box">
+                    <h4>Q4: 「✨ 分析音樂」按鈕無法點擊，或 AI 設計畫面提示找不到標點</h4>
+                    <ul>
+                        <li>請先在主畫面加入並載入音訊檔案，等待波形顯示完成後「✨ 分析音樂」按鈕才會啟用</li>
+                        <li>進入「💡 AI 燈光設計」前，請務必先在階段 1 點擊「✅ 套用並存成樂譜」</li>
+                        <li>若出現 API 金鑰或連線錯誤，請至「⚙️ 設定 → AI 設定」重新確認 Gemini API Key 並執行「🧪 測試 API 連線」</li>
+                    </ul>
+                </div>
+
                 <h3>開發者資訊與技術支援</h3>
                 <div class="info-box" style="background: linear-gradient(135deg, #e8f4fd 0%, #f0f7ff 100%); border-left: 5px solid #2a5298;">
                     <h4>作者與官方資源</h4>
@@ -1072,10 +1261,10 @@
         </div>
 
         <footer class="footer">
-            <p><strong>OSC Absolute Timecode Tool v5.2</strong></p>
+            <p><strong>OSC Absolute Timecode Tool v6.0</strong></p>
             <p>開發者：onedoller</p>
-            <p>更新日期：2026-02-07</p>
-            <p style="margin-top: 20px; opacity: 0.8;">本文件適用於 OSC Absolute Timecode Tool v5.2</p>
+            <p>更新日期：2026-12-09</p>
+            <p style="margin-top: 20px; opacity: 0.8;">本文件適用於 OSC Absolute Timecode Tool v6.0</p>
         </footer>
     </div>
 
