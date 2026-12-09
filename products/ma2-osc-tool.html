@@ -2,453 +2,441 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSC to MA2 Tool | ONEDOLLER</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="./product-page.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-95B5G5KQ8B");
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSC to MA2 Tool | ONEDOLLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="./modern-product.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-95B5G5KQ8B");
+  </script>
 </head>
 
 <body>
-    <header class="top-nav">
-        <div class="brand">
-            <img src="../assets/logo-neo.svg" alt="ONEDOLLER NEO">
-            <strong>OSC TO MA2</strong>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo-neo.svg" alt="ONEDOLLER" />
+        <div class="brand-text">
+          <strong>OSC TO MA2 TOOL</strong>
+          <span>GRANDMA2 OSC BRIDGE</span>
         </div>
-        <div class="top-nav-links">
-            <a href="../index.html" data-i18n="nav_home">HOME</a>
-            <a href="#" class="active" data-i18n="nav_products">PRODUCTS</a>
-            <button id="lang-toggle" onclick="toggleLanguage()" data-i18n="lang_toggle">English</button>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-t="nav_home">回首頁</a>
+        <a href="#explorer" data-t="nav_explorer">介面互動導覽</a>
+        <a href="#highlights" data-t="nav_highlights">核心亮點</a>
+        <a href="#workflow" data-t="nav_workflow">工作流程</a>
+        <a href="#specs" data-t="nav_specs">系統規格</a>
+        <button id="lang-toggle" class="lang-btn" onclick="togglePageLang()">🌐 English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span data-t="hero_kicker">GRANDMA2 OSC 橋接 × 多媒體即時聯動</span>
         </div>
-    </header>
+        <h1 class="hero-title">OSC to MA2 Tool</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          打破 grandMA2 原生 OSC 接收限制！將 QLab、Resolume、TouchDesigner 或任何 OSC 裝置發出的訊號，即時標準化映射為 grandMA2 觸發指令，實現影音與燈光無縫全自動連動。
+        </p>
+        <div class="hero-chips">
+          <span data-t="chip_1">🔀 OSC 訊號路由</span>
+          <span data-t="chip_2">🗺️ 地址參數映射</span>
+          <span data-t="chip_3">⚡ 低延遲即時觸發</span>
+          <span data-t="chip_4">🎬 QLab / Resolume / TD</span>
+          <span data-t="chip_5">🎛️ grandMA2 相容</span>
+        </div>
+        <div class="cta-group">
+          <a href="mailto:5664762@gmail.com" class="cta cta-trial">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-t="btn_buy">聯絡購買 5664762@gmail.com</span>
+          </a>
+          <a href="https://line.me/ti/p/~5664762" target="_blank" rel="noopener noreferrer" class="cta cta-primary">
+            <i class="fa-brands fa-line"></i>
+            <span data-t="btn_line">LINE ID: 5664762</span>
+          </a>
+          <a id="manual-link" href="../Manual/OSC%20to%20MA2%20Manual.html" target="_blank" class="cta">
+            <i class="fa-solid fa-book"></i>
+            <span data-t="btn_manual">使用說明書</span>
+          </a>
+        </div>
+      </div>
 
-    <main class="page">
-        <section class="hero">
-            <article class="hero-copy">
-                <span class="hero-kicker">OSC BRIDGE / MA2 WORKFLOW</span>
-                <h1 class="hero-title">OSC TO MA2</h1>
-                <p class="hero-sub" data-i18n="osc_new_subtitle">The OSC Bridge for MA2 Systems</p>
-                <div class="hero-points">
-                    <span>OSC Routing</span>
-                    <span>MA2 Bridge</span>
-                    <span>Live Trigger</span>
-                    <span>UDP</span>
-                </div>
-                <div class="cta-group">
-                    <a href="mailto:5664762@gmail.com" class="cta primary">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span data-i18n="osc_buy_email">Contact 5664762@gmail.com to Purchase</span>
-                    </a>
-                    <a href="https://line.me/ti/p/~5664762" target="_blank" class="cta secondary">
-                        <i class="fa-brands fa-line"></i>
-                        <span data-i18n="osc_buy_line">LINE Contact ID: 5664762</span>
-                    </a>
-                    <a id="manual-link" href="../Manual/OSC%20to%20MA2%20Manual.html" target="_blank" class="cta secondary">
-                        <i class="fa-solid fa-book"></i>
-                        <span data-i18n="manual_btn">User Manual</span>
-                    </a>
-                </div>
-            </article>
+      <div class="hero-visual">
+        <div class="hero-shot-wrap">
+          <img src="../pic/osc%20to%20ma.png" alt="OSC to MA2 Tool Interface" />
+          <a href="#explorer" class="hero-shot-badge" data-t="hero_explore_btn">
+            <i class="fa-solid fa-crosshairs"></i> 進入介面互動導覽 ↓
+          </a>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong>Input</strong>
+            <span>OSC over UDP</span>
+          </div>
+          <div class="stat-box">
+            <strong>Target</strong>
+            <span>grandMA2</span>
+          </div>
+          <div class="stat-box">
+            <strong>Sources</strong>
+            <span>QLab / Resolume / TD</span>
+          </div>
+          <div class="stat-box">
+            <strong>Platform</strong>
+            <span>Windows 10 / 11</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <article class="hero-ui">
-                <img src="../pic/osc%20to%20ma.png" alt="OSC to MA2 Interface">
-                <div class="quick-spec">
-                    <article>
-                        <strong>Source</strong>
-                        <span>QLab / TD / Media</span>
-                    </article>
-                    <article>
-                        <strong>Target</strong>
-                        <span>grandMA2</span>
-                    </article>
-                    <article>
-                        <strong>Protocol</strong>
-                        <span>OSC over UDP</span>
-                    </article>
-                    <article>
-                        <strong>Platform</strong>
-                        <span>Windows</span>
-                    </article>
-                </div>
-            </article>
-        </section>
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">INTERACTIVE INTERFACE EXPLORER</span>
+          <h2 class="sec-title" data-t="exp_title">介面互動導覽（4 大核心區塊）</h2>
+          <p class="sec-sub" data-t="exp_sub">將滑鼠移到介面的任一區域或編號光點，即可聚光聚焦並檢視 OSC 轉 MA2 的配置方式。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 data-i18n="osc_demo">PRODUCT DEMO</h2>
-            <p class="section-sub" id="demo-sub">將創作端送出的 OSC 訊息橋接到 MA2 編程流程，降低現場整合與測試成本。</p>
-            <div class="demo-wrap">
-                <div class="demo-video">
-                    <video controls aria-label="Product Preview Video">
-                        <source src="../movice/ma2%20osc.mp4" type="video/mp4">
-                        Your browser does not support video playback.
-                    </video>
+      <div class="explorer-shell">
+        <div class="screen-tabs" id="screen-tabs"></div>
+
+        <div class="explorer-topbar">
+          <div class="screen-meta">
+            <h3 id="screen-title"></h3>
+            <p id="screen-desc"></p>
+          </div>
+          <div class="explorer-controls">
+            <button class="ctrl-btn" id="btn-tour">▶ 自動導覽</button>
+            <button class="ctrl-btn" id="btn-outlines">🔲 顯示全部熱區框</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="" alt="" />
+            <div class="spotlight-frame" id="spotlight"></div>
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+
+            <div class="callout-card" id="callout">
+              <div class="callout-top">
+                <span class="callout-tag" id="callout-tag"></span>
+                <button class="callout-close" id="callout-close">✕ 關閉</button>
+              </div>
+              <div class="callout-title" id="callout-title"></div>
+              <div class="callout-desc" id="callout-desc"></div>
+              <div class="callout-tip" id="callout-tip"></div>
+              <div class="callout-footer">
+                <span class="callout-step" id="callout-step"></span>
+                <div class="callout-nav">
+                  <button class="mini-btn" id="btn-prev">← 上一個</button>
+                  <button class="mini-btn" id="btn-next">下一個 →</button>
                 </div>
-                <aside class="demo-notes">
-                    <h3 id="demo-focus-title">展示重點</h3>
-                    <ul>
-                        <li id="demo-note-1">OSC 訊息映射與轉發流程</li>
-                        <li id="demo-note-2">MA2 時序觸發的一致性控制</li>
-                        <li id="demo-note-3">演出前快速整合與測試路徑</li>
-                        <li id="demo-note-4">Live 播放階段的穩定運作</li>
-                    </ul>
-                </aside>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section">
-            <h2 id="features-heading">核心功能</h2>
-            <p class="section-sub" id="features-sub">左右翻頁查看功能重點，每次聚焦一個項目。</p>
-            <div class="feature-book-shell">
-                <button class="feature-nav" id="feature-prev" aria-label="Previous Features">&#10094;</button>
-                <div class="feature-book-wrap">
-                    <div class="feature-book" id="feature-book">
-                        <article class="feature-page" id="feature-page-single"></article>
-                    </div>
-                    <div class="feature-page-indicator" id="feature-page-indicator">FEATURE 1 / 4</div>
-                </div>
-                <button class="feature-nav" id="feature-next" aria-label="Next Features">&#10095;</button>
-            </div>
-        </section>
+        <div class="pill-bar" id="pill-bar"></div>
+        <p class="explorer-hint" data-t="exp_hint">💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。</p>
+      </div>
+    </section>
 
-        <section class="section">
-            <h2 id="integration-heading">整合流程</h2>
-            <p class="section-sub" id="integration-sub">以 OSC 橋接邏輯銜接 MA2 工作流，讓跨系統控制更直接。</p>
-            <div class="workflow">
-                <article>
-                    <strong>01 INPUT</strong>
-                    <span id="workflow-step-1">接收來自 QLab、Resolume、TouchDesigner 等系統的 OSC 訊號。</span>
-                </article>
-                <article>
-                    <strong>02 MAP</strong>
-                    <span id="workflow-step-2">將地址與參數映射到 MA2 觸發指令與控制值。</span>
-                </article>
-                <article>
-                    <strong>03 VALIDATE</strong>
-                    <span id="workflow-step-3">透過快速實測確認時序與 Cue 轉場一致性。</span>
-                </article>
-                <article>
-                    <strong>04 RUN</strong>
-                    <span id="workflow-step-4">部署到正式演出流程，穩定完成 OSC 到控台的橋接。</span>
-                </article>
-            </div>
-        </section>
+    <section id="highlights">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="sec-title" data-t="hl_title">專為跨系統影音燈光聯動設計的橋接核心</h2>
+          <p class="sec-sub" data-t="hl_sub">不改變你熟悉的 grandMA2 編程習慣，輕鬆接上任何多媒體與互動系統。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 class="specs-title" data-i18n="osc_sys_req">SYSTEM REQUIREMENTS</h2>
-            <div class="specs-row">
-                <ul class="specs-list">
-                    <li><strong data-i18n="spec_os">OS</strong>: Windows</li>
-                    <li><strong data-i18n="spec_console">Console</strong>: <span id="spec-console-value">grandMA2（支援 OSC 工作流）</span></li>
-                </ul>
-            </div>
-        </section>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">🔀</div>
+          <h3 data-t="b1_t">跨系統 OSC 訊號路由</h3>
+          <p data-t="b1_d">直接接收來自 QLab、Resolume、TouchDesigner、Max/MSP 與自製互動感測器的 OSC 封包並無縫導入 MA2。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🗺️</div>
+          <h3 data-t="b2_t">彈性地址與指令映射</h3>
+          <p data-t="b2_d">集中管理並標準化每一條 OSC 地址對應的 grandMA2 觸發指令，換 Show 檔或改編號時大幅降低出錯率。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">⚡</div>
+          <h3 data-t="b3_t">低延遲即時觸發</h3>
+          <p data-t="b3_d">針對現場演出與互動展演最佳化，確保音樂節拍、視訊切換與燈光 Executor 毫秒級同步到位。</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="section" id="comments-section">
-            <h2 data-i18n="comments_title">COMMENTS / 留言區</h2>
-            <div class="giscus"></div>
-        </section>
+    <section id="demo-video-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">VIDEO SHOWCASE</span>
+          <h2 class="sec-title" data-t="vid_title">OSC 連動 grandMA2 實機示範影片</h2>
+        </div>
+      </div>
+      <div class="demo-video-box">
+        <video controls preload="metadata" poster="../pic/osc%20to%20ma.png">
+          <source src="../movice/ma2%20osc.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 onedoller. Tech &amp; Art Studio.</p>
-        </footer>
+    <section id="workflow">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">SEAMLESS WORKFLOW</span>
+          <h2 class="sec-title" data-t="wf_title">四步驟完成跨系統連動</h2>
+        </div>
+      </div>
 
-        <script src="https://giscus.app/client.js"
-                data-repo="onedollar10/omygod"
-                data-repo-id="R_kgDOQ1Fg5g"
-                data-category="General"
-                data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="dark_dimmed"
-                data-lang="zh-TW"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </main>
+      <div class="workflow-grid">
+        <article class="wf-step">
+          <span class="wf-num">STEP 01 · LISTEN</span>
+          <h4 data-t="wf1_t">設定 OSC 接收埠</h4>
+          <p data-t="wf1_d">指定監聽 Port 接收來自 QLab、Resolume 或 TouchDesigner 的 OSC 訊號。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 02 · LINK MA2</span>
+          <h4 data-t="wf2_t">連線 grandMA2 控台</h4>
+          <p data-t="wf2_d">填入 grandMA2 / onPC IP 與登入資訊建立穩定控制通道。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 03 · MAP</span>
+          <h4 data-t="wf3_t">對應地址與觸發指令</h4>
+          <p data-t="wf3_d">建立清晰的 OSC 地址映射規則，轉成 MA2 Go / Executor / Macro 指令。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 04 · RUN</span>
+          <h4 data-t="wf4_t">即時監看日誌穩定開演</h4>
+          <p data-t="wf4_d">透過即時封包日誌確認每一筆觸發狀態，零誤差投入正式演出。</p>
+        </article>
+      </div>
+    </section>
 
-    <script src="../i18n.js"></script>
-    <script>
-        const featureItems = [
-            {
-                id: "F01",
-                image: "../pic/osc%20to%20ma.png",
-                alt: "OSC Input Routing",
-                fallbackTitle: "OSC 訊號路由",
-                fallbackDesc: "接收外部軟體送出的 OSC 指令，並導入 MA2 可直接使用的控制路徑。",
-                fallbackHl: "快速部署：連接來源、設定映射、完成驗證即可上線。",
-                fallbackTitleEn: "OSC INPUT ROUTING",
-                fallbackDescEn: "Receive OSC commands from external software and route them into a MA2-ready control path.",
-                fallbackHlEn: "Fast deployment: connect source app, map addresses, and validate output in minutes."
+    <section id="specs" class="panel-box">
+      <span class="sec-eyebrow">SYSTEM REQUIREMENTS</span>
+      <h2 class="sec-title" data-t="spec_title">系統需求與相容性</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>OS</strong>
+          <span>Windows 10 / 11</span>
+        </div>
+        <div class="spec-item">
+          <strong>Console</strong>
+          <span>grandMA2 / grandMA2 onPC</span>
+        </div>
+        <div class="spec-item">
+          <strong>Protocol</strong>
+          <span>OSC over UDP</span>
+        </div>
+        <div class="spec-item">
+          <strong>Compatible Apps</strong>
+          <span>QLab · Resolume · TouchDesigner</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments-section" class="panel-box">
+      <span class="sec-eyebrow">COMMUNITY</span>
+      <h2 class="sec-title" data-t="comments_title" style="margin-bottom: 18px;">意見回饋與留言區</h2>
+      <div class="giscus"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 onedoller · Tech &amp; Art Studio.</p>
+    </footer>
+  </main>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="onedollar10/omygod"
+          data-repo-id="R_kgDOQ1Fg5g"
+          data-category="General"
+          data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark_dimmed"
+          data-lang="zh-TW"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <script src="./interactive-tour.js"></script>
+  <script>
+    const pageI18n = {
+      zh: {
+        nav_home: "回首頁",
+        nav_explorer: "介面互動導覽",
+        nav_highlights: "核心亮點",
+        nav_workflow: "工作流程",
+        nav_specs: "系統規格",
+        hero_kicker: "GRANDMA2 OSC 橋接 × 多媒體即時聯動",
+        hero_sub: "打破 grandMA2 原生 OSC 接收限制！將 QLab、Resolume、TouchDesigner 或任何 OSC 裝置發出的訊號，即時標準化映射為 grandMA2 觸發指令，實現影音與燈光無縫全自動連動。",
+        chip_1: "🔀 OSC 訊號路由",
+        chip_2: "🗺️ 地址參數映射",
+        chip_3: "⚡ 低延遲即時觸發",
+        chip_4: "🎬 QLab / Resolume / TD",
+        chip_5: "🎛️ grandMA2 相容",
+        btn_buy: "聯絡購買 5664762@gmail.com",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "使用說明書",
+        hero_explore_btn: "進入介面互動導覽 ↓",
+        exp_title: "介面互動導覽（4 大核心區塊）",
+        exp_sub: "將滑鼠移到介面的任一區域或編號光點，即可聚光聚焦並檢視 OSC 轉 MA2 的配置方式。",
+        exp_hint: "💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。",
+        hl_title: "專為跨系統影音燈光聯動設計的橋接核心",
+        hl_sub: "不改變你熟悉的 grandMA2 編程習慣，輕鬆接上任何多媒體與互動系統。",
+        b1_t: "跨系統 OSC 訊號路由",
+        b1_d: "直接接收來自 QLab、Resolume、TouchDesigner、Max/MSP 與自製互動感測器的 OSC 封包並無縫導入 MA2。",
+        b2_t: "彈性地址與指令映射",
+        b2_d: "集中管理並標準化每一條 OSC 地址對應的 grandMA2 觸發指令，換 Show 檔或改編號時大幅降低出錯率。",
+        b3_t: "低延遲即時觸發",
+        b3_d: "針對現場演出與互動展演最佳化，確保音樂節拍、視訊切換與燈光 Executor 毫秒級同步到位。",
+        vid_title: "OSC 連動 grandMA2 實機示範影片",
+        wf_title: "四步驟完成跨系統連動",
+        wf1_t: "設定 OSC 接收埠",
+        wf1_d: "指定監聽 Port 接收來自 QLab、Resolume 或 TouchDesigner 的 OSC 訊號。",
+        wf2_t: "連線 grandMA2 控台",
+        wf2_d: "填入 grandMA2 / onPC IP 與登入資訊建立穩定控制通道。",
+        wf3_t: "對應地址與觸發指令",
+        wf3_d: "建立清晰的 OSC 地址映射規則，轉成 MA2 Go / Executor / Macro 指令。",
+        wf4_t: "即時監看日誌穩定開演",
+        wf4_d: "透過即時封包日誌確認每一筆觸發狀態，零誤差投入正式演出。",
+        spec_title: "系統需求與相容性",
+        comments_title: "意見回饋與留言區"
+      },
+      en: {
+        nav_home: "Home",
+        nav_explorer: "Interactive Tour",
+        nav_highlights: "Highlights",
+        nav_workflow: "Workflow",
+        nav_specs: "Specs",
+        hero_kicker: "GRANDMA2 OSC BRIDGE × MULTIMEDIA SYNC",
+        hero_sub: "Unlock flexible OSC control for grandMA2! Route incoming OSC commands from QLab, Resolume, TouchDesigner, or interactive sensors directly into standardized grandMA2 triggers.",
+        chip_1: "🔀 OSC Routing",
+        chip_2: "🗺️ Address Mapping",
+        chip_3: "⚡ Low-Latency Fire",
+        chip_4: "🎬 QLab / Resolume / TD",
+        chip_5: "🎛️ grandMA2 Ready",
+        btn_buy: "Email 5664762@gmail.com to Buy",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "User Manual",
+        hero_explore_btn: "Explore Interactive Interface ↓",
+        exp_title: "Interactive Interface Tour (4 Core Zones)",
+        exp_sub: "Hover over any zone or numbered beacon to spotlight how OSC-to-MA2 routing is configured.",
+        exp_hint: "💡 Tip: Hover to explore or click any zone to pin; use ← / → keys to step through, Esc to close.",
+        hl_title: "Reliable Cross-System Bridge for grandMA2",
+        hl_sub: "Keep your existing MA2 programming workflow while connecting effortlessly to media servers and show control.",
+        b1_t: "Cross-System OSC Routing",
+        b1_d: "Ingest OSC packets from QLab, Resolume, TouchDesigner, Max/MSP, or custom interactive sensors into MA2.",
+        b2_t: "Standardized Address Mapping",
+        b2_d: "Centralize OSC-to-MA2 command mappings to cut down setup errors between shows.",
+        b3_t: "Low-Latency Live Triggers",
+        b3_d: "Engineered for live stages and interactive exhibits so audio, video, and lighting fire in tight sync.",
+        vid_title: "Live grandMA2 OSC Integration Demo",
+        wf_title: "Four Steps to Cross-System Sync",
+        wf1_t: "Configure OSC Listen Port",
+        wf1_d: "Set the UDP port to receive OSC cues from QLab, Resolume, or TouchDesigner.",
+        wf2_t: "Connect to grandMA2",
+        wf2_d: "Enter your grandMA2 / onPC IP and session credentials for a reliable link.",
+        wf3_t: "Map OSC to MA2 Commands",
+        wf3_d: "Define clean rules translating OSC paths into MA2 Go, Executor, or Macro triggers.",
+        wf4_t: "Monitor Live & Run Show",
+        wf4_d: "Verify every incoming packet in the live log and run your show with confidence.",
+        spec_title: "System Requirements & Compatibility",
+        comments_title: "Feedback & Comments"
+      }
+    };
+
+    const screens = [
+      {
+        key: "main",
+        image: "../pic/osc%20to%20ma.png",
+        tab: { zh: "🔀 OSC 轉 MA2 主畫面", en: "🔀 OSC Bridge Main" },
+        title: { zh: "🔀 OSC to MA2 即時路由與映射介面", en: "🔀 OSC to MA2 Live Routing & Mapping" },
+        desc: {
+          zh: "單一簡潔視窗整合連線設定、OSC 地址映射規則與即時監看日誌，開機即上線。",
+          en: "One clean window unifying connection setup, OSC address mapping rules, and real-time packet logs."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.0, y: 5.0, w: 96.0, h: 22.0, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 連線與 Port 設定區",
+              title: "設定 OSC 監聽埠與 grandMA2 目標 IP",
+              desc: "填入 QLab / Resolume 發送過來的 OSC Port，以及 grandMA2 控台或 onPC 的 IP 位址，一鍵啟動橋接服務。",
+              tip: "✨ 亮點：設定自動保存，巡演或固定展場開機一鍵上線。"
             },
-            {
-                id: "F02",
-                image: "../pic/osc%20to%20ma.png",
-                alt: "OSC Address Mapping",
-                fallbackTitle: "OSC 地址映射",
-                fallbackDesc: "將不同軟體送出的 OSC 地址與參數，整理成 MA2 可穩定接收的控制格式。",
-                fallbackHl: "映射集中管理，可降低現場換檔與重測時的出錯機率。",
-                fallbackTitleEn: "OSC ADDRESS MAPPING",
-                fallbackDescEn: "Normalize incoming OSC paths and values into stable MA2 trigger mappings.",
-                fallbackHlEn: "Centralized mapping reduces setup risk when switching show files onsite."
+            en: {
+              tag: "01 · CONNECTION & PORTS",
+              title: "Configure OSC Listen Port & MA2 Target IP",
+              desc: "Enter your incoming OSC port and grandMA2 / onPC IP address, then start the bridge in one click.",
+              tip: "✨ Highlight: Settings save automatically for quick daily show startup."
+            }
+          },
+          {
+            id: 2, x: 2.0, y: 29.0, w: 96.0, h: 35.0, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · OSC 地址與 MA2 指令映射",
+              title: "將多媒體 OSC 路徑標準化轉為 MA2 控台指令",
+              desc: "清楚對應每條進來的 OSC 地址與實際送進 grandMA2 的 Executor / Cue / Macro 指令，減少複雜腳本設定。",
+              tip: "✨ 亮點：跨團隊合作時，影音端只需發約定好的 OSC 路徑，燈光端隨時可調整對應指令！"
             },
-            {
-                id: "F03",
-                image: "../pic/osc%20to%20ma.png",
-                alt: "Live Trigger Control",
-                fallbackTitle: "即時觸發控制",
-                fallbackDesc: "支援演出現場的即時 OSC 觸發需求，讓 MA2 能快速接收並執行外部控制邏輯。",
-                fallbackHl: "適合搭配多媒體與互動系統使用，維持控制反應的一致性。",
-                fallbackTitleEn: "LIVE TRIGGER CONTROL",
-                fallbackDescEn: "Support live OSC triggers so MA2 can respond to external control logic in real time.",
-                fallbackHlEn: "Built for multimedia and interactive systems where response consistency matters."
+            en: {
+              tag: "02 · ADDRESS MAPPING",
+              title: "Translate OSC Paths into Clean MA2 Commands",
+              desc: "Map incoming OSC paths directly to grandMA2 Executor, Cue, or Macro triggers without complex scripting.",
+              tip: "✨ Highlight: Cleanly decouples media server cues from lighting console numbering."
+            }
+          },
+          {
+            id: 3, x: 2.0, y: 66.0, w: 96.0, h: 30.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 即時封包與觸發日誌",
+              title: "每筆 OSC 收到與 MA2 執行狀態即時追蹤",
+              desc: "現場彩排時即時顯示收到的 OSC 訊息與轉發結果，一秒確認網路通不通、指令有沒有成功觸發。",
+              tip: "✨ 亮點：排除跨設備網路連線問題時超省時間。"
             },
-            {
-                id: "F04",
-                image: "../pic/osc%20to%20ma.png",
-                alt: "Workflow Integration",
-                fallbackTitle: "工作流整合",
-                fallbackDesc: "在不改變既有 MA2 編程流程的前提下，將 QLab、Resolume、TouchDesigner 等系統直接接入。",
-                fallbackHl: "保留原本的 show workflow，同時補上跨系統 OSC 橋接能力。",
-                fallbackTitleEn: "WORKFLOW INTEGRATION",
-                fallbackDescEn: "Integrate QLab, Resolume, and TouchDesigner without replacing your MA2 programming flow.",
-                fallbackHlEn: "Keep your existing show workflow while adding practical OSC bridge capability."
+            en: {
+              tag: "03 · LIVE PACKET LOG",
+              title: "Real-Time Verification of Every Trigger",
+              desc: "Logs every received OSC message and outgoing MA2 command live for effortless troubleshooting.",
+              tip: "✨ Highlight: Instantly verify cross-department triggers during tech rehearsal."
             }
-        ];
+          }
+        ]
+      }
+    ];
 
-        let featureIndex = 0;
-        let featureIsFlipping = false;
-
-        function getFeatureText(item, keyName, fallbackName) {
-            if (typeof currentLang !== "undefined" &&
-                typeof translations !== "undefined" &&
-                translations[currentLang] &&
-                item[keyName] &&
-                translations[currentLang][item[keyName]]) {
-                return translations[currentLang][item[keyName]];
-            }
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                const enName = `${fallbackName}En`;
-                if (item[enName]) return item[enName];
-            }
-            return item[fallbackName];
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initModernProductPage({
+        pageI18n,
+        screens,
+        manualUrls: {
+          zh: "../Manual/OSC%20to%20MA2%20Manual.html",
+          en: "../Manual/OSC%20to%20MA2%20Manual.html"
         }
-
-        function getPageTexts() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    demoSub: "Bridge OSC output from creative tools into MA2 programming with lower onsite setup overhead.",
-                    demoTitle: "DEMO FOCUS",
-                    demoNotes: [
-                        "OSC message mapping and forwarding flow",
-                        "Consistent trigger behavior for MA2 timing execution",
-                        "Fast integration and testing path before showtime",
-                        "Stable operation during live playback"
-                    ],
-                    workflow: [
-                        "Receive OSC signals from systems such as QLab, Resolume, and TouchDesigner.",
-                        "Map addresses and parameters to MA2 trigger commands and values.",
-                        "Run quick validation to confirm timing and cue transition consistency.",
-                        "Deploy to show operation and keep OSC-to-console bridging stable."
-                    ],
-                    consoleText: "grandMA2 (OSC workflow supported)"
-                };
-            }
-            return {
-                demoSub: "將創作端送出的 OSC 訊息橋接到 MA2 編程流程，降低現場整合與測試成本。",
-                demoTitle: "展示重點",
-                demoNotes: [
-                    "OSC 訊息映射與轉發流程",
-                    "MA2 時序觸發的一致性控制",
-                    "演出前快速整合與測試路徑",
-                    "Live 播放階段的穩定運作"
-                ],
-                workflow: [
-                    "接收來自 QLab、Resolume、TouchDesigner 等系統的 OSC 訊號。",
-                    "將地址與參數映射到 MA2 觸發指令與控制值。",
-                    "透過快速實測確認時序與 Cue 轉場一致性。",
-                    "部署到正式演出流程，穩定完成 OSC 到控台的橋接。"
-                ],
-                consoleText: "grandMA2（支援 OSC 工作流）"
-            };
-        }
-
-        function applyPageTexts() {
-            const t = getPageTexts();
-            const demoSub = document.getElementById("demo-sub");
-            const demoFocusTitle = document.getElementById("demo-focus-title");
-            const consoleLine = document.getElementById("spec-console-value");
-            if (demoSub) demoSub.textContent = t.demoSub;
-            if (demoFocusTitle) demoFocusTitle.textContent = t.demoTitle;
-            if (consoleLine) consoleLine.textContent = t.consoleText;
-            t.demoNotes.forEach((text, i) => {
-                const el = document.getElementById(`demo-note-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-            t.workflow.forEach((text, i) => {
-                const el = document.getElementById(`workflow-step-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-        }
-
-        function getFeatureTotal() {
-            return featureItems.length;
-        }
-
-        function renderFeatureMedia(item) {
-            return `<img src="${item.image}" alt="${item.alt}">`;
-        }
-
-        function renderFeaturePage(item) {
-            if (!item) return "";
-            const title = getFeatureText(item, "titleKey", "fallbackTitle");
-            const desc = getFeatureText(item, "descKey", "fallbackDesc");
-            const hl = getFeatureText(item, "hlKey", "fallbackHl");
-
-            return `
-                <div class="feature-media">
-                    ${renderFeatureMedia(item)}
-                </div>
-                <div class="feature-body">
-                    <span class="feature-id">${item.id}</span>
-                    <h3>${title}</h3>
-                    <p>${desc}</p>
-                    <div class="feature-highlight">${hl}</div>
-                </div>
-            `;
-        }
-
-        function getLocalHeadingLabels() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    featuresHeading: "CORE FEATURES",
-                    featuresSub: "Flip left/right to inspect one feature at a time in large format.",
-                    integrationHeading: "INTEGRATION",
-                    integrationSub: "Innovative OSC bridge for MA2 workflows.",
-                    indicatorPrefix: "FEATURE"
-                };
-            }
-            return {
-                featuresHeading: "核心功能",
-                featuresSub: "左右翻頁查看功能重點，每次聚焦一個項目。",
-                integrationHeading: "整合流程",
-                integrationSub: "以 OSC 橋接邏輯銜接 MA2 工作流，讓跨系統控制更直接。",
-                indicatorPrefix: "功能"
-            };
-        }
-
-        function applyLocalHeadings() {
-            const labels = getLocalHeadingLabels();
-            const featuresHeading = document.getElementById("features-heading");
-            const featuresSub = document.getElementById("features-sub");
-            const integrationHeading = document.getElementById("integration-heading");
-            const integrationSub = document.getElementById("integration-sub");
-            if (featuresHeading) featuresHeading.textContent = labels.featuresHeading;
-            if (featuresSub) featuresSub.textContent = labels.featuresSub;
-            if (integrationHeading) integrationHeading.textContent = labels.integrationHeading;
-            if (integrationSub) integrationSub.textContent = labels.integrationSub;
-        }
-
-        function renderFeatureSpread() {
-            const single = document.getElementById("feature-page-single");
-            const indicator = document.getElementById("feature-page-indicator");
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            if (!single || !indicator || !prevBtn || !nextBtn) return;
-
-            const total = getFeatureTotal();
-            const current = featureItems[featureIndex];
-            const labels = getLocalHeadingLabels();
-
-            single.innerHTML = renderFeaturePage(current);
-            indicator.textContent = `${labels.indicatorPrefix} ${featureIndex + 1} / ${total}`;
-
-            if (total <= 1) {
-                prevBtn.disabled = true;
-                nextBtn.disabled = true;
-            }
-        }
-
-        function flipFeature(direction) {
-            const book = document.getElementById("feature-book");
-            if (!book || featureIsFlipping) return;
-
-            const total = getFeatureTotal();
-            if (total <= 1) return;
-
-            featureIsFlipping = true;
-            const cls = direction === "next" ? "is-next" : "is-prev";
-            book.classList.add(cls);
-
-            setTimeout(() => {
-                if (direction === "next") {
-                    featureIndex = (featureIndex + 1) % total;
-                } else {
-                    featureIndex = (featureIndex - 1 + total) % total;
-                }
-                renderFeatureSpread();
-            }, 280);
-
-            setTimeout(() => {
-                book.classList.remove(cls);
-                featureIsFlipping = false;
-            }, 620);
-        }
-
-        function setupFeatureBook() {
-            applyLocalHeadings();
-            applyPageTexts();
-            renderFeatureSpread();
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            prevBtn?.addEventListener("click", () => flipFeature("prev"));
-            nextBtn?.addEventListener("click", () => flipFeature("next"));
-        }
-
-        function syncManualLinks() {
-            const href = "../Manual/OSC%20to%20MA2%20Manual.html";
-            const top = document.getElementById("manual-link");
-            if (top) top.href = href;
-        }
-
-        function bootstrapProductPage() {
-            if (typeof applyTranslations === "function") {
-                applyTranslations();
-            }
-            syncManualLinks();
-            setupFeatureBook();
-        }
-
-        document.addEventListener("DOMContentLoaded", bootstrapProductPage);
-
-        const originalToggleLanguage = window.toggleLanguage;
-        if (typeof originalToggleLanguage === "function") {
-            window.toggleLanguage = function () {
-                originalToggleLanguage();
-                syncManualLinks();
-                applyLocalHeadings();
-                applyPageTexts();
-                renderFeatureSpread();
-            };
-        }
-    </script>
+      });
+    });
+  </script>
 </body>
 
 </html>

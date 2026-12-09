@@ -2,555 +2,2279 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ETC Cue Photo | ONEDOLLER</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="./product-page.css">
-    <link rel="stylesheet" href="../download-modal.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-95B5G5KQ8B");
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETC Cue Photo 2.0 | ONEDOLLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="../download-modal.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-95B5G5KQ8B");
+  </script>
+  <style>
+    :root {
+      --bg: #050811;
+      --bg-elevated: #0b1120;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-strong: rgba(15, 23, 42, 0.92);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-bright: rgba(56, 189, 248, 0.45);
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 65% 42% at 15% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 88% 8%, rgba(168, 85, 247, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Subtle technical grid backdrop */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 25%, #000 0%, transparent 78%);
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Sticky Glass Navbar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 8, 17, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-nav-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-text strong {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-text span {
+      font-size: 0.7rem;
+      color: var(--cyan);
+      font-family: "JetBrains Mono", monospace;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+      color: #fff;
+      background: rgba(148, 163, 184, 0.1);
+      border-color: var(--border);
+    }
+
+    .nav-links .lang-btn {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: #e0f2fe;
+    }
+
+    .nav-links .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--cyan);
+    }
+
+    /* Main Container */
+    .page {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 36px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.12), transparent 45%),
+        rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-family: "JetBrains Mono", monospace;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff 10%, #bae6fd 58%, #d8b4fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      color: var(--text-soft);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+      max-width: 56ch;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .hero-chips span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      color: #e2e8f0;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.72);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .cta-trial {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 28px rgba(14, 165, 233, 0.3);
+    }
+
+    .cta-trial:hover {
+      box-shadow: 0 14px 34px rgba(124, 58, 237, 0.42);
+    }
+
+    .cta-primary {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .cta-video {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fecaca;
+    }
+
+    .cta-video:hover {
+      background: rgba(239, 68, 68, 0.26);
+      border-color: #f87171;
+    }
+
+    /* Hero Right Visual */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-shot-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #070b14;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-shot-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hero-shot-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(8, 13, 26, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .hero-shot-badge:hover {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      transform: translateY(-2px);
+    }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-family: "JetBrains Mono", monospace;
+      margin-bottom: 3px;
+    }
+
+    .stat-box span {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .sec-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-family: "JetBrains Mono", monospace;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sec-title {
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      max-width: 68ch;
+    }
+
+    /* =====================================================================
+       Interactive Multi-Page UI Explorer (7 Software Screens - Fits 1 Screen)
+       ===================================================================== */
+    #explorer {
+      scroll-margin-top: 66px;
+    }
+
+    .explorer-shell {
+      border-radius: 20px;
+      padding: 14px 18px 16px;
+      background: rgba(11, 17, 32, 0.84);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .screen-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: var(--text-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .screen-tab:hover {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    .screen-tab.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(168, 85, 247, 0.34));
+      border-color: var(--cyan);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+    }
+
+    .explorer-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .screen-meta h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .screen-meta p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .explorer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.78);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .ctrl-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(168, 85, 247, 0.28));
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    /* Stage Viewport: fits inside a single viewport height while keeping exact % alignment */
+    .stage-frame {
+      position: relative;
+      border-radius: 14px;
+      padding: 8px;
+      background: rgba(4, 8, 18, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      display: flex;
+      justify-content: center;
+    }
+
+    .stage-viewport {
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #070b14;
+      line-height: 0;
+    }
+
+    .stage-viewport.compact-shot {
+      max-width: 100%;
+    }
+
+    .stage-viewport img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: min(60vh, 540px);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Spotlight Mask */
+    .spotlight-frame {
+      position: absolute;
+      pointer-events: none;
+      border-radius: 10px;
+      border: 2px solid var(--cyan);
+      box-shadow:
+        0 0 0 9999px rgba(4, 8, 18, 0.72),
+        0 0 28px rgba(56, 189, 248, 0.55),
+        inset 0 0 18px rgba(56, 189, 248, 0.18);
+      opacity: 0;
+      transform: scale(0.985);
+      transition:
+        left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease;
+      z-index: 10;
+    }
+
+    .spotlight-frame.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .hotspot-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+    }
+
+    .hotspot-zone {
+      position: absolute;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1.5px dashed transparent;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .stage-viewport.show-outlines .hotspot-zone {
+      border-color: rgba(56, 189, 248, 0.48);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .hotspot-zone:hover {
+      border-color: rgba(56, 189, 248, 0.8);
+    }
+
+    .beacon {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      line-height: 1;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .beacon::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.65);
+      animation: pulseRing 2.1s infinite ease-out;
+    }
+
+    .hotspot-zone.is-active .beacon {
+      transform: scale(1.18);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.9);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+
+    /* Animated Callout Popover */
+    .callout-card {
+      position: absolute;
+      width: 310px;
+      max-width: calc(100% - 20px);
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(9, 14, 28, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+      color: var(--text);
+      line-height: 1.5;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.96);
+      transition:
+        opacity 0.22s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        left 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .callout-card.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .callout-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .callout-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--cyan);
+    }
+
+    .callout-close {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .callout-close:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .callout-title {
+      font-size: 1.06rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .callout-desc {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      margin-bottom: 11px;
+    }
+
+    .callout-tip {
+      font-size: 0.81rem;
+      color: #e2e8f0;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.12));
+      border-left: 3px solid var(--purple);
+      padding: 8px 11px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .callout-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .callout-step {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .callout-nav {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--cyan);
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill:hover,
+    .pill.active {
+      color: #fff;
+      border-color: var(--cyan);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
+      transform: translateY(-1px);
+    }
+
+    .pill.active .pill-num {
+      background: var(--cyan);
+      color: #06101f;
+    }
+
+    .explorer-hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Bento Feature Highlights */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      transition: all 0.24s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.88);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(168, 85, 247, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .bento-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* Workflow Steps */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .wf-step {
+      padding: 22px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+    }
+
+    .wf-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .wf-step h4 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .wf-step p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Specs & Comments */
+    .panel-box {
+      padding: 28px;
+      border-radius: var(--radius-lg);
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border);
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .spec-item {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .spec-item strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-family: "JetBrains Mono", monospace;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .spec-item span {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workflow-grid,
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .top-nav-inner {
+        padding: 12px 16px;
+      }
+      .page {
+        padding: 22px 14px 60px;
+        gap: 38px;
+      }
+      .quick-stats,
+      .bento-grid,
+      .workflow-grid,
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .explorer-shell {
+        padding: 16px;
+      }
+      .callout-card {
+        position: static;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 12px;
+        transform: none;
+        display: none;
+      }
+      .callout-card.visible {
+        display: block;
+      }
+      .beacon {
+        width: 21px;
+        height: 21px;
+        font-size: 10px;
+        top: 4px;
+        right: 4px;
+      }
+    }
+  </style>
 </head>
 
 <body>
-    <header class="top-nav">
-        <div class="brand">
-            <img src="../assets/logo-neo.svg" alt="ONEDOLLER NEO">
-            <strong>ETC CUE PHOTO</strong>
+  <!-- Sticky Navbar -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo-neo.svg" alt="ONEDOLLER" />
+        <div class="brand-text">
+          <strong>ETC CUE PHOTO</strong>
+          <span>v2.0 · EOS WORKSTATION</span>
         </div>
-        <div class="top-nav-links">
-            <a href="../index.html" data-i18n="nav_home">HOME</a>
-            <a href="#" class="active" data-i18n="nav_products">PRODUCTS</a>
-            <button id="lang-toggle" onclick="toggleLanguage()" data-i18n="lang_toggle">English</button>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-t="nav_home">回首頁</a>
+        <a href="#explorer" data-t="nav_explorer">全介面互動導覽</a>
+        <a href="#highlights" data-t="nav_highlights">核心亮點</a>
+        <a href="#workflow" data-t="nav_workflow">工作流程</a>
+        <a href="#specs" data-t="nav_specs">系統規格</a>
+        <button id="lang-toggle" class="lang-btn" onclick="togglePageLang()">🌐 English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span data-t="hero_kicker">ETC EOS 2.0 · 記錄 × 監看 × 視覺化操控</span>
         </div>
-    </header>
+        <h1 class="hero-title">ETC Cue Photo 2.0</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          從自動化 Cue 截圖錄影進化為全功能 ETC Eos 輔助工作站：整合一屏單燈「燈具監視器」、物理四刀切刀光斑還原、Augment3D 自動燈位、自訂 Magic Sheet 與 GOBO PDF 自動切圖。
+        </p>
+        <div class="hero-chips">
+          <span data-t="chip_1">✨ 燈具監視器</span>
+          <span data-t="chip_2">✂️ 四刀切刀 RTSP</span>
+          <span data-t="chip_3">🗺️ Augment3D XYZ</span>
+          <span data-t="chip_4">📄 自訂 Magic Sheet</span>
+          <span data-t="chip_5">🎡 GOBO PDF 切圖</span>
+          <span data-t="chip_6">📸 Cue / CH 截圖錄影</span>
+        </div>
+        <div class="cta-group">
+          <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
+             data-product="ETC Cue Photo Tool"
+             data-url="https://drive.google.com/uc?export=download&id=1bJLoL6REgNtwrqHJ5j0HB3t1vsZ1S23v">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span data-t="btn_trial">免費下載試用版</span>
+          </a>
+          <a href="mailto:5664762@gmail.com" class="cta cta-primary">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-t="btn_buy">聯絡購買 5664762@gmail.com</span>
+          </a>
+          <a href="https://line.me/ti/p/~5664762" target="_blank" rel="noopener noreferrer" class="cta">
+            <i class="fa-brands fa-line"></i>
+            <span data-t="btn_line">LINE ID: 5664762</span>
+          </a>
+          <a id="manual-link" href="../Manual/ETC_Cue_Manual.html" target="_blank" class="cta">
+            <i class="fa-solid fa-book"></i>
+            <span data-t="btn_manual">使用說明書</span>
+          </a>
+          <a href="https://www.youtube.com/playlist?list=PLaSodMfnFBsA" target="_blank" rel="noopener noreferrer" class="cta cta-video">
+            <i class="fa-brands fa-youtube"></i>
+            <span data-t="btn_video">YouTube 教學影片</span>
+          </a>
+        </div>
+      </div>
 
-    <main class="page">
-        <section class="hero">
-            <article class="hero-copy">
-                <span class="hero-kicker">AUTOMATION / DOCUMENTATION</span>
-                <h1 class="hero-title">ETC CUE PHOTO</h1>
-                <p class="hero-sub" data-i18n="cue_hero_subtitle">Auto Screenshot & Documentation for ETC Consoles</p>
-                <div class="hero-points">
-                    <span>Console Browser</span>
-                    <span>Adaptive Blades</span>
-                    <span>Cue Capture</span>
-                    <span>CH Mode</span>
-                    <span>RTSP / USB</span>
-                    <span>PDF / Excel</span>
-                </div>
-                <div class="cta-group">
-                    <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
-                       data-product="ETC Cue Photo Tool"
-                       data-url="https://drive.google.com/uc?export=download&id=1bJLoL6REgNtwrqHJ5j0HB3t1vsZ1S23v">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span data-i18n="btn_download_trial">免費下載試用版</span>
-                    </a>
-                    <a href="mailto:5664762@gmail.com" class="cta primary">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span data-i18n="osc_buy_email">Contact 5664762@gmail.com to Purchase</span>
-                    </a>
-                    <a href="https://line.me/ti/p/~5664762" target="_blank" class="cta secondary">
-                        <i class="fa-brands fa-line"></i>
-                        <span data-i18n="osc_buy_line">LINE Contact ID: 5664762</span>
-                    </a>
-                    <a id="manual-link" href="../Manual/ETC_Cue_Manual.html" target="_blank" class="cta secondary">
-                        <i class="fa-solid fa-book"></i>
-                        <span data-i18n="manual_btn">User Manual</span>
-                    </a>
-                    <a id="video-link" href="https://www.youtube.com/playlist?list=PLaSodMfnFBsA" target="_blank" rel="noopener noreferrer" class="cta secondary cta-video">
-                        <i class="fa-brands fa-youtube"></i>
-                        <span data-i18n="video_tutorial_btn">教學影片</span>
-                    </a>
-                </div>
-            </article>
+      <div class="hero-visual">
+        <div class="hero-shot-wrap">
+          <img src="../assets/products/etc-cue-photo/feature_fixture_monitor.png" alt="ETC Cue Photo 2.0 Interface" />
+          <a href="#explorer" class="hero-shot-badge" data-t="hero_explore_btn">
+            <i class="fa-solid fa-crosshairs"></i> 進入 7 大頁面互動導覽 ↓
+          </a>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong>Video / Trigger</strong>
+            <span>USB / NDI / RTSP / sACN</span>
+          </div>
+          <div class="stat-box">
+            <strong>Control</strong>
+            <span data-t="stat_ctrl">OSC 雙向 + 單燈直控</span>
+          </div>
+          <div class="stat-box">
+            <strong>Export</strong>
+            <span>PNG / MP4 / Excel / PDF</span>
+          </div>
+          <div class="stat-box">
+            <strong>Platform</strong>
+            <span>Windows 10 / 11</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <article class="hero-ui">
-                <img src="../assets/products/etc-cue-photo/ui_full.png" alt="ETC Cue Photo Interface">
-                <div class="quick-spec">
-                    <article>
-                        <strong>Input</strong>
-                        <span>USB / RTSP / sACN</span>
-                    </article>
-                    <article>
-                        <strong>Mode</strong>
-                        <span>Cue + Channel</span>
-                    </article>
-                    <article>
-                        <strong>Output</strong>
-                        <span>PNG / Excel / PDF</span>
-                    </article>
-                    <article>
-                        <strong>Platform</strong>
-                        <span>Windows</span>
-                    </article>
-                </div>
-            </article>
-        </section>
+    <!-- Interactive 7-Screen Explorer -->
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">INTERACTIVE INTERFACE EXPLORER</span>
+          <h2 class="sec-title" data-t="exp_title">軟體全頁面實機互動導覽（7 大工作台）</h2>
+          <p class="sec-sub" data-t="exp_sub">切換上方 7 個軟體頁面分頁，再將滑鼠移到介面的任一區域或光點，即可聚光聚焦並展開該區塊的詳細使用說明。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 data-i18n="osc_demo">PRODUCT DEMO</h2>
-            <p class="section-sub" id="demo-sub">提供實用的排練記錄流程，降低手動截圖與交付整理的人力成本。</p>
-            <div class="demo-wrap">
-                <div class="demo-video">
-                    <img src="../assets/products/etc-cue-photo/ui_full.png" alt="ETC Cue Photo Overview">
+      <div class="explorer-shell">
+        <div class="screen-tabs" id="screen-tabs"></div>
+
+        <div class="explorer-topbar">
+          <div class="screen-meta">
+            <h3 id="screen-title"></h3>
+            <p id="screen-desc"></p>
+          </div>
+          <div class="explorer-controls">
+            <button class="ctrl-btn" id="btn-tour">▶ 自動導覽</button>
+            <button class="ctrl-btn" id="btn-outlines">🔲 顯示全部熱區框</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="" alt="" />
+            <div class="spotlight-frame" id="spotlight"></div>
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+
+            <div class="callout-card" id="callout">
+              <div class="callout-top">
+                <span class="callout-tag" id="callout-tag"></span>
+                <button class="callout-close" id="callout-close">✕ 關閉</button>
+              </div>
+              <div class="callout-title" id="callout-title"></div>
+              <div class="callout-desc" id="callout-desc"></div>
+              <div class="callout-tip" id="callout-tip"></div>
+              <div class="callout-footer">
+                <span class="callout-step" id="callout-step"></span>
+                <div class="callout-nav">
+                  <button class="mini-btn" id="btn-prev">← 上一個</button>
+                  <button class="mini-btn" id="btn-next">下一個 →</button>
                 </div>
-                <aside class="demo-notes">
-                    <h3 id="demo-focus-title">展示重點</h3>
-                    <ul>
-                        <li id="demo-note-1">讀取 ETC 控台資料：Tab 2 控台資料瀏覽器、Cue List 免確認回寫、Palette 7合1 雙擊 Fire</li>
-                        <li id="demo-note-2">物理四刀自適應刀盤：Sutherland-Hodgman 幾何裁剪、現場非零原點動態校正</li>
-                        <li id="demo-note-3">切刀基準追隨管理器：Ctrl/Shift 批次多選拖曳建立基準燈與跟隨者，參數自動同步</li>
-                        <li id="demo-note-4">自動偵測 Cue 變化與 CH 模式，視訊錄影時間戳並匯出專業 Excel/PDF 報表</li>
-                    </ul>
-                </aside>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section">
-            <h2 id="features-heading">核心功能</h2>
-            <p class="section-sub" id="features-sub">左右翻頁查看功能重點，每次聚焦一個項目。</p>
-            <div class="feature-book-shell">
-                <button class="feature-nav" id="feature-prev" aria-label="Previous Features">&#10094;</button>
-                <div class="feature-book-wrap">
-                    <div class="feature-book" id="feature-book">
-                        <article class="feature-page" id="feature-page-single"></article>
-                    </div>
-                    <div class="feature-page-indicator" id="feature-page-indicator">FEATURE 1 / 13</div>
-                </div>
-                <button class="feature-nav" id="feature-next" aria-label="Next Features">&#10095;</button>
-            </div>
-        </section>
+        <div class="pill-bar" id="pill-bar"></div>
+        <p class="explorer-hint" data-t="exp_hint">💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。</p>
+      </div>
+    </section>
 
-        <section class="section">
-            <h2 id="integration-heading">無縫工作流程</h2>
-            <p class="section-sub" id="integration-sub">一次完成截圖、整理與匯出，縮短演出後的文檔整理時間。</p>
-            <div class="workflow">
-                <article>
-                    <strong>01 CONNECT</strong>
-                    <span id="workflow-step-1">連接 USB Camera、RTSP 串流或 sACN 觸發來源。</span>
-                </article>
-                <article>
-                    <strong>02 RECORD</strong>
-                    <span id="workflow-step-2">監看 Cue 或 Channel 事件並自動完成截圖記錄。</span>
-                </article>
-                <article>
-                    <strong>03 TAG</strong>
-                    <span id="workflow-step-3">產生含 Cue 資訊與時間軸參照的結構化資料。</span>
-                </article>
-                <article>
-                    <strong>04 EXPORT</strong>
-                    <span id="workflow-step-4">匯出 Excel/PDF 與圖片，供歸檔與交接使用。</span>
-                </article>
-            </div>
-        </section>
+    <!-- Bento Highlights -->
+    <section id="highlights">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="sec-title" data-t="hl_title">為什麼劇場與演出現場需要 ETC Cue Photo 2.0？</h2>
+          <p class="sec-sub" data-t="hl_sub">不只是截圖工具，而是從裝台對光、排練調燈到演後交接報表的全流程神隊友。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 class="specs-title" data-i18n="osc_sys_req">SYSTEM REQUIREMENTS</h2>
-            <div class="specs-row">
-                <ul class="specs-list">
-                    <li><strong data-i18n="spec_os">OS</strong>: Windows</li>
-                    <li><strong data-i18n="spec_console">Console</strong>: ETC EOS Family</li>
-                </ul>
-            </div>
-        </section>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">✨</div>
+          <h3 data-t="b1_t">一屏零捲軸「燈具監視器」</h3>
+          <p data-t="b1_d">把雙圓形真實 GOBO 輪盤、四刀切刀光斑、CIE 1931 色盤與雙稜鏡塞進同一畫面，直連控台雙向即時操控，看圖點選不再背槽位。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">✂️</div>
+          <h3 data-t="b2_t">四刀切刀光斑 ＋ RTSP 回傳控台</h3>
+          <p data-t="b2_d">即時還原切割燈光斑形狀與自適應旋轉原點，並內建超輕量 RTSP 串流伺服器，直接貼進 ETC 原生 Magic Sheet 監看切刀動態。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">⭐</div>
+          <h3 data-t="b3_t">基準燈追隨 ＋ 控台資料瀏覽器</h3>
+          <p data-t="b3_d">設定一顆基準燈，整組跟隨燈自動同步切刀角度；搭配 11 大即時統計卡片、Cue 備註免確認回寫與 Palette 7 合 1 雙擊 Fire。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🗺️</div>
+          <h3 data-t="b4_t">Augment3D XYZ 與自訂 Magic Sheet</h3>
+          <p data-t="b4_d">一鍵讀取控台 3D 座標生成平面燈位圖，支援 Z 軸高度篩選與轉存自訂編排頁，自由拖曳 Direct Selects 與 Live 畫線軌跡選燈。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🎡</div>
+          <h3 data-t="b5_t">GOBO PDF 說明書自動切圖精靈</h3>
+          <p data-t="b5_d">直接開啟電腦燈 PDF 說明書或貼上截圖，自動偵測格狀與圓盤式圖案，標號後一鍵批次裁成圓形透明圖檔寫入 GOBO 轉盤。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📸</div>
+          <h3 data-t="b6_t">Cue / CH 自動截圖、錄影與報表</h3>
+          <p data-t="b6_d">支援 USB / NDI / RTSP 與 sACN DMX 觸發，錄影同步寫入每個 Cue 時間戳點擊直跳回放，一鍵匯出精美繁中 Excel / PDF 交付文件。</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="section" id="comments-section">
-            <h2 data-i18n="comments_title">COMMENTS / 留言區</h2>
-            <div class="giscus"></div>
-        </section>
+    <!-- Workflow -->
+    <section id="workflow">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">SEAMLESS WORKFLOW</span>
+          <h2 class="sec-title" data-t="wf_title">四步驟串聯排練到交付</h2>
+          <p class="sec-sub" data-t="wf_sub">從連線控台、調燈監看到自動留存演出報表，一站完成。</p>
+        </div>
+      </div>
 
-        <footer>
-            <p>&copy; 2026 onedoller. Tech &amp; Art Studio.</p>
-        </footer>
+      <div class="workflow-grid">
+        <article class="wf-step">
+          <span class="wf-num">STEP 01 · CONNECT</span>
+          <h4 data-t="wf1_t">連線控台與視訊源</h4>
+          <p data-t="wf1_d">輸入 ETC Eos IP，接上 USB 攝影機、NDI、RTSP 串流或 sACN 觸發訊號。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 02 · MONITOR</span>
+          <h4 data-t="wf2_t">單燈調光與燈位編排</h4>
+          <p data-t="wf2_d">在燈具監視器與 Magic Sheet 中即時調整 GOBO、四刀切刀與色彩，同步控台。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 03 · CAPTURE</span>
+          <h4 data-t="wf3_t">隨 Cue 自動截圖錄影</h4>
+          <p data-t="wf3_d">排練時控台每按一次 GO 自動拍照並寫入錄影時間戳，CH 模式自動等亮度到位再拍。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 04 · DELIVER</span>
+          <h4 data-t="wf4_t">一鍵匯出專業報表</h4>
+          <p data-t="wf4_d">將完整 Cue / CH 圖文紀錄輸出成 Excel、PDF 或 HTML，輕鬆交接給團隊與客戶。</p>
+        </article>
+      </div>
+    </section>
 
-        <script src="https://giscus.app/client.js"
-                data-repo="onedollar10/omygod"
-                data-repo-id="R_kgDOQ1Fg5g"
-                data-category="General"
-                data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="dark_dimmed"
-                data-lang="zh-TW"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </main>
+    <!-- Specs -->
+    <section id="specs" class="panel-box">
+      <span class="sec-eyebrow">SYSTEM REQUIREMENTS</span>
+      <h2 class="sec-title" data-t="spec_title">系統需求與相容性</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>OS</strong>
+          <span>Windows 10 / 11 (64-bit)</span>
+        </div>
+        <div class="spec-item">
+          <strong>Console</strong>
+          <span>ETC Eos Family / Nomad</span>
+        </div>
+        <div class="spec-item">
+          <strong>Protocols</strong>
+          <span>OSC (UDP/TCP) · sACN E1.31</span>
+        </div>
+        <div class="spec-item">
+          <strong>Video Input</strong>
+          <span>USB Camera · NDI · RTSP</span>
+        </div>
+      </div>
+    </section>
 
-    <script src="../i18n.js"></script>
-    <script>
-        const featureItems = [
-            {
-                id: "F01",
-                image: "../assets/products/etc-cue-photo/feature_video_input.png",
-                alt: "Video Input Module",
-                titleKey: "cue_f1_title",
-                descKey: "cue_f1_desc",
-                hlKey: "cue_f1_hl",
-                fallbackTitle: "視訊輸入模組",
-                fallbackDesc: "支援 USB Camera 與 RTSP 的多元視訊輸入，滿足現場不同來源需求。",
-                fallbackHl: "即插即用的截圖設定流程，確保來源畫面穩定且清晰。"
+    <!-- Comments -->
+    <section id="comments-section" class="panel-box">
+      <span class="sec-eyebrow">COMMUNITY</span>
+      <h2 class="sec-title" data-t="comments_title" style="margin-bottom: 18px;">意見回饋與留言區</h2>
+      <div class="giscus"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 onedoller · Tech &amp; Art Studio.</p>
+    </footer>
+  </main>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="onedollar10/omygod"
+          data-repo-id="R_kgDOQ1Fg5g"
+          data-category="General"
+          data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark_dimmed"
+          data-lang="zh-TW"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <script>
+    const pageI18n = {
+      zh: {
+        nav_home: "回首頁",
+        nav_explorer: "全介面互動導覽",
+        nav_highlights: "核心亮點",
+        nav_workflow: "工作流程",
+        nav_specs: "系統規格",
+        hero_kicker: "ETC EOS 2.0 · 記錄 × 監看 × 視覺化操控",
+        hero_sub: "從自動化 Cue 截圖錄影進化為全功能 ETC Eos 輔助工作站：整合一屏單燈「燈具監視器」、物理四刀切刀光斑還原、Augment3D 自動燈位、自訂 Magic Sheet 與 GOBO PDF 自動切圖。",
+        chip_1: "✨ 燈具監視器",
+        chip_2: "✂️ 四刀切刀 RTSP",
+        chip_3: "🗺️ Augment3D XYZ",
+        chip_4: "📄 自訂 Magic Sheet",
+        chip_5: "🎡 GOBO PDF 切圖",
+        chip_6: "📸 Cue / CH 截圖錄影",
+        btn_trial: "免費下載試用版",
+        btn_buy: "聯絡購買 5664762@gmail.com",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "使用說明書",
+        btn_video: "YouTube 教學影片",
+        hero_explore_btn: "進入 7 大頁面互動導覽 ↓",
+        stat_ctrl: "OSC 雙向 + 單燈直控",
+        exp_title: "軟體全頁面實機互動導覽（7 大工作台）",
+        exp_sub: "切換上方 7 個軟體頁面分頁，再將滑鼠移到介面的任一區域或光點，即可聚光聚焦並展開該區塊的詳細使用說明。",
+        exp_hint: "💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。",
+        hl_title: "為什麼劇場與演出現場需要 ETC Cue Photo 2.0？",
+        hl_sub: "不只是截圖工具，而是從裝台對光、排練調燈到演後交接報表的全流程神隊友。",
+        b1_t: "一屏零捲軸「燈具監視器」",
+        b1_d: "把雙圓形真實 GOBO 輪盤、四刀切刀光斑、CIE 1931 色盤與雙稜鏡塞進同一畫面，直連控台雙向即時操控，看圖點選不再背槽位。",
+        b2_t: "四刀切刀光斑 ＋ RTSP 回傳控台",
+        b2_d: "即時還原切割燈光斑形狀與自適應旋轉原點，並內建超輕量 RTSP 串流伺服器，直接貼進 ETC 原生 Magic Sheet 監看切刀動態。",
+        b3_t: "基準燈追隨 ＋ 控台資料瀏覽器",
+        b3_d: "設定一顆基準燈，整組跟隨燈自動同步切刀角度；搭配 11 大即時統計卡片、Cue 備註免確認回寫與 Palette 7 合 1 雙擊 Fire。",
+        b4_t: "Augment3D XYZ 與自訂 Magic Sheet",
+        b4_d: "一鍵讀取控台 3D 座標生成平面燈位圖，支援 Z 軸高度篩選與轉存自訂編排頁，自由拖曳 Direct Selects 與 Live 畫線軌跡選燈。",
+        b5_t: "GOBO PDF 說明書自動切圖精靈",
+        b5_d: "直接開啟電腦燈 PDF 說明書或貼上截圖，自動偵測格狀與圓盤式圖案，標號後一鍵批次裁成圓形透明圖檔寫入 GOBO 轉盤。",
+        b6_t: "Cue / CH 自動截圖、錄影與報表",
+        b6_d: "支援 USB / NDI / RTSP 與 sACN DMX 觸發，錄影同步寫入每個 Cue 時間戳點擊直跳回放，一鍵匯出精美繁中 Excel / PDF 交付文件。",
+        wf_title: "四步驟串聯排練到交付",
+        wf_sub: "從連線控台、調燈監看到自動留存演出報表，一站完成。",
+        wf1_t: "連線控台與視訊源",
+        wf1_d: "輸入 ETC Eos IP，接上 USB 攝影機、NDI、RTSP 串流或 sACN 觸發訊號。",
+        wf2_t: "單燈調光與燈位編排",
+        wf2_d: "在燈具監視器與 Magic Sheet 中即時調整 GOBO、四刀切刀與色彩，同步控台。",
+        wf3_t: "隨 Cue 自動截圖錄影",
+        wf3_d: "排練時控台每按一次 GO 自動拍照並寫入錄影時間戳，CH 模式自動等亮度到位再拍。",
+        wf4_t: "一鍵匯出專業報表",
+        wf4_d: "將完整 Cue / CH 圖文紀錄輸出成 Excel、PDF 或 HTML，輕鬆交接給團隊與客戶。",
+        spec_title: "系統需求與相容性",
+        comments_title: "意見回饋與留言區"
+      },
+      en: {
+        nav_home: "Home",
+        nav_explorer: "Interactive Tour",
+        nav_highlights: "Highlights",
+        nav_workflow: "Workflow",
+        nav_specs: "Specs",
+        hero_kicker: "ETC EOS 2.0 · CAPTURE × MONITOR × VISUAL CONTROL",
+        hero_sub: "Evolved from automated Cue logging into a complete ETC Eos companion workstation: zero-scroll Fixture Monitor, 4-blade shutter framing with RTSP return, Augment3D Auto-Plot, Custom Magic Sheet, and GOBO PDF Cropper.",
+        chip_1: "✨ Fixture Monitor",
+        chip_2: "✂️ 4-Blade Shutter RTSP",
+        chip_3: "🗺️ Augment3D XYZ",
+        chip_4: "📄 Custom Magic Sheet",
+        chip_5: "🎡 GOBO PDF Cropper",
+        chip_6: "📸 Cue / CH Capture",
+        btn_trial: "Download Free Trial",
+        btn_buy: "Email 5664762@gmail.com to Buy",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "User Manual",
+        btn_video: "YouTube Tutorials",
+        hero_explore_btn: "Explore All 7 Interactive Screens ↓",
+        stat_ctrl: "Bi-Directional OSC + Direct Control",
+        exp_title: "Interactive Full-Interface Tour (All 7 Workspaces)",
+        exp_sub: "Switch across all 7 workspaces below, then hover over any panel or numbered beacon to spotlight and inspect its animated guide.",
+        exp_hint: "💡 Tip: Hover to explore or click any zone to pin; use ← / → keys to step through, Esc to close.",
+        hl_title: "Built for Real Theater & Live Lighting Workflows",
+        hl_sub: "From load-in focus and live rehearsal programming to post-show documentation delivery.",
+        b1_t: "Zero-Scroll Fixture Monitor",
+        b1_d: "Dual circular GOBO artwork wheels, 4-blade shutter framing, CIE 1931 color picker, and dual prisms on one unified live control screen.",
+        b2_t: "4-Blade Shutter Framing + RTSP Stream",
+        b2_d: "Real-time beam clipping with live adaptive origin calibration, plus a built-in lightweight RTSP server to view shutter shapes inside Eos Magic Sheets.",
+        b3_t: "Baseline Follower + Console Browser",
+        b3_d: "Calibrate one master fixture to auto-sync followers; inspect 11 live telemetry cards, edit Cue notes without Enter, and fire 7-in-1 Palettes.",
+        b4_t: "Augment3D XYZ & Custom Magic Sheet",
+        b4_d: "Generate a stage plan from Augment3D coordinates in one click, filter by Z-height, and convert to editable Magic Sheets with Direct Selects.",
+        b5_t: "GOBO PDF Manual Auto-Cropper",
+        b5_d: "Open moving-light PDF manuals or paste screenshots to auto-detect grid or circular GOBO patterns and batch-crop transparent wheel icons.",
+        b6_t: "Auto Cue/CH Capture, Video & Reports",
+        b6_d: "Supports USB, NDI, RTSP, and sACN triggers, records timestamped MP4 video for instant Cue jump-back, and exports Excel/PDF reports.",
+        wf_title: "Four Steps from Setup to Show Delivery",
+        wf_sub: "One streamlined workflow covering console connection, visual control, and automated archiving.",
+        wf1_t: "Connect Console & Video",
+        wf1_d: "Enter your ETC Eos IP and connect USB camera, NDI, RTSP stream, or sACN triggers.",
+        wf2_t: "Monitor & Fine-Tune Live",
+        wf2_d: "Adjust GOBOs, 4-blade shutters, and colors directly from Fixture Monitor and Magic Sheet.",
+        wf3_t: "Auto Capture on Every GO",
+        wf3_d: "Automatically snaps photos and writes MP4 video timestamps on every Cue or CH command.",
+        wf4_t: "Export Client-Ready Reports",
+        wf4_d: "Export clean Cue / CH documentation to Excel, PDF, or HTML for seamless handoff.",
+        spec_title: "System Requirements & Compatibility",
+        comments_title: "Feedback & Comments"
+      }
+    };
+
+    const screens = [
+      {
+        key: "monitor",
+        image: "../assets/products/etc-cue-photo/feature_fixture_monitor.png",
+        compact: false,
+        tab: { zh: "✨ 燈具監視器", en: "✨ Fixture Monitor" },
+        title: { zh: "✨ 燈具監視器（一屏零捲軸單燈操控台）", en: "✨ Fixture Monitor (Zero-Scroll Single-Channel Console)" },
+        desc: {
+          zh: "滑過下方 6 個區域，體驗單燈全參數即時雙向操控介面如何將 GOBO、切刀、CIE 色盤與光學效果整合在同一畫面。",
+          en: "Hover over the 6 zones below to inspect how dual GOBO wheels, framing shutters, CIE color picker, and optical controls fit on one screen."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 9.6, w: 98.0, h: 8.6, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 控台狀態與單燈快控列",
+              title: "即時指令列 + 亮度快捷控制",
+              desc: "顯示 ETC Eos 連線狀態、LIVE/BLIND 與指令列文字；第二列可直接選取 CH / Group、探測燈型，並用 Out / 50% / Full / HL / Home / Sneak 一鍵控燈。",
+              tip: "✨ 亮點：開啟「自動同步」後，在控台點哪顆燈，監視器立刻切換到該燈。"
             },
-            {
-                id: "F02",
-                image: "../pic/cuemode.png",
-                alt: "Cue Auto Record",
-                titleKey: "cue_f2_title",
-                descKey: "cue_f2_desc",
-                hlKey: "cue_f2_hl",
-                fallbackTitle: "CUE 自動記錄",
-                fallbackDesc: "自動偵測 Cue 事件，並在關鍵時間點完成畫面擷取。",
-                fallbackHl: "智慧觸發邏輯可避免重複與低價值截圖。"
-            },
-            {
-                id: "F03",
-                image: "../assets/products/etc-cue-photo/feature_ch.png",
-                alt: "Channel Mode",
-                titleKey: "cue_f3_title",
-                descKey: "cue_f3_desc",
-                hlKey: "cue_f3_hl",
-                fallbackTitle: "CH / CHANNEL 模式",
-                fallbackDesc: "以 Channel 操作為核心的截圖模式，支援常見控台指令格式。",
-                fallbackHl: "自動延遲邏輯可在燈光穩定後再拍攝，提升記錄準確度。"
-            },
-            {
-                id: "F04",
-                image: "../assets/products/etc-cue-photo/feature_export.png",
-                alt: "Professional Export",
-                titleKey: "cue_f4_title",
-                descKey: "cue_f4_desc",
-                hlKey: "cue_f4_hl",
-                fallbackTitle: "專業匯出",
-                fallbackDesc: "可直接將截圖文檔輸出為 Excel 與 PDF 格式。",
-                fallbackHl: "輸出版面經過優化，提升對客戶與團隊的交付品質。"
-            },
-            {
-                id: "F05",
-                image: "../pic/time%20mark.png",
-                alt: "Video Recording and Timestamps",
-                titleKey: "cue_f5_title",
-                descKey: "cue_f5_desc",
-                hlKey: "cue_f5_hl",
-                fallbackTitle: "視訊錄影與時間戳",
-                fallbackDesc: "錄製現場影片並記錄精確 Cue 時間，提升後續回看效率。",
-                fallbackHl: "可點擊的時間參照可快速定位回放畫面。"
-            },
-            {
-                id: "F06",
-                image: "../pic/sacn%20in.png",
-                alt: "sACN Input Support",
-                titleKey: "cue_f6_title",
-                descKey: "cue_f6_desc",
-                hlKey: "cue_f6_hl",
-                fallbackTitle: "sACN 輸入支援",
-                fallbackDesc: "透過 sACN 網路觸發完成自動化流程，提升現場彈性。",
-                fallbackHl: "支援標準 E1.31，可穩定整合控台網路訊號。"
-            },
-            {
-                id: "F07",
-                image: "../assets/products/etc-cue-photo/feature_console_browser.png",
-                alt: "ETC Console Data Browser",
-                titleKey: "cue_f7_title",
-                descKey: "cue_f7_desc",
-                hlKey: "cue_f7_hl",
-                fallbackTitle: "讀取 ETC 控台資料透視",
-                fallbackDesc: "全新 Tab 2 控台資料瀏覽器。深度透視 Dashboard 11 大核心數據卡片，支援 Cue List 即時免確認回寫，以及 Palette 7合1 整合工作台 (Color, Beam, Intensity, Focus, Preset, Macro, Snapshot) 雙擊直接向控台發送 Fire 指令。",
-                fallbackHl: "特色功能： 採用局部增量定向更新與 0.26ms Fast-Path 直通管線，1005 顆燈 O(1) 查表刷新，操作達 60fps 絲滑無感延遲。"
-            },
-            {
-                id: "F08",
-                image: "../assets/products/etc-cue-photo/feature_adaptive_shutter.png",
-                alt: "Adaptive Shutter & Baseline Follower",
-                titleKey: "cue_f8_title",
-                descKey: "cue_f8_desc",
-                hlKey: "cue_f8_hl",
-                fallbackTitle: "物理四刀自適應刀盤與基準追隨",
-                fallbackDesc: "專業級硬體可視化畫布。採用 Sutherland-Hodgman 多邊形幾何裁剪演算法，具備總成旋轉與 CW/CCW 順逆時針方向切換；獨創現場自適應旋轉原點動態校正 (消弭側光橫掛非零 Pan 原點偏差)，並由【切刀基準追隨管理器】支援 Ctrl/Shift 批次多選拖曳建立基準燈與跟隨者。",
-                fallbackHl: "特色功能： 基準燈切刀參數與補償角度秒級自動廣播同步給所有跟隨者，並支援 ETC OSC RFR 手機端即時畫布聯動。"
-            },
-            {
-                id: "F09",
-                image: "../assets/products/etc-cue-photo/ui_full.png",
-                alt: "Content & Notes Sync",
-                titleKey: "cue_f9_title",
-                descKey: "cue_f9_desc",
-                hlKey: "cue_f9_hl",
-                fallbackTitle: "內容與備註同步",
-                fallbackDesc: "自動同步 ETC Label 與 Node，確保記錄與控台 show file 內容一致。",
-                fallbackHl: "即時同步功能，大幅減少手動輸入備註的時間與錯誤。"
-            },
-            {
-                id: "F10",
-                image: "../assets/products/etc-cue-photo/feature_fixture_monitor.png",
-                alt: "Fixture Monitor Single-Channel Console",
-                titleKey: "cue_f10_title",
-                descKey: "cue_f10_desc",
-                hlKey: "cue_f10_hl",
-                fallbackTitle: "✨ 燈具監視器（一屏零捲軸單燈操控台）",
-                fallbackDesc: "深色控台級單燈全參數監視與即時雙向操控介面，免捲軸一屏整合雙圓形 GOBO 圖案輪盤、四刀切刀光斑、CIE 1931 選色盤與雙稜鏡控制。",
-                fallbackHl: "實機視覺連動：直接讀取本機 ETCnomad 燈庫與 Show 檔，呈現真實圓形 GOBO 圖案與實體色票。"
-            },
-            {
-                id: "F11",
-                image: "../assets/products/etc-cue-photo/feature_xyz_plot.png",
-                alt: "Augment3D XYZ Auto-Plot",
-                titleKey: "cue_f11_title",
-                descKey: "cue_f11_desc",
-                hlKey: "cue_f11_hl",
-                fallbackTitle: "🗺️ Augment3D XYZ 自動燈位圖",
-                fallbackDesc: "直接讀取控台 Augment3D 3D 空間座標，一鍵生成舞台平面燈位圖，支援真實比例、防重疊網格與 Z 軸高度篩選。",
-                fallbackHl: "一鍵轉存編排：支援 Upstage 方向翻轉與畫線選燈，可一鍵轉存為可自由編輯的自訂 Magic Sheet。"
-            },
-            {
-                id: "F12",
-                image: "../assets/products/etc-cue-photo/feature_magic_sheet.png",
-                alt: "Custom Magic Sheet & Direct Selects",
-                titleKey: "cue_f12_title",
-                descKey: "cue_f12_desc",
-                hlKey: "cue_f12_hl",
-                fallbackTitle: "📄 自訂編排 Magic Sheet & Direct Selects",
-                fallbackDesc: "支援無限新增自訂編排分頁的 60fps 自由畫布，並可直接拖曳 Group、Palette、Preset、Macro 與 Snapshot 到畫布上。",
-                fallbackHl: "Live 演出互動：支援框選與畫線軌跡順序選燈直接回傳控台，雙擊任一燈號立即跳轉單燈操控頁。"
-            },
-            {
-                id: "F13",
-                image: "../assets/products/etc-cue-photo/feature_gobo_cropper.png",
-                alt: "GOBO PDF Manual Auto-Cropper Wizard",
-                titleKey: "cue_f13_title",
-                descKey: "cue_f13_desc",
-                hlKey: "cue_f13_hl",
-                fallbackTitle: "🎡 GOBO PDF 說明書自動切圖精靈",
-                fallbackDesc: "直接開啟電腦燈 PDF 多頁說明書、圖片或貼上截圖，自動偵測清單格狀或機械圓盤式 GOBO 圖案並提供即時圓形裁切預覽。",
-                fallbackHl: "一鍵寫入轉盤：標號微調後一鍵批次裁切成圓形透明圖檔，直接套用到燈具監視器的 GOBO 圓盤。"
+            en: {
+              tag: "01 · CONSOLE & CHANNEL BAR",
+              title: "Live Command Line & Quick Intensity Deck",
+              desc: "Shows real-time Eos connection, LIVE/BLIND status, and command line feedback, plus CH/Group selection, fixture probing, and Out / 50% / Full / HL / Home / Sneak buttons.",
+              tip: "✨ Highlight: Enable Auto-Sync to follow whichever channel you select on the console."
             }
-        ];
-
-        let featureIndex = 0;
-        let featureIsFlipping = false;
-
-        function getFeatureText(item, keyName, fallbackName) {
-            if (typeof currentLang !== "undefined" &&
-                typeof translations !== "undefined" &&
-                translations[currentLang] &&
-                item[keyName] &&
-                translations[currentLang][item[keyName]]) {
-                return translations[currentLang][item[keyName]];
+          },
+          {
+            id: 2, x: 1.0, y: 18.8, w: 35.0, h: 78.2, color: "#a855f7", preferSide: "right",
+            zh: {
+              tag: "02 · 雙圓形 GOBO 圖案輪盤",
+              title: "真實圓形 GOBO 1 / GOBO 2 視覺轉盤",
+              desc: "讀取本機 ETCnomad 燈庫或自訂 PDF 切圖，直接顯示可點擊的真實圓形 GOBO 圖案輪盤，支援輪盤模式（Snap/Shake/Spin）與旋轉速度滑桿。",
+              tip: "✨ 亮點：不用死背槽位編號，看圖直接點選想要的圖案！"
+            },
+            en: {
+              tag: "02 · DUAL CIRCULAR GOBO WHEELS",
+              title: "Authentic Visual GOBO 1 & GOBO 2 Dials",
+              desc: "Reads local ETCnomad libraries or custom PDF-cropped artwork to display clickable circular wheels with Wheel Mode, Index/Rotation toggle, and speed sliders.",
+              tip: "✨ Highlight: Click the exact pattern visually instead of memorizing slot numbers."
             }
-            return item[fallbackName];
-        }
-
-        function getPageTexts() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    demoSub: "A practical rehearsal documentation flow that reduces manual screenshot and handoff effort.",
-                    demoTitle: "DEMO FOCUS",
-                    demoNotes: [
-                        "Read ETC console data: Tab 2 Browser, instant Cue List sync, 7-in-1 Palette Fire",
-                        "Physical 4-blade adaptive shutter framing with dynamic origin calibration",
-                        "Blade Baseline Follower Manager with batch Ctrl/Shift master assignment",
-                        "Auto-detect cue changes & CH mode, export Excel/PDF with precision timestamps"
-                    ],
-                    workflow: [
-                        "Connect USB Camera, RTSP stream, or sACN trigger source.",
-                        "Monitor cue/channel events and capture screenshots automatically.",
-                        "Generate structured records with cue metadata and timeline references.",
-                        "Export Excel/PDF plus images for archive and handoff."
-                    ]
-                };
+          },
+          {
+            id: 3, x: 36.6, y: 18.8, w: 30.8, h: 54.0, color: "#22d3ee", preferSide: "right",
+            zh: {
+              tag: "03 · 四刀切刀光斑可視化",
+              title: "物理四刀切刀畫布 + 自適應原點",
+              desc: "即時還原 A / B / C / D 四片切刀裁切形狀。右上角「自適應」按鈕會自動補償側光橫掛或斜掛的角度偏差，讓畫面與舞台光斑完全一致。",
+              tip: "✨ 亮點：內建超低延遲 RTSP 串流，可把切刀畫面直接貼回控台 Magic Sheet！"
+            },
+            en: {
+              tag: "03 · 4-BLADE FRAMING CANVAS",
+              title: "Live Shutter Preview & Adaptive Origin",
+              desc: "Visualizes A/B/C/D framing cuts live. The Adaptive button compensates for non-zero Pan or side-boom mounting angles so on-screen blades match the stage.",
+              tip: "✨ Highlight: Stream this shutter view back into ETC Eos Magic Sheets via built-in RTSP."
             }
-            return {
-                demoSub: "提供實用的排練記錄流程，降低手動截圖與交付整理的人力成本。",
-                demoTitle: "展示重點",
-                demoNotes: [
-                    "讀取 ETC 控台資料：Tab 2 控台資料瀏覽器、Cue List 免確認回寫、Palette 7合1 雙擊 Fire",
-                    "物理四刀自適應刀盤：Sutherland-Hodgman 幾何裁剪、現場非零原點動態校正",
-                    "切刀基準追隨管理器：Ctrl/Shift 批次多選拖曳建立基準燈與跟隨者，參數自動同步",
-                    "自動偵測 Cue 變化與 CH 模式，視訊錄影時間戳並匯出專業 Excel/PDF 報表"
-                ],
-                workflow: [
-                    "連接 USB Camera、RTSP 串流或 sACN 觸發來源。",
-                    "監看 Cue 或 Channel 事件並自動完成截圖記錄。",
-                    "產生含 Cue 資訊與時間軸參照的結構化資料。",
-                    "匯出 Excel/PDF 與圖片，供歸檔與交接使用。"
-                ]
-            };
-        }
-
-        function applyPageTexts() {
-            const t = getPageTexts();
-            const demoSub = document.getElementById("demo-sub");
-            const demoFocusTitle = document.getElementById("demo-focus-title");
-            if (demoSub) demoSub.textContent = t.demoSub;
-            if (demoFocusTitle) demoFocusTitle.textContent = t.demoTitle;
-            t.demoNotes.forEach((text, i) => {
-                const el = document.getElementById(`demo-note-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-            t.workflow.forEach((text, i) => {
-                const el = document.getElementById(`workflow-step-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-        }
-
-        function getFeatureTotal() {
-            return featureItems.length;
-        }
-
-        function renderFeatureMedia(item) {
-            return `<img src="${item.image}" alt="${item.alt}">`;
-        }
-
-        function renderFeaturePage(item) {
-            if (!item) return "";
-            const title = getFeatureText(item, "titleKey", "fallbackTitle");
-            const desc = getFeatureText(item, "descKey", "fallbackDesc");
-            const hl = getFeatureText(item, "hlKey", "fallbackHl");
-
-            return `
-                <div class="feature-media">
-                    ${renderFeatureMedia(item)}
-                </div>
-                <div class="feature-body">
-                    <span class="feature-id">${item.id}</span>
-                    <h3>${title}</h3>
-                    <p>${desc}</p>
-                    <div class="feature-highlight">${hl}</div>
-                </div>
-            `;
-        }
-
-        function getLocalHeadingLabels() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    featuresHeading: "CORE FEATURES",
-                    featuresSub: "Flip left/right to inspect one feature at a time in large format.",
-                    integrationHeading: "SEAMLESS WORKFLOW",
-                    integrationSub: "Capture, organize, and export cue evidence in one pass to reduce post-show documentation time.",
-                    indicatorPrefix: "FEATURE"
-                };
+          },
+          {
+            id: 4, x: 36.6, y: 73.2, w: 30.8, h: 23.8, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "04 · 切刀推桿與雙稜鏡",
+              title: "四刀推進 / 傾角 + 總成旋轉與雙稜鏡",
+              desc: "包含刀組旋轉、一鍵「全退刀」、A～D 刀推進%與傾角滑桿，拉動立即回寫控台；下方折疊面板整合雙稜鏡 / Beam Fx 1 & 2 控制。",
+              tip: "✨ 亮點：搭配「基準燈追隨」，調好一台基準燈、整排跟隨燈自動同步。"
+            },
+            en: {
+              tag: "04 · BLADE SLIDERS & DUAL PRISMS",
+              title: "Fine Shutter Controls & Beam Fx 1 / 2",
+              desc: "Assembly rotation, Clear All Blades, and individual A–D thrust/angle sliders with bi-directional console sync, plus Dual Prism / Beam Fx controls.",
+              tip: "✨ Highlight: Pair with Baseline Follower to auto-sync entire fixture groups."
             }
-            return {
-                featuresHeading: "核心功能",
-                featuresSub: "左右翻頁查看功能重點，每次聚焦一個項目。",
-                integrationHeading: "無縫工作流程",
-                integrationSub: "一次完成截圖記錄、整理與匯出，降低演出後的文檔整理時間。",
-                indicatorPrefix: "功能"
-            };
-        }
-
-        function applyLocalHeadings() {
-            const labels = getLocalHeadingLabels();
-            const featuresHeading = document.getElementById("features-heading");
-            const featuresSub = document.getElementById("features-sub");
-            const integrationHeading = document.getElementById("integration-heading");
-            const integrationSub = document.getElementById("integration-sub");
-            if (featuresHeading) featuresHeading.textContent = labels.featuresHeading;
-            if (featuresSub) featuresSub.textContent = labels.featuresSub;
-            if (integrationHeading) integrationHeading.textContent = labels.integrationHeading;
-            if (integrationSub) integrationSub.textContent = labels.integrationSub;
-        }
-
-        function renderFeatureSpread() {
-            const single = document.getElementById("feature-page-single");
-            const indicator = document.getElementById("feature-page-indicator");
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            if (!single || !indicator || !prevBtn || !nextBtn) return;
-
-            const total = getFeatureTotal();
-            const current = featureItems[featureIndex];
-            const labels = getLocalHeadingLabels();
-
-            single.innerHTML = renderFeaturePage(current);
-            indicator.textContent = `${labels.indicatorPrefix} ${featureIndex + 1} / ${total}`;
-
-            if (total <= 1) {
-                prevBtn.disabled = true;
-                nextBtn.disabled = true;
+          },
+          {
+            id: 5, x: 68.0, y: 18.8, w: 31.0, h: 40.5, color: "#f472b6", preferSide: "left",
+            zh: {
+              tag: "05 · CIE 1931 色彩引擎",
+              title: "CIE 1931 彩度選色盤",
+              desc: "採用與 ETC Eos 相同的 CIE 1931 X/Y 色度空間，支援色盤直點取色、精準數值輸入、「白光」復位與即時「送出」。",
+              tip: "✨ 亮點：跨廠牌不同色片 LED 燈具都能調出一致精準的目標顏色。"
+            },
+            en: {
+              tag: "05 · CIE 1931 COLOR ENGINE",
+              title: "Precision CIE 1931 Chromaticity Picker",
+              desc: "Matches ETC Eos CIE 1931 X/Y color space. Click or drag on the gamut, type exact X/Y values, or use White Reset and Send.",
+              tip: "✨ Highlight: Match colors accurately across mixed LED fixture brands."
             }
-        }
-
-        function flipFeature(direction) {
-            const book = document.getElementById("feature-book");
-            if (!book || featureIsFlipping) return;
-
-            const total = getFeatureTotal();
-            if (total <= 1) return;
-
-            featureIsFlipping = true;
-            const cls = direction === "next" ? "is-next" : "is-prev";
-            book.classList.add(cls);
-
-            setTimeout(() => {
-                if (direction === "next") {
-                    featureIndex = (featureIndex + 1) % total;
-                } else {
-                    featureIndex = (featureIndex - 1 + total) % total;
-                }
-                renderFeatureSpread();
-            }, 280);
-
-            setTimeout(() => {
-                book.classList.remove(cls);
-                featureIsFlipping = false;
-            }, 620);
-        }
-
-        function setupFeatureBook() {
-            applyLocalHeadings();
-            applyPageTexts();
-            renderFeatureSpread();
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            prevBtn?.addEventListener("click", () => flipFeature("prev"));
-            nextBtn?.addEventListener("click", () => flipFeature("next"));
-        }
-
-        function syncManualLinks() {
-            const lang = localStorage.getItem("lang") || "zh";
-            const href = lang === "en" ? "../Manual/ETC_Cue_Manual_en.html" : "../Manual/ETC_Cue_Manual.html";
-            const top = document.getElementById("manual-link");
-            if (top) top.href = href;
-        }
-
-        function bootstrapProductPage() {
-            if (typeof applyTranslations === "function") {
-                applyTranslations();
+          },
+          {
+            id: 6, x: 68.0, y: 59.8, w: 31.0, h: 37.2, color: "#fbbf24", preferSide: "left",
+            zh: {
+              tag: "06 · 動態光學與特效區",
+              title: "依燈具實際能力自動顯示參數",
+              desc: "選取燈號後自動偵測其支援的光學功能，動態生成頻閃、光圈、霧化、Zoom、Focus、動畫輪等控制項，介面乾淨不雜亂。",
+              tip: "✨ 亮點：零捲軸一屏搞定洗牆燈、光束燈與切割燈的所有微調。"
+            },
+            en: {
+              tag: "06 · DYNAMIC OPTICS & FX",
+              title: "Fixture-Aware Optical & Effect Controls",
+              desc: "Automatically detects applicable parameters for the active fixture (Strobe, Iris, Frost, Zoom, Focus, Animation Wheel) with zero screen clutter.",
+              tip: "✨ Highlight: Zero-scroll deck adapts automatically to Wash, Beam, or Profile fixtures."
             }
-            syncManualLinks();
-            setupFeatureBook();
-        }
+          }
+        ]
+      },
+      {
+        key: "capture",
+        image: "../assets/products/etc-cue-photo/ui_full.png",
+        compact: false,
+        tab: { zh: "📸 截圖記錄主畫面", en: "📸 Capture & Logging" },
+        title: { zh: "📸 截圖記錄工作台（Cue / CH 自動拍照與錄影）", en: "📸 Capture & Logging Workspace (Cue / CH Auto-Snap & Video)" },
+        desc: {
+          zh: "排練現場的核心紀錄頁：自動監聽控台 Cue 與 CH 指令、即時監看視訊與音量表，並同步建立可匯出 Excel/PDF 的圖文表格。",
+          en: "Your live rehearsal logging hub: watches console Cue & CH events, monitors live video & audio VU, and builds export-ready tables."
+        },
+        hotspots: [
+          {
+            id: 1, x: 0.4, y: 3.6, w: 56.5, h: 6.2, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 頂層 6 大工作台分頁",
+              title: "一站切換全功能模組",
+              desc: "在截圖記錄、控台資料瀏覽器、燈具監視器、XYZ 自動燈位與無限自訂 Magic Sheet（點「＋」新增）之間無縫切換。",
+              tip: "✨ 亮點：演出前中後所有需求集中在同一個視窗，不必開四五套軟體。"
+            },
+            en: {
+              tag: "01 · TOP WORKSPACE TABS",
+              title: "Seamless Multi-Workspace Navigation",
+              desc: "Switch instantly between Capture, Console Browser, Fixture Monitor, XYZ Auto-Plot, and unlimited custom Magic Sheet tabs via '+'.",
+              tip: "✨ Highlight: Everything you need from load-in to show archiving in one window."
+            }
+          },
+          {
+            id: 2, x: 0.6, y: 10.5, w: 53.6, h: 48.2, color: "#a855f7", preferSide: "right",
+            zh: {
+              tag: "02 · 視訊預覽與音訊監看",
+              title: "多訊號源即時畫面 + 左側音訊 VU 表",
+              desc: "支援 USB 攝影機、NDI 區網視訊與 RTSP 串流輸入，左側內建即時音量條與監聽開關，錄影時同步收錄現場音訊。",
+              tip: "✨ 亮點：可搭配 NDI 擷取 Augment3D 或現場機位畫面，零延遲清晰記錄。"
+            },
+            en: {
+              tag: "02 · VIDEO & AUDIO MONITOR",
+              title: "Live Multi-Source Preview + Audio VU Meter",
+              desc: "Supports USB cameras, NDI network video, and RTSP streams with a built-in audio VU meter and live monitor toggle for video recording.",
+              tip: "✨ Highlight: Capture live stage cameras or Augment3D feeds seamlessly via NDI."
+            }
+          },
+          {
+            id: 3, x: 54.6, y: 10.5, w: 45.0, h: 43.2, color: "#34d399", preferSide: "left",
+            zh: {
+              tag: "03 · 大字號即時狀態看板",
+              title: "Cue / CH 狀態一目了然",
+              desc: "遠距離也能清楚辨識目前控台正在執行的 Cue 編號、進度或 CH 指令狀態，避免排練節奏混亂。",
+              tip: "✨ 亮點：OSC 收到 Cue 完成 100% 時自動閃燈觸發拍照，絕不漏拍。"
+            },
+            en: {
+              tag: "03 · LARGE STATUS HUD",
+              title: "High-Visibility Cue / CH Status Display",
+              desc: "Clear at-a-glance display of the active Cue or Channel command even from across the tech table.",
+              tip: "✨ Highlight: Automatically triggers capture when a Cue completes to 100%."
+            }
+          },
+          {
+            id: 4, x: 54.6, y: 54.2, w: 45.0, h: 9.0, color: "#fbbf24", preferSide: "left",
+            zh: {
+              tag: "04 · 模式切換與錄影快控",
+              title: "CUE / CH 模式、開始錄影與從控台導入清單",
+              desc: "快速切換 CUE 自動記錄或 CH 單燈檢修模式；一鍵開啟「開始錄影」同步寫入時間戳、「手動截圖」，或直接「從控台導入 Cue 清單」。",
+              tip: "✨ 亮點：CH 模式會自動等燈光亮度到位後才延遲拍照，畫面張張準確。"
+            },
+            en: {
+              tag: "04 · MODE & CAPTURE CONTROLS",
+              title: "CUE / CH Modes, Video Record & Console Import",
+              desc: "Toggle between CUE and CH logging modes, start timestamped video recording, snap manually, or import the entire Cue list from Eos.",
+              tip: "✨ Highlight: CH mode smartly waits for intensity levels to settle before snapping."
+            }
+          },
+          {
+            id: 5, x: 0.6, y: 63.6, w: 98.8, h: 33.0, color: "#f472b6", preferSide: "top",
+            zh: {
+              tag: "05 · 圖文記錄表格與雙向回放",
+              title: "自動同步備註、時間戳跳轉與報表匯出",
+              desc: "即時列出每一筆 Cue 號碼、秒數、錄影時間戳、Label 內容、Notes 備註與高清縮圖；雙擊時間戳直接用播放器跳轉至影片該秒數！",
+              tip: "✨ 亮點：上方選單「匯出」可一鍵產生排版精美的繁體中文 Excel / PDF 交付報表。"
+            },
+            en: {
+              tag: "05 · RECORD TABLE & JUMP-BACK",
+              title: "Synced Notes, Video Timestamps & Report Export",
+              desc: "Lists Cue #, fade time, video timestamp, Label, Notes, and thumbnails. Double-click any timestamp to jump directly to that moment in the recorded MP4.",
+              tip: "✨ Highlight: Export formatted Excel or PDF deliverables in one click."
+            }
+          }
+        ]
+      },
+      {
+        key: "browser",
+        image: "../assets/products/etc-cue-photo/feature_console_browser.png",
+        compact: false,
+        tab: { zh: "📋 控台資料瀏覽器", en: "📋 Console Browser" },
+        title: { zh: "📋 控台資料瀏覽器（9 大子模組雙向透視）", en: "📋 Console Data Browser (9-Module Live Telemetry)" },
+        desc: {
+          zh: "免切畫面直接透視整台 ETC Eos Show 檔：即時數據總覽、Cue List 免確認回寫與 Palette 7 合 1 雙擊 Fire。",
+          en: "Inspect your entire ETC Eos showfile live: 11 telemetry cards, instant Cue List sync-back, and 7-in-1 Palette direct Fire."
+        },
+        hotspots: [
+          {
+            id: 1, x: 0.3, y: 10.0, w: 11.7, h: 50.0, color: "#38bdf8", preferSide: "right",
+            zh: {
+              tag: "01 · 9 大資料與工具導覽",
+              title: "總覽 · Cue List · Patch · Group · Palette · Effect · Cue Sheet · GOBO · 切刀",
+              desc: "左側整合 9 大控台資料與設定子頁：除了即時檢視 Show 檔與免確認回寫 Cue 備註外，2.0 更內建專屬「GOBO 設定」與「切刀設定」分頁！",
+              tip: "✨ 亮點：Palette 7 合 1 工作台支援雙擊直接向控台發送 Fire 指令。"
+            },
+            en: {
+              tag: "01 · 9-MODULE SIDEBAR",
+              title: "Browse Showfile Data + GOBO & Shutter Setup",
+              desc: "Includes Dashboard, Cue List, Patch & DMX, Group, 7-in-1 Palette, Effect, Cue Sheet, plus dedicated 2.0 GOBO Settings and Shutter Settings tabs.",
+              tip: "✨ Highlight: Double-click any Palette, Preset, Macro, or Snapshot to Fire live on Eos."
+            }
+          },
+          {
+            id: 2, x: 13.0, y: 11.5, w: 85.8, h: 10.0, color: "#34d399", preferSide: "bottom",
+            zh: {
+              tag: "02 · 控台連線與 Show 檔標頭",
+              title: "即時顯示控台版本與目前載入 Show 名稱",
+              desc: "即時回饋目前連線中的 ETC Eos 系統版本、Show 檔名與連線燈號，隨時確認雙向同步狀態。",
+              tip: "✨ 亮點：支援千顆燈 60fps 局部增量刷新，操作完全不卡頓。"
+            },
+            en: {
+              tag: "02 · CONSOLE HEADER",
+              title: "Active Showfile & Connection Indicator",
+              desc: "Shows connected ETC Eos version, loaded showfile name, and live connection status at a glance.",
+              tip: "✨ Highlight: Incremental 60fps updates stay smooth even with 1,000+ patched fixtures."
+            }
+          },
+          {
+            id: 3, x: 13.0, y: 24.0, w: 85.8, h: 54.0, color: "#a855f7", preferSide: "left",
+            zh: {
+              tag: "03 · 11 大即時統計儀表板",
+              title: "全場資料量一眼掌握、點擊直達",
+              desc: "清楚呈現 Patch、Cue List、Group、Effect、4 種 Palette、Preset、Macro 與 Snapshot 的總數，點擊任一張卡片直接跳轉該頁並可雙擊 Fire。",
+              tip: "✨ 亮點：拿來當作第二螢幕的 Palette / Macro / Snapshot 快捷觸發板超順手！"
+            },
+            en: {
+              tag: "03 · 11 LIVE METRIC CARDS",
+              title: "Click-Through Showfile Dashboard",
+              desc: "Displays counts for Patch, Cue List, Groups, Effects, all 4 Palettes, Presets, Macros, and Snapshots. Click any card to inspect or double-click to Fire.",
+              tip: "✨ Highlight: Doubles as a fast second-screen Palette / Macro / Snapshot trigger deck."
+            }
+          },
+          {
+            id: 4, x: 0.3, y: 88.2, w: 11.7, h: 8.6, color: "#fbbf24", preferSide: "right",
+            zh: {
+              tag: "04 · 智慧自動同步開關",
+              title: "⚡ 切換頁面即自動同步最新資料",
+              desc: "勾選後，每次切換子分頁時會自動向控台拉取該頁最新變更，省去一直手動按刷新的麻煩。",
+              tip: "✨ 亮點：右下角也提供「全部重新同步」按鈕，換 Show 檔一鍵整包更新。"
+            },
+            en: {
+              tag: "04 · AUTO-SYNC TOGGLE",
+              title: "⚡ Sync Automatically on Tab Switch",
+              desc: "When enabled, switching to any sub-tab automatically fetches the latest data from your console.",
+              tip: "✨ Highlight: Or hit 'Resync All' on the bottom right whenever you load a new showfile."
+            }
+          },
+          {
+            id: 5, x: 13.0, y: 80.5, w: 85.8, h: 16.0, color: "#f472b6", preferSide: "top",
+            zh: {
+              tag: "05 · 進階專業工具與全部重新同步",
+              title: "圖文 Cue Sheet（NDI 聯動）· GOBO 圖案輪設定 · 切刀映射與基準設定",
+              desc: "底部提供 3 大進階專業工具快捷按鈕，直達 NDI 圖文報表、GOBO 圖案輪設定與「切刀基準追隨管理器」，右側可一鍵「全部重新同步」。",
+              tip: "✨ 亮點：設定基準燈與跟隨燈後，改一台切刀整排燈具自動同步！"
+            },
+            en: {
+              tag: "05 · PRO TOOLS & FULL RESYNC",
+              title: "Visual Cue Sheet (NDI) · GOBO Wheel Setup · Shutter Baseline Manager",
+              desc: "Three quick-launch buttons for NDI Visual Cue Sheet, GOBO Wheel configuration, and Shutter Mapping / Baseline Follower, plus one-click Resync All.",
+              tip: "✨ Highlight: Configure master/follower fixtures once and auto-sync shutters across trusses."
+            }
+          }
+        ]
+      },
+      {
+        key: "xyz",
+        image: "../assets/products/etc-cue-photo/feature_xyz_plot.png",
+        compact: false,
+        tab: { zh: "🗺️ XYZ 自動燈位", en: "🗺️ XYZ Auto-Plot" },
+        title: { zh: "🗺️ Augment3D XYZ 自動燈位圖", en: "🗺️ Augment3D XYZ Auto-Plot" },
+        desc: {
+          zh: "免手動拉圖！直接從控台讀取 Augment3D 3D 空間座標，一鍵生成精準平面燈位圖並可轉存成可編輯 Magic Sheet。",
+          en: "Skip manual plotting — import Augment3D coordinates from Eos to generate a stage plan in one click and convert it into a Magic Sheet."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 14.5, w: 41.5, h: 4.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 座標讀取與排列模式",
+              title: "3 種佈局模式 + Z 軸高度篩選",
+              desc: "點「重新讀取控台 XYZ」立即載入 3D 燈位；可切換「真實舞台比例 (XY 公尺)」、「四象限防重疊網格」或「依燈型分組」，並依 Z 高度篩選高空、側光與地板燈。",
+              tip: "✨ 亮點：側光桿垂直堆疊的燈具也能輕鬆分層檢視不重疊！"
+            },
+            en: {
+              tag: "01 · LAYOUT & Z-HEIGHT FILTER",
+              title: "3 Plot Modes + Z-Axis Height Filter",
+              desc: "Fetch 3D coordinates from Eos and toggle between True Stage Scale, Anti-Overlap Quadrant Grid, or Fixture-Type Grouping, plus Z-height filtering.",
+              tip: "✨ Highlight: Easily separate stacked side-boom, overhead, and floor fixtures."
+            }
+          },
+          {
+            id: 2, x: 43.0, y: 14.5, w: 32.5, h: 4.5, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 比例縮放、方向與畫線選燈",
+              title: "Upstage 翻轉 + 畫線軌跡順序選燈",
+              desc: "自由調整 px/m 顯示比例、切換「Upstage 在上方」配合舞台師習慣視角，並開啟「畫線選燈」用滑鼠畫一條線即按順序選取整排燈具回傳控台。",
+              tip: "✨ 亮點：做跑燈順序（Fan / Chase）選燈超快，不用一顆一顆敲數字鍵盤。"
+            },
+            en: {
+              tag: "02 · SCALE, FLIP & DRAW SELECT",
+              title: "Upstage Flip & Draw-Path Fixture Selection",
+              desc: "Adjust scale (px/m), flip Upstage orientation, and enable Draw Select to drag a stroke across fixtures and select them in exact order on the console.",
+              tip: "✨ Highlight: Instant ordered selection for fans and chases without typing channels."
+            }
+          },
+          {
+            id: 3, x: 84.5, y: 14.5, w: 14.5, h: 4.5, color: "#34d399", preferSide: "left",
+            zh: {
+              tag: "03 · 一鍵轉存編排",
+              title: "➕ 轉存為自訂編排頁 + 全覽置中",
+              desc: "對自動產出的燈位滿意後，按「轉存為自訂編排頁」就會直接複製成一張可自由調整、疊加舞台底圖與 Direct Selects 按鈕的自訂 Magic Sheet！",
+              tip: "✨ 亮點：30 秒完成原本要拉半小時的 Magic Sheet 初始排位。"
+            },
+            en: {
+              tag: "03 · CONVERT TO MAGIC SHEET",
+              title: "One-Click Export to Custom Magic Sheet",
+              desc: "Happy with the auto-generated plot? Click 'Convert to Custom Sheet' to turn it into a fully editable Magic Sheet with backgrounds and Direct Selects.",
+              tip: "✨ Highlight: Turn a 30-minute manual layout job into a 30-second one-click start."
+            }
+          },
+          {
+            id: 4, x: 1.0, y: 20.0, w: 98.0, h: 75.5, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "04 · 舞台座標平面畫布",
+              title: "以 (0, 0) 舞台中心為基準的即時互動燈位",
+              desc: "每顆燈位即時反映亮度、顏色、GOBO 與切刀狀態；支援滾輪縮放、拖曳平移，雙擊任一燈號立即跳轉到「✨ 燈具監視器」做單燈精調。",
+              tip: "✨ 亮點：全場燈況所見即所得，找燈、點燈、改燈一氣呵成。"
+            },
+            en: {
+              tag: "04 · STAGE COORDINATE CANVAS",
+              title: "Live Stage Plot Centered at (0, 0)",
+              desc: "Every fixture icon shows live intensity, color, GOBO, and shutter state. Zoom, pan, and double-click any fixture to jump straight into Fixture Monitor.",
+              tip: "✨ Highlight: Locate, select, and fine-tune any light on stage effortlessly."
+            }
+          }
+        ]
+      },
+      {
+        key: "magicsheet",
+        image: "../assets/products/etc-cue-photo/feature_magic_sheet.png",
+        compact: false,
+        tab: { zh: "📄 自訂 Magic Sheet", en: "📄 Magic Sheet" },
+        title: { zh: "📄 自訂編排 Magic Sheet & Direct Selects", en: "📄 Custom Magic Sheet & Direct Selects" },
+        desc: {
+          zh: "60fps 自由編排畫布：支援無限分頁、拖曳 ETC Direct Selects 色盤/光束按鈕、分組框線與 Live 演出防誤觸模式。",
+          en: "60fps custom layout canvas supporting unlimited tabs, drag-and-drop ETC Direct Selects, grouped fixture blocks, and Live lock mode."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 14.8, w: 41.5, h: 4.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 編輯 / 演出模式與快控列",
+              title: "雙模式切換 + At Full / At 0 / Clear / Sneak / 存 Group",
+              desc: "排練時切「編輯模式」自由排燈與加按鈕；上台切「演出互動模式」鎖定排版防誤觸，並可直接選燈後一鍵 At Full、At 0、Clear、Sneak 或直接存成控台 Group。",
+              tip: "✨ 亮點：支援「畫線順序選燈」，現場快速拉一筆就把這排燈依序選起來！"
+            },
+            en: {
+              tag: "01 · EDIT / LIVE MODE & QUICK ACTIONS",
+              title: "Lockable Live Mode + Instant Console Actions",
+              desc: "Arrange layouts in Edit Mode, then lock into Live Mode for show safety. Trigger Draw-Select, At Full, At 0, Clear, Sneak, or Record Group right from the bar.",
+              tip: "✨ Highlight: Safe for live shows — zero risk of accidentally dragging icons."
+            }
+          },
+          {
+            id: 2, x: 64.5, y: 14.8, w: 34.5, h: 4.5, color: "#34d399", preferSide: "bottom",
+            zh: {
+              tag: "02 · 視覺篩選與存檔管理",
+              title: "GOBO 圖案顯示切換 + 版面載入/另存",
+              desc: "可切換畫布上燈具的顯示層級與 GOBO 顯示方式（圖案＋編號），並支援把整套客製化 Magic Sheet 另存檔案或跨場次快速載入。",
+              tip: "✨ 亮點：可為不同劇目或場館建立專屬編排檔，巡演帶著走。"
+            },
+            en: {
+              tag: "02 · DISPLAY OPTIONS & PRESETS",
+              title: "GOBO Display Toggle + Save / Load Layouts",
+              desc: "Toggle fixture visibility filters and GOBO artwork+number display, plus Save/Load custom layout files for touring or recurring venues.",
+              tip: "✨ Highlight: Carry your favorite custom layouts from venue to venue."
+            }
+          },
+          {
+            id: 3, x: 4.2, y: 41.5, w: 45.0, h: 52.0, color: "#a855f7", preferSide: "right",
+            zh: {
+              tag: "03 · ETC Direct Selects 拖曳按鈕",
+              title: "Color / Beam / Focus Palette、Group、Macro 一鍵點觸",
+              desc: "直接把控台裡的 Color Palette (CP)、Beam Palette (BP)、Preset、Macro、Snapshot 拖到畫布上排成按鈕牆，演出時像觸控控台一樣單擊直接套用！",
+              tip: "✨ 亮點：支援觸控螢幕操作，把筆電或平板瞬間變成 ETC 延伸觸控台。"
+            },
+            en: {
+              tag: "03 · ETC DIRECT SELECTS",
+              title: "Clickable Color / Beam Palettes, Groups & Macros",
+              desc: "Drag Color Palettes (CP), Beam Palettes (BP), Presets, Macros, and Snapshots directly onto your canvas for one-tap triggering during shows.",
+              tip: "✨ Highlight: Works great on touchscreens as an extended Eos control surface."
+            }
+          },
+          {
+            id: 4, x: 49.8, y: 56.5, w: 49.2, h: 39.0, color: "#fbbf24", preferSide: "left",
+            zh: {
+              tag: "04 · 分區群組燈位方塊",
+              title: "依燈具品項框選分類 + 雙擊跳單燈操控",
+              desc: "可用彩色虛線框與標題整理不同桿位或燈型（如 Wash ZB7、XA 500 切割燈），每個燈號方塊即時顯示當前亮度；雙擊任一燈號直接跳到燈具監視器精調。",
+              tip: "✨ 亮點：支援框選複數燈具直接回傳控台指令列，排燈直覺又飛快。"
+            },
+            en: {
+              tag: "04 · GROUPED FIXTURE BLOCKS",
+              title: "Color-Coded Rig Zones + Double-Click to Monitor",
+              desc: "Organize fixtures by type or truss with labeled dashed frames. Each tile shows live intensity; box-select to send to Eos or double-click to open Fixture Monitor.",
+              tip: "✨ Highlight: Visual rig layout makes multi-fixture selection effortless."
+            }
+          }
+        ]
+      },
+      {
+        key: "gobo",
+        image: "../assets/products/etc-cue-photo/feature_gobo_cropper.png",
+        compact: false,
+        tab: { zh: "🎡 GOBO PDF 切圖", en: "🎡 GOBO PDF Cropper" },
+        title: { zh: "🎡 GOBO PDF 說明書自動切圖精靈", en: "🎡 GOBO PDF Manual Auto-Cropper Wizard" },
+        desc: {
+          zh: "遇到燈庫沒有內建圖案的電腦燈？直接丟進原廠 PDF 說明書或截圖，自動抓圓、一鍵裁成 256×256 圓形透明圖案塞進轉盤！",
+          en: "Got a moving light without built-in GOBO icons? Drop in its PDF manual or screenshot to auto-detect and batch-crop transparent circular icons."
+        },
+        hotspots: [
+          {
+            id: 1, x: 0.6, y: 0.8, w: 70.0, h: 4.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 匯入來源與自動偵測",
+              title: "開 PDF / 圖片 / 貼上截圖 + 雙引擎自動抓圓",
+              desc: "支援直接開啟多頁 PDF 說明書或 `Ctrl+V` 貼上截圖，一鍵執行「自動偵測（清單格狀）」或「自動偵測（機械圓盤）」，也提供「拉框均分」與「環狀套版」。",
+              tip: "✨ 亮點：不管是表格排法還是整片圓盤照片，通通一鍵精準圈出來！"
+            },
+            en: {
+              tag: "01 · IMPORT & AUTO-DETECTION",
+              title: "PDF / Image / Paste + Grid & Wheel Auto-Detect",
+              desc: "Open multi-page PDF manuals or press Ctrl+V to paste a screenshot, then run Auto-Detect (Grid List or Mechanical Wheel), Uniform Grid, or Radial Template.",
+              tip: "✨ Highlight: Handles both datasheet tables and mechanical wheel diagrams automatically."
+            }
+          },
+          {
+            id: 2, x: 0.6, y: 5.4, w: 58.5, h: 4.2, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 圓形微調與編號工具列",
+              title: "手動補圓、統一半徑與自動重排標號",
+              desc: "可自由「新增圓形」、輸入精準半徑或按「統一半徑」讓全部 GOBO 大小一致，並支援雙擊改標號與一鍵「重排標號」。",
+              tip: "✨ 亮點：按住 Shift＋滾輪可一次同步縮放所有圓圈大小，超省時間。"
+            },
+            en: {
+              tag: "02 · CIRCLE TUNING & NUMBERING",
+              title: "Add Circles, Unify Radius & Auto-Renumber",
+              desc: "Manually add circles, unify radii across every detected GOBO in one click, double-click to edit slot numbers, or auto-renumber sequentially.",
+              tip: "✨ Highlight: Hold Shift + scroll wheel to resize all circles simultaneously."
+            }
+          },
+          {
+            id: 3, x: 86.5, y: 11.2, w: 13.0, h: 82.0, color: "#34d399", preferSide: "left",
+            zh: {
+              tag: "03 · 即時圓形裁切預覽欄",
+              title: "所見即所得的透明圓形預覽",
+              desc: "右側即時顯示每一顆標記完成的 GOBO 圓形裁切結果，確認沒有切歪或留白邊再匯入。",
+              tip: "✨ 亮點：裁切結果會自動轉成高對比透明背景 PNG，套在深色轉盤上超清晰。"
+            },
+            en: {
+              tag: "03 · LIVE CROP PREVIEW",
+              title: "WYSIWYG Circular Preview Strip",
+              desc: "Preview every marked GOBO's circular crop live on the right panel to verify centering and clean edges before exporting.",
+              tip: "✨ Highlight: Outputs crisp 256×256 transparent PNGs ready for dark-mode wheels."
+            }
+          },
+          {
+            id: 4, x: 0.6, y: 94.0, w: 98.8, h: 5.5, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "04 · 一鍵套用到 GOBO 轉盤",
+              title: "指定目標輪盤（Gobo 1 / 2）與起始槽位",
+              desc: "選好要寫入「Gobo 1 盤」或「Gobo 2 盤」以及起始槽位（例如 #1 對應槽位 2，避開 Open），按右下角「✂️ 一鍵裁切並套用到圓形轉盤」即大功告成！",
+              tip: "✨ 亮點：切完立刻在燈具監視器生效，並自動存進該燈型設定檔永久沿用。"
+            },
+            en: {
+              tag: "04 · ONE-CLICK WHEEL APPLY",
+              title: "Target Gobo Wheel & Starting Slot Mapping",
+              desc: "Choose Gobo 1 or Gobo 2 and set the starting slot (e.g., Slot 2 after Open), then click 'Crop & Apply to Wheel' to populate your Fixture Monitor instantly.",
+              tip: "✨ Highlight: Saved permanently to the fixture profile for all future shows."
+            }
+          }
+        ]
+      },
+      {
+        key: "settings",
+        image: "../pic/etc cue PIC 4.0 manual_images/04_settings_dialog.png",
+        compact: true,
+        tab: { zh: "⚙️ 視訊與 RTSP 設定", en: "⚙️ Video & RTSP" },
+        title: { zh: "⚙️ 視訊來源與切刀 RTSP 串流輸出設定", en: "⚙️ Video Source & Shutter RTSP Stream Settings" },
+        desc: {
+          zh: "集中配置攝影機 / NDI / RTSP 輸入，並一鍵開啟超低延遲「切刀圖案 RTSP 串流」反推回 ETC 控台螢幕監看。",
+          en: "Configure USB / NDI / RTSP capture sources and enable the built-in ultra-low-latency Shutter RTSP server for ETC consoles."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.4, y: 1.4, w: 30.5, h: 5.2, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 三大連線設定分頁",
+              title: "OSC 設定 / 視訊來源 / sACN DMX",
+              desc: "一站整合 ETC 控台 IP/Port、視訊音訊來源與 sACN DMX 觸發通道設定，介面簡潔明確。",
+              tip: "✨ 亮點：所有設定自動保存，下次開軟體直接自動重連。"
+            },
+            en: {
+              tag: "01 · UNIFIED SETTINGS TABS",
+              title: "OSC · Video Source · sACN DMX",
+              desc: "All console IP/ports, video/audio inputs, and sACN DMX trigger channels organized cleanly in one dialog.",
+              tip: "✨ Highlight: Settings persist automatically for instant reconnection on next launch."
+            }
+          },
+          {
+            id: 2, x: 2.2, y: 8.2, w: 95.6, h: 35.5, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 視訊與音訊輸入來源",
+              title: "USB 攝影機 / NDI / RTSP + 獨立音訊源 + 水平翻轉",
+              desc: "切換來源類型後點「搜尋」即可自動列出電腦攝影機或區網 NDI 來源，也能指定獨立音訊裝置搭配錄影，下方可勾選「水平翻轉（左右鏡像）」。",
+              tip: "✨ 亮點：倒掛或背向攝影機勾選水平翻轉就能輕鬆校正方向。"
+            },
+            en: {
+              tag: "02 · VIDEO & AUDIO SOURCES",
+              title: "USB Camera / NDI / RTSP + Audio Input + Mirror Flip",
+              desc: "Select input type and click Search to auto-discover local cameras or NDI feeds, with audio input selection and horizontal mirror flip.",
+              tip: "✨ Highlight: Mirror flip corrects inverted or rear-stage camera placements."
+            }
+          },
+          {
+            id: 3, x: 2.2, y: 45.2, w: 95.6, h: 25.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 切刀圖案 RTSP 串流反推控台",
+              title: "免裝外掛！把切刀即時光斑串流進 ETC Magic Sheet",
+              desc: "勾選「啟用切刀圖案 RTSP 輸出」後點「複製網址」，到 ETC Eos 原生 Magic Sheet 新增 Streaming Video 物件貼上即可，固定 384×384 @ 20fps、延遲小於 80ms！",
+              tip: "✨ 亮點：不佔電腦與網路負擔，讓你在控台本機螢幕上直接看切刀形狀！"
+            },
+            en: {
+              tag: "03 · SHUTTER RTSP STREAMING SERVER",
+              title: "Stream Live Shutter Shapes Back into Eos Magic Sheets",
+              desc: "Enable RTSP output, click Copy URL, and paste into an Eos Magic Sheet Streaming Video object. Runs at 384×384 @ 20fps (~250kbps, <80ms latency).",
+              tip: "✨ Highlight: Zero external streaming software required — view framing right on the console."
+            }
+          }
+        ]
+      }
+    ];
 
-        document.addEventListener("DOMContentLoaded", bootstrapProductPage);
+    let lang = localStorage.getItem("lang") || "zh";
+    let currentScreenKey = screens[0].key;
+    let activeId = null;
+    let pinnedId = null;
+    let tourTimer = null;
+    let showOutlines = false;
 
-        const originalToggleLanguage = window.toggleLanguage;
-        if (typeof originalToggleLanguage === "function") {
-            window.toggleLanguage = function () {
-                originalToggleLanguage();
-                syncManualLinks();
-                applyLocalHeadings();
-                applyPageTexts();
-                renderFeatureSpread();
-            };
-        }
-    </script>
-    <script src="../download-modal.js"></script>
+    const screenTabsEl = document.getElementById("screen-tabs");
+    const screenTitleEl = document.getElementById("screen-title");
+    const screenDescEl = document.getElementById("screen-desc");
+    const viewport = document.getElementById("stage-viewport");
+    const stageImg = document.getElementById("stage-img");
+    const spotlight = document.getElementById("spotlight");
+    const hotspotLayer = document.getElementById("hotspot-layer");
+    const callout = document.getElementById("callout");
+    const pillBar = document.getElementById("pill-bar");
+
+    const els = {
+      langBtn: document.getElementById("lang-toggle"),
+      manualLink: document.getElementById("manual-link"),
+      btnTour: document.getElementById("btn-tour"),
+      btnOutlines: document.getElementById("btn-outlines"),
+      tag: document.getElementById("callout-tag"),
+      cTitle: document.getElementById("callout-title"),
+      cDesc: document.getElementById("callout-desc"),
+      cTip: document.getElementById("callout-tip"),
+      cStep: document.getElementById("callout-step"),
+      cClose: document.getElementById("callout-close"),
+      btnPrev: document.getElementById("btn-prev"),
+      btnNext: document.getElementById("btn-next")
+    };
+
+    let zoneNodes = new Map();
+    let pillNodes = new Map();
+
+    function getCurrentScreen() {
+      return screens.find((s) => s.key === currentScreenKey) || screens[0];
+    }
+
+    function applyPageLanguage() {
+      const dict = pageI18n[lang] || pageI18n.zh;
+      document.documentElement.lang = lang === "en" ? "en" : "zh-TW";
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        const key = el.getAttribute("data-t");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      els.langBtn.textContent = lang === "en" ? "🌐 繁體中文" : "🌐 English";
+      els.manualLink.href = lang === "en" ? "../Manual/ETC_Cue_Manual_en.html" : "../Manual/ETC_Cue_Manual.html";
+      els.cClose.textContent = lang === "en" ? "✕ Close" : "✕ 關閉";
+      els.btnPrev.textContent = lang === "en" ? "← Prev" : "← 上一個";
+      els.btnNext.textContent = lang === "en" ? "Next →" : "下一個 →";
+      updateControlLabels();
+      renderScreenTabs();
+      renderScreenMetaAndPills();
+      if (activeId !== null) showHotspot(activeId);
+    }
+
+    function updateControlLabels() {
+      const isZh = lang !== "en";
+      els.btnTour.textContent = tourTimer
+        ? (isZh ? "⏸ 停止自動導覽" : "⏸ Stop Tour")
+        : (isZh ? "▶ 自動導覽" : "▶ Auto Tour");
+      els.btnOutlines.textContent = showOutlines
+        ? (isZh ? "🔳 隱藏熱區框" : "🔳 Hide Zones")
+        : (isZh ? "🔲 顯示全部熱區框" : "🔲 Show All Zones");
+    }
+
+    function renderScreenTabs() {
+      screenTabsEl.innerHTML = "";
+      screens.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.className = "screen-tab" + (s.key === currentScreenKey ? " active" : "");
+        btn.textContent = s.tab[lang] || s.tab.zh;
+        btn.addEventListener("click", () => selectScreen(s.key));
+        screenTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderScreenMetaAndPills() {
+      const s = getCurrentScreen();
+      screenTitleEl.textContent = s.title[lang] || s.title.zh;
+      screenDescEl.textContent = s.desc[lang] || s.desc.zh;
+
+      pillBar.innerHTML = "";
+      pillNodes = new Map();
+      s.hotspots.forEach((h) => {
+        const p = document.createElement("button");
+        p.className = "pill" + (activeId === h.id ? " active" : "");
+        const title = (h[lang] || h.zh).title;
+        p.innerHTML = `<span class="pill-num">${h.id}</span><span>${title}</span>`;
+        p.addEventListener("mouseenter", () => {
+          if (pinnedId === null && !tourTimer) showHotspot(h.id);
+        });
+        p.addEventListener("click", () => {
+          stopTour();
+          pinnedId = h.id;
+          showHotspot(h.id);
+        });
+        pillBar.appendChild(p);
+        pillNodes.set(h.id, p);
+      });
+    }
+
+    function selectScreen(key) {
+      stopTour();
+      clearFocus();
+      currentScreenKey = key;
+      const s = getCurrentScreen();
+      viewport.classList.toggle("compact-shot", Boolean(s.compact));
+      stageImg.src = s.image;
+      stageImg.alt = s.title[lang] || s.title.zh;
+
+      hotspotLayer.innerHTML = "";
+      zoneNodes = new Map();
+      s.hotspots.forEach((h) => {
+        const z = document.createElement("div");
+        z.className = "hotspot-zone";
+        z.style.left = h.x + "%";
+        z.style.top = h.y + "%";
+        z.style.width = h.w + "%";
+        z.style.height = h.h + "%";
+        z.innerHTML = `<span class="beacon">${h.id}</span>`;
+
+        z.addEventListener("mouseenter", () => {
+          if (pinnedId === null && !tourTimer) showHotspot(h.id);
+        });
+        z.addEventListener("click", (e) => {
+          e.stopPropagation();
+          stopTour();
+          if (pinnedId === h.id) {
+            clearFocus();
+          } else {
+            pinnedId = h.id;
+            showHotspot(h.id);
+          }
+        });
+        hotspotLayer.appendChild(z);
+        zoneNodes.set(h.id, z);
+      });
+
+      renderScreenTabs();
+      renderScreenMetaAndPills();
+    }
+
+    function positionCallout(h) {
+      if (window.innerWidth <= 780) {
+        callout.style.left = "";
+        callout.style.top = "";
+        return;
+      }
+      const vw = viewport.clientWidth;
+      const vh = viewport.clientHeight;
+      const zx = (h.x / 100) * vw;
+      const zy = (h.y / 100) * vh;
+      const zw = (h.w / 100) * vw;
+      const zh = (h.h / 100) * vh;
+
+      const cw = callout.offsetWidth || 345;
+      const ch = callout.offsetHeight || 220;
+      const gap = 16;
+
+      let left, top;
+      if (h.preferSide === "right" && zx + zw + gap + cw <= vw - 10) {
+        left = zx + zw + gap;
+        top = zy + Math.min(20, Math.max(0, (zh - ch) / 2));
+      } else if (h.preferSide === "left" && zx - gap - cw >= 10) {
+        left = zx - gap - cw;
+        top = zy + Math.min(20, Math.max(0, (zh - ch) / 2));
+      } else if (h.preferSide === "bottom" && zy + zh + gap + ch <= vh - 10) {
+        left = zx + (zw - cw) / 2;
+        top = zy + zh + gap;
+      } else if (h.preferSide === "top" && zy - gap - ch >= 10) {
+        left = zx + (zw - cw) / 2;
+        top = zy - gap - ch;
+      } else {
+        left = zx + zw / 2 - cw / 2;
+        top = zy + zh + gap <= vh - ch ? zy + zh + gap : Math.max(12, zy - ch - gap);
+      }
+
+      left = Math.max(12, Math.min(vw - cw - 12, left));
+      top = Math.max(12, Math.min(vh - ch - 12, top));
+      callout.style.left = `${left}px`;
+      callout.style.top = `${top}px`;
+    }
+
+    function showHotspot(id) {
+      const s = getCurrentScreen();
+      const h = s.hotspots.find((x) => x.id === id);
+      if (!h) return;
+      activeId = id;
+
+      spotlight.style.left = h.x + "%";
+      spotlight.style.top = h.y + "%";
+      spotlight.style.width = h.w + "%";
+      spotlight.style.height = h.h + "%";
+      spotlight.style.borderColor = h.color;
+      spotlight.classList.add("visible");
+
+      const data = h[lang] || h.zh;
+      els.tag.textContent = data.tag;
+      els.tag.style.color = h.color;
+      els.tag.style.borderColor = h.color + "66";
+      els.cTitle.textContent = data.title;
+      els.cDesc.textContent = data.desc;
+      els.cTip.textContent = data.tip;
+      els.cTip.style.borderLeftColor = h.color;
+      const pinText = pinnedId === id ? (lang === "en" ? " · Pinned" : " · 已鎖定") : "";
+      els.cStep.textContent = `${id} / ${s.hotspots.length}${pinText}`;
+
+      callout.style.borderColor = h.color + "88";
+      callout.classList.add("visible");
+      requestAnimationFrame(() => positionCallout(h));
+
+      zoneNodes.forEach((node, zid) => node.classList.toggle("is-active", zid === id));
+      pillNodes.forEach((node, pid) => node.classList.toggle("active", pid === id));
+    }
+
+    function clearFocus() {
+      activeId = null;
+      pinnedId = null;
+      spotlight.classList.remove("visible");
+      callout.classList.remove("visible");
+      zoneNodes.forEach((n) => n.classList.remove("is-active"));
+      pillNodes.forEach((n) => n.classList.remove("active"));
+    }
+
+    function stepHotspot(delta) {
+      stopTour();
+      const list = getCurrentScreen().hotspots;
+      const idx = activeId ? list.findIndex((x) => x.id === activeId) : -1;
+      const nextIdx = (idx + delta + list.length) % list.length;
+      pinnedId = list[nextIdx].id;
+      showHotspot(pinnedId);
+    }
+
+    function startTour() {
+      stopTour();
+      const list = getCurrentScreen().hotspots;
+      let idx = activeId ? list.findIndex((x) => x.id === activeId) : 0;
+      pinnedId = list[idx].id;
+      showHotspot(pinnedId);
+      els.btnTour.classList.add("active");
+      tourTimer = setInterval(() => {
+        idx = (idx + 1) % list.length;
+        pinnedId = list[idx].id;
+        showHotspot(pinnedId);
+      }, 3600);
+      updateControlLabels();
+    }
+
+    function stopTour() {
+      if (tourTimer) {
+        clearInterval(tourTimer);
+        tourTimer = null;
+        els.btnTour.classList.remove("active");
+        updateControlLabels();
+      }
+    }
+
+    function togglePageLang() {
+      lang = lang === "en" ? "zh" : "en";
+      localStorage.setItem("lang", lang);
+      applyPageLanguage();
+    }
+
+    viewport.addEventListener("mouseleave", () => {
+      if (pinnedId === null && !tourTimer) clearFocus();
+    });
+
+    els.cClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stopTour();
+      clearFocus();
+    });
+
+    els.btnPrev.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepHotspot(-1);
+    });
+
+    els.btnNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepHotspot(1);
+    });
+
+    els.btnTour.addEventListener("click", () => {
+      if (tourTimer) stopTour();
+      else startTour();
+    });
+
+    els.btnOutlines.addEventListener("click", () => {
+      showOutlines = !showOutlines;
+      viewport.classList.toggle("show-outlines", showOutlines);
+      els.btnOutlines.classList.toggle("active", showOutlines);
+      updateControlLabels();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") stepHotspot(1);
+      else if (e.key === "ArrowLeft") stepHotspot(-1);
+      else if (e.key === "Escape") {
+        stopTour();
+        clearFocus();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (activeId !== null) {
+        const h = getCurrentScreen().hotspots.find((x) => x.id === activeId);
+        if (h) positionCallout(h);
+      }
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      selectScreen(currentScreenKey);
+      applyPageLanguage();
+    });
+  </script>
+  <script src="../download-modal.js"></script>
 </body>
 
 </html>

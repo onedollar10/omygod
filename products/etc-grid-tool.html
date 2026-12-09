@@ -2,476 +2,742 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ETC Eos Grid Tool | ONEDOLLER</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="./product-page.css">
-    <link rel="stylesheet" href="../download-modal.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-95B5G5KQ8B");
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETC Eos Grid Tool | ONEDOLLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="./modern-product.css" />
+  <link rel="stylesheet" href="../download-modal.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-95B5G5KQ8B");
+  </script>
 </head>
 
 <body>
-    <header class="top-nav">
-        <div class="brand">
-            <img src="../assets/logo-neo.svg" alt="ONEDOLLER NEO">
-            <strong>ETC EOS GRID TOOL</strong>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo-neo.svg" alt="ONEDOLLER" />
+        <div class="brand-text">
+          <strong>ETC EOS GRID TOOL</strong>
+          <span>VISUAL MATRIX &amp; OPEN FADE</span>
         </div>
-        <div class="top-nav-links">
-            <a href="../index.html" data-i18n="nav_home">HOME</a>
-            <a href="#" class="active" data-i18n="nav_products">PRODUCTS</a>
-            <button id="lang-toggle" onclick="toggleLanguage()" data-i18n="lang_toggle">English</button>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-t="nav_home">回首頁</a>
+        <a href="#explorer" data-t="nav_explorer">全介面互動導覽</a>
+        <a href="#highlights" data-t="nav_highlights">核心亮點</a>
+        <a href="#workflow" data-t="nav_workflow">工作流程</a>
+        <a href="#specs" data-t="nav_specs">系統規格</a>
+        <button id="lang-toggle" class="lang-btn" onclick="togglePageLang()">🌐 English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span data-t="hero_kicker">MA3 風格矩陣分組 × OPEN FADE × MAGIC SHEET 整合</span>
         </div>
-    </header>
+        <h1 class="hero-title">ETC Eos Grid Tool</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          專為 ETC Eos 燈光師打造的視覺化矩陣排列與分組工具：整合 MA3 風格網格分組、XY 座標雙向同步、Open Fade 色彩漸變扇形、Magic Sheet 遠端遙控與多框 RTSP 串流監看。
+        </p>
+        <div class="hero-chips">
+          <span data-t="chip_1">🧩 MA3 風格矩陣</span>
+          <span data-t="chip_2">🌈 Open Fade 漸變</span>
+          <span data-t="chip_3">📐 3D / XY 自動排列</span>
+          <span data-t="chip_4">🎛️ Magic Sheet 整合</span>
+          <span data-t="chip_5">📡 RTSP 多框串流</span>
+        </div>
+        <div class="cta-group">
+          <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
+             data-product="ETC Eos Grid Tool"
+             data-url="https://drive.google.com/uc?export=download&id=1DAesJkY2ljcc5FXY005_wTrKhnXghac5">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span data-t="btn_trial">免費下載試用版</span>
+          </a>
+          <a href="mailto:5664762@gmail.com" class="cta cta-primary">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-t="btn_buy">聯絡購買 5664762@gmail.com</span>
+          </a>
+          <a href="https://line.me/ti/p/~5664762" target="_blank" rel="noopener noreferrer" class="cta">
+            <i class="fa-brands fa-line"></i>
+            <span data-t="btn_line">LINE ID: 5664762</span>
+          </a>
+          <a id="manual-link" href="../Manual/Grid_Tool_Manual.html" target="_blank" class="cta">
+            <i class="fa-solid fa-book"></i>
+            <span data-t="btn_manual">使用說明書</span>
+          </a>
+          <a href="https://www.youtube.com/playlist?list=PLMwlChksQtYo" target="_blank" rel="noopener noreferrer" class="cta cta-video">
+            <i class="fa-brands fa-youtube"></i>
+            <span data-t="btn_video">YouTube 教學影片</span>
+          </a>
+        </div>
+      </div>
 
-    <main class="page">
-        <section class="hero">
-            <article class="hero-copy">
-                <span class="hero-kicker">MATRIX CONTROL / ETC EOS</span>
-                <h1 class="hero-title">ETC EOS GRID TOOL</h1>
-                <p class="hero-sub" data-i18n="grid_hero_subtitle">Visual Matrix Control for Lighting Pros</p>
-                <div class="hero-points">
-                    <span>OSC Sync</span>
-                    <span>Color Grouping</span>
-                    <span>3D Layout</span>
-                    <span>Open Fade</span>
-                </div>
-                <div class="cta-group">
-                    <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
-                       data-product="ETC Eos Grid Tool"
-                       data-url="https://drive.google.com/uc?export=download&id=1DAesJkY2ljcc5FXY005_wTrKhnXghac5">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span data-i18n="btn_download_trial">免費下載試用版</span>
-                    </a>
-                    <a href="mailto:5664762@gmail.com" class="cta primary">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span data-i18n="osc_buy_email">Contact 5664762@gmail.com to Purchase</span>
-                    </a>
-                    <a href="https://line.me/ti/p/~5664762" target="_blank" class="cta secondary">
-                        <i class="fa-brands fa-line"></i>
-                        <span data-i18n="osc_buy_line">LINE Contact ID: 5664762</span>
-                    </a>
-                    <a id="manual-link" href="../Manual/Grid_Tool_Manual.html" target="_blank" class="cta secondary">
-                        <i class="fa-solid fa-book"></i>
-                        <span data-i18n="manual_btn">User Manual</span>
-                    </a>
-                    <a id="video-link" href="https://www.youtube.com/playlist?list=PLMwlChksQtYo" target="_blank" rel="noopener noreferrer" class="cta secondary cta-video">
-                        <i class="fa-brands fa-youtube"></i>
-                        <span data-i18n="video_tutorial_btn">教學影片</span>
-                    </a>
-                </div>
-            </article>
+      <div class="hero-visual">
+        <div class="hero-shot-wrap">
+          <img src="../assets/products/etc-grid-tool/ui_full.png" alt="ETC Eos Grid Tool Main Interface" />
+          <a href="#explorer" class="hero-shot-badge" data-t="hero_explore_btn">
+            <i class="fa-solid fa-crosshairs"></i> 進入 5 大頁面互動導覽 ↓
+          </a>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong>Workflow</strong>
+            <span>MA3-Style Grid</span>
+          </div>
+          <div class="stat-box">
+            <strong>Console</strong>
+            <span>ETC Eos Family</span>
+          </div>
+          <div class="stat-box">
+            <strong>Protocol</strong>
+            <span>Bi-Directional OSC</span>
+          </div>
+          <div class="stat-box">
+            <strong>Streaming</strong>
+            <span>Multi-Region RTSP</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <article class="hero-ui">
-                <img src="../assets/products/etc-grid-tool/ui_full.png" alt="ETC Eos Grid Tool Interface">
-                <div class="quick-spec">
-                    <article>
-                        <strong>Control</strong>
-                        <span>ETC EOS Family</span>
-                    </article>
-                    <article>
-                        <strong>Protocol</strong>
-                        <span>OSC / UDP</span>
-                    </article>
-                    <article>
-                        <strong>Layout</strong>
-                        <span>Grid + Group</span>
-                    </article>
-                    <article>
-                        <strong>Platform</strong>
-                        <span>Windows</span>
-                    </article>
-                </div>
-            </article>
-        </section>
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">INTERACTIVE INTERFACE EXPLORER</span>
+          <h2 class="sec-title" data-t="exp_title">軟體全頁面實機互動導覽（5 大核心功能）</h2>
+          <p class="sec-sub" data-t="exp_sub">切換上方 5 個頁籤，滑鼠移過畫面任一區域即可聚光聚焦並展開詳細解說。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 data-i18n="osc_demo">PRODUCT DEMO</h2>
-            <p class="section-sub" id="demo-sub">在 ETC 工作流程中查看矩陣分組、同步行為與 Open Fade 控制操作。</p>
-            <div class="demo-wrap">
-                <div class="demo-video">
-                    <video controls aria-label="Product Preview Video">
-                        <source src="../movice/etc%20grid%20group.mp4" type="video/mp4">
-                        Your browser does not support video playback.
-                    </video>
+      <div class="explorer-shell">
+        <div class="screen-tabs" id="screen-tabs"></div>
+
+        <div class="explorer-topbar">
+          <div class="screen-meta">
+            <h3 id="screen-title"></h3>
+            <p id="screen-desc"></p>
+          </div>
+          <div class="explorer-controls">
+            <button class="ctrl-btn" id="btn-tour">▶ 自動導覽</button>
+            <button class="ctrl-btn" id="btn-outlines">🔲 顯示全部熱區框</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="" alt="" />
+            <div class="spotlight-frame" id="spotlight"></div>
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+
+            <div class="callout-card" id="callout">
+              <div class="callout-top">
+                <span class="callout-tag" id="callout-tag"></span>
+                <button class="callout-close" id="callout-close">✕ 關閉</button>
+              </div>
+              <div class="callout-title" id="callout-title"></div>
+              <div class="callout-desc" id="callout-desc"></div>
+              <div class="callout-tip" id="callout-tip"></div>
+              <div class="callout-footer">
+                <span class="callout-step" id="callout-step"></span>
+                <div class="callout-nav">
+                  <button class="mini-btn" id="btn-prev">← 上一個</button>
+                  <button class="mini-btn" id="btn-next">下一個 →</button>
                 </div>
-                <aside class="demo-notes">
-                    <h3 id="demo-focus-title">展示重點</h3>
-                    <ul>
-                        <li id="demo-note-1">MA3 風格矩陣互動與分組操作</li>
-                        <li id="demo-note-2">與 ETC 控台資料的雙向 OSC 同步</li>
-                        <li id="demo-note-3">以座標為基礎的佈局與排列流程</li>
-                        <li id="demo-note-4">快速完成色彩與 Fade 視覺編程</li>
-                    </ul>
-                </aside>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section">
-            <h2 id="features-heading">核心功能</h2>
-            <p class="section-sub" id="features-sub">左右翻頁查看功能重點，每次聚焦一個項目。</p>
-            <div class="feature-book-shell">
-                <button class="feature-nav" id="feature-prev" aria-label="Previous Features">&#10094;</button>
-                <div class="feature-book-wrap">
-                    <div class="feature-book" id="feature-book">
-                        <article class="feature-page" id="feature-page-single"></article>
-                    </div>
-                    <div class="feature-page-indicator" id="feature-page-indicator">FEATURE 1 / 3</div>
-                </div>
-                <button class="feature-nav" id="feature-next" aria-label="Next Features">&#10095;</button>
-            </div>
-        </section>
+        <div class="pill-bar" id="pill-bar"></div>
+        <p class="explorer-hint" data-t="exp_hint">💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。</p>
+      </div>
+    </section>
 
-        <section class="section">
-            <h2 id="integration-heading">EOS 生態整合</h2>
-            <p class="section-sub" id="integration-sub">透過即時 OSC 狀態、矩陣編排與一鍵同步，建立更快速的視覺化編程流程。</p>
-            <div class="workflow">
-                <article>
-                    <strong>01 LOAD</strong>
-                    <span id="workflow-step-1">載入燈具與 Channel 資訊，建立矩陣編輯基礎。</span>
-                </article>
-                <article>
-                    <strong>02 ARRANGE</strong>
-                    <span id="workflow-step-2">依色彩、XY 位置或操作邏輯分組，快速建立區塊控制。</span>
-                </article>
-                <article>
-                    <strong>03 SYNC</strong>
-                    <span id="workflow-step-3">與 ETC 控台交換 OSC 狀態，維持軟體與控台一致。</span>
-                </article>
-                <article>
-                    <strong>04 RENDER</strong>
-                    <span id="workflow-step-4">套用 Fade 與色彩效果，並回推結果到演出流程。</span>
-                </article>
-            </div>
-        </section>
+    <section id="highlights">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="sec-title" data-t="hl_title">把複雜的矩陣排燈變成直覺點選</h2>
+          <p class="sec-sub" data-t="hl_sub">讓 ETC Eos 也能享有如 MA3 般的視覺化網格分組與快速色彩漸變體驗。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 class="specs-title" data-i18n="grid_tech_specs">TECHNICAL SPECS</h2>
-            <div class="specs-row">
-                <ul class="specs-list">
-                    <li><strong data-i18n="spec_os">OS</strong>: Windows</li>
-                    <li><strong data-i18n="spec_console">Console</strong>: ETC EOS Family</li>
-                </ul>
-            </div>
-        </section>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">🧩</div>
+          <h3 data-t="b1_t">MA3 風格視覺化矩陣</h3>
+          <p data-t="b1_d">用直覺網格與色彩區分燈具群組，完全免去手動算燈號順序，一鍵送回 ETC 控台建立 Group。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📐</div>
+          <h3 data-t="b2_t">雙向 OSC 與 3D 座標同步</h3>
+          <p data-t="b2_d">自動抓取控台 Channel 與 3D 空間座標生成矩陣位置，依 X / Y 軸快速排序建立對稱或交錯跑燈組。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🌈</div>
+          <h3 data-t="b3_t">Open Fade 四宮格即時操控</h3>
+          <p data-t="b3_d">整合 Group Focus 扇形推桿（Center/Reverse/Mirror_Out）、4 支 Effect 參數推桿、CIE 1931 雙點漸層選色與 10 組 Effect 一鍵派發。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🎛️</div>
+          <h3 data-t="b4_t">Magic Sheet 遠端連動</h3>
+          <p data-t="b4_d">直接在 ETC Eos 原生 Magic Sheet 上點按鈕就能遙控網格大小、方向與傳送，雙手不離控台。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📡</div>
+          <h3 data-t="b5_t">RTSP 多框擷取串流</h3>
+          <p data-t="b5_d">內建多區域視窗擷取合成引擎，支援疊加文字浮水印並輸出標準 RTSP 串流供控台或外接螢幕監看。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">⚡</div>
+          <h3 data-t="b6_t">快速對位與衝突防護</h3>
+          <p data-t="b6_d">提供智慧對齊與防衝突檢查，無論是直線、矩陣還是對稱桿位，幾秒就能完成整組分群。</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="section" id="comments-section">
-            <h2 data-i18n="comments_title">COMMENTS / 留言區</h2>
-            <div class="giscus"></div>
-        </section>
+    <section id="demo-video-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">VIDEO SHOWCASE</span>
+          <h2 class="sec-title" data-t="vid_title">矩陣分組實機操作影片</h2>
+        </div>
+      </div>
+      <div class="demo-video-box">
+        <video controls preload="metadata" poster="../assets/products/etc-grid-tool/ui_full.png">
+          <source src="../movice/etc%20grid%20group.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 onedoller. Tech &amp; Art Studio.</p>
-        </footer>
+    <section id="workflow">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">SEAMLESS WORKFLOW</span>
+          <h2 class="sec-title" data-t="wf_title">四步驟加速你的 Eos 編程</h2>
+        </div>
+      </div>
 
-        <script src="https://giscus.app/client.js"
-                data-repo="onedollar10/omygod"
-                data-repo-id="R_kgDOQ1Fg5g"
-                data-category="General"
-                data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="dark_dimmed"
-                data-lang="zh-TW"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </main>
+      <div class="workflow-grid">
+        <article class="wf-step">
+          <span class="wf-num">STEP 01 · SYNC</span>
+          <h4 data-t="wf1_t">連線控台載入燈具</h4>
+          <p data-t="wf1_d">設定 OSC IP / Port，雙向讀取控台 CH 與 3D 座標資料。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 02 · ARRANGE</span>
+          <h4 data-t="wf2_t">視覺化拖曳矩陣排位</h4>
+          <p data-t="wf2_d">在網格上用色彩與 XY 排序快速規劃對稱、交錯或波浪分組。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 03 · FADE</span>
+          <h4 data-t="wf3_t">套用 Open Fade 與漸變</h4>
+          <p data-t="wf3_d">一鍵展開色彩漸變與扇形效果，即時傳回控台預覽畫面。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 04 · INTEGRATE</span>
+          <h4 data-t="wf4_t">整合 Magic Sheet 與 RTSP</h4>
+          <p data-t="wf4_d">在控台 Magic Sheet 直接遙控網格並透過 RTSP 多框即時監看。</p>
+        </article>
+      </div>
+    </section>
 
-    <script src="../i18n.js"></script>
-    <script>
-        const featureItems = [
-            {
-                id: "F01",
-                image: "../assets/products/etc-grid-tool/feature_grid.png",
-                alt: "MA3-style Grid Matrix",
-                titleKey: "grid_f1_title",
-                descKey: "grid_f1_desc",
-                hlKey: "grid_f1_hl",
-                fallbackTitle: "MA3 風格矩陣",
-                fallbackDesc: "以 MA3 邏輯與色彩視覺化打造的矩陣分組介面，提升操作直覺。",
-                fallbackHl: "智慧佈局與直覺分組，支援一鍵同步回 ETC 控台。"
+    <section id="specs" class="panel-box">
+      <span class="sec-eyebrow">SYSTEM REQUIREMENTS</span>
+      <h2 class="sec-title" data-t="spec_title">系統需求與相容性</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>OS</strong>
+          <span>Windows 10 / 11</span>
+        </div>
+        <div class="spec-item">
+          <strong>Console</strong>
+          <span>ETC Eos Family / Nomad</span>
+        </div>
+        <div class="spec-item">
+          <strong>Protocol</strong>
+          <span>OSC over UDP</span>
+        </div>
+        <div class="spec-item">
+          <strong>Streaming</strong>
+          <span>RTSP / MediaMTX Ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments-section" class="panel-box">
+      <span class="sec-eyebrow">COMMUNITY</span>
+      <h2 class="sec-title" data-t="comments_title" style="margin-bottom: 18px;">意見回饋與留言區</h2>
+      <div class="giscus"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 onedoller · Tech &amp; Art Studio.</p>
+    </footer>
+  </main>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="onedollar10/omygod"
+          data-repo-id="R_kgDOQ1Fg5g"
+          data-category="General"
+          data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark_dimmed"
+          data-lang="zh-TW"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <script src="./interactive-tour.js"></script>
+  <script>
+    const pageI18n = {
+      zh: {
+        nav_home: "回首頁",
+        nav_explorer: "全介面互動導覽",
+        nav_highlights: "核心亮點",
+        nav_workflow: "工作流程",
+        nav_specs: "系統規格",
+        hero_kicker: "MA3 風格矩陣分組 × OPEN FADE × MAGIC SHEET 整合",
+        hero_sub: "專為 ETC Eos 燈光師打造的視覺化矩陣排列與分組工具：整合 MA3 風格網格分組、XY 座標雙向同步、Open Fade 色彩漸變扇形、Magic Sheet 遠端遙控與多框 RTSP 串流監看。",
+        chip_1: "🧩 MA3 風格矩陣",
+        chip_2: "🌈 Open Fade 漸變",
+        chip_3: "📐 3D / XY 自動排列",
+        chip_4: "🎛️ Magic Sheet 整合",
+        chip_5: "📡 RTSP 多框串流",
+        btn_trial: "免費下載試用版",
+        btn_buy: "聯絡購買 5664762@gmail.com",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "使用說明書",
+        btn_video: "YouTube 教學影片",
+        hero_explore_btn: "進入 5 大頁面互動導覽 ↓",
+        exp_title: "軟體全頁面實機互動導覽（5 大核心功能）",
+        exp_sub: "切換上方 5 個頁籤，滑鼠移過畫面任一區域即可聚光聚焦並展開詳細解說。",
+        exp_hint: "💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。",
+        hl_title: "把複雜的矩陣排燈變成直覺點選",
+        hl_sub: "讓 ETC Eos 也能享有如 MA3 般的視覺化網格分組與快速色彩漸變體驗。",
+        b1_t: "MA3 風格視覺化矩陣",
+        b1_d: "用直覺網格與色彩區分燈具群組，完全免去手動算燈號順序，一鍵送回 ETC 控台建立 Group。",
+        b2_t: "雙向 OSC 與 3D 座標同步",
+        b2_d: "自動抓取控台 Channel 與 3D 空間座標生成矩陣位置，依 X / Y 軸快速排序建立對稱或交錯跑燈組。",
+        b3_t: "Open Fade 四宮格即時操控",
+        b3_d: "整合 Group Focus 扇形推桿（Center/Reverse/Mirror_Out）、4 支 Effect 參數推桿、CIE 1931 雙點漸層選色與 10 組 Effect 一鍵派發。",
+        b4_t: "Magic Sheet 遠端連動",
+        b4_d: "直接在 ETC Eos 原生 Magic Sheet 上點按鈕就能遙控網格大小、方向與傳送，雙手不離控台。",
+        b5_t: "RTSP 多框擷取串流",
+        b5_d: "內建多區域視窗擷取合成引擎，支援疊加文字浮水印並輸出標準 RTSP 串流供控台或外接螢幕監看。",
+        b6_t: "快速對位與衝突防護",
+        b6_d: "提供智慧對齊與防衝突檢查，無論是直線、矩陣還是對稱桿位，幾秒就能完成整組分群。",
+        vid_title: "矩陣分組實機操作影片",
+        wf_title: "四步驟加速你的 Eos 編程",
+        wf1_t: "連線控台載入燈具",
+        wf1_d: "設定 OSC IP / Port，雙向讀取控台 CH 與 3D 座標資料。",
+        wf2_t: "視覺化拖曳矩陣排位",
+        wf2_d: "在網格上用色彩與 XY 排序快速規劃對稱、交錯或波浪分組。",
+        wf3_t: "套用 Open Fade 與漸變",
+        wf3_d: "一鍵展開色彩漸變與扇形效果，即時傳回控台預覽畫面。",
+        wf4_t: "整合 Magic Sheet 與 RTSP",
+        wf4_d: "在控台 Magic Sheet 直接遙控網格並透過 RTSP 多框即時監看。",
+        spec_title: "系統需求與相容性",
+        comments_title: "意見回饋與留言區"
+      },
+      en: {
+        nav_home: "Home",
+        nav_explorer: "Interactive Tour",
+        nav_highlights: "Highlights",
+        nav_workflow: "Workflow",
+        nav_specs: "Specs",
+        hero_kicker: "MA3-STYLE GRID × OPEN FADE × MAGIC SHEET SYNC",
+        hero_sub: "Visual matrix grouping and color fan utility for ETC Eos lighting designers: MA3-style grid layouts, bi-directional 3D/XY sync, Open Fade color gradients, Magic Sheet remote control, and multi-region RTSP streaming.",
+        chip_1: "🧩 MA3-Style Grid",
+        chip_2: "🌈 Open Fade Colors",
+        chip_3: "📐 3D / XY Auto-Sort",
+        chip_4: "🎛️ Magic Sheet Sync",
+        chip_5: "📡 Multi-Region RTSP",
+        btn_trial: "Download Free Trial",
+        btn_buy: "Email 5664762@gmail.com to Buy",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "User Manual",
+        btn_video: "YouTube Tutorials",
+        hero_explore_btn: "Explore All 5 Interactive Screens ↓",
+        exp_title: "Interactive Full-Interface Tour (5 Core Modules)",
+        exp_sub: "Switch across all 5 tabs below and hover over any zone to spotlight its detailed guide.",
+        exp_hint: "💡 Tip: Hover to explore or click any zone to pin; use ← / → keys to step through, Esc to close.",
+        hl_title: "Turn Complex Matrix Grouping into Visual Clicks",
+        hl_sub: "Bring intuitive MA3-style grid selection and color gradients to ETC Eos.",
+        b1_t: "MA3-Style Visual Matrix",
+        b1_d: "Color-coded grid grouping eliminates manual channel math and sends structured Groups straight to Eos.",
+        b2_t: "Bi-Directional OSC & 3D Sync",
+        b2_d: "Pulls channel patch and 3D coordinates directly from the console for instant X/Y sorting.",
+        b3_t: "Open Fade 4-Quadrant Live Deck",
+        b3_d: "Combines Group Focus Fan faders (Center/Reverse/Mirror_Out), 4 Effect parameter faders, CIE 1931 dual-point color gradients, and 10-row Effect dispatch.",
+        b4_t: "Magic Sheet Remote Control",
+        b4_d: "Adjust grid dimensions, direction, and send actions right from your Eos Magic Sheet via OSC.",
+        b5_t: "Multi-Region RTSP Streaming",
+        b5_d: "Compose multiple desktop/window regions with text overlays into a standard RTSP monitoring feed.",
+        b6_t: "Smart Alignment & Safety",
+        b6_d: "Collision-aware layout helpers organize straight, mirrored, or matrix rigs in seconds.",
+        vid_title: "Live Matrix Grouping Showcase",
+        wf_title: "Four Steps to Faster Eos Programming",
+        wf1_t: "Connect & Load Rig",
+        wf1_d: "Configure OSC IP/Port to fetch channels and 3D positions from Eos.",
+        wf2_t: "Arrange on Visual Grid",
+        wf2_d: "Sort by X/Y coordinates and color-group mirrored or interleaved chase orders.",
+        wf3_t: "Apply Open Fade Colors",
+        wf3_d: "Fan multi-color gradients directly back to the console for instant looks.",
+        wf4_t: "Integrate Magic Sheet & RTSP",
+        wf4_d: "Control grids remotely from Eos Magic Sheets and monitor via multi-region RTSP.",
+        spec_title: "System Requirements & Compatibility",
+        comments_title: "Feedback & Comments"
+      }
+    };
+
+    const screens = [
+      {
+        key: "main",
+        image: "../assets/products/etc-grid-tool/ui_full.png",
+        tab: { zh: "🧩 矩陣主頁", en: "🧩 Grid Main" },
+        title: { zh: "🧩 ETC Grid v5.0 矩陣分組主畫面", en: "🧩 ETC Grid v5.0 Matrix Grouping Workspace" },
+        desc: {
+          zh: "左側為可自由拖曳排序的控制模組欄，右側為四象限 (0, 0) 互動矩陣畫布與底部 Group 發送列。",
+          en: "Draggable module sidebar on the left paired with a 4-quadrant (0, 0) matrix canvas and bottom Group sender on the right."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.4, y: 12.2, w: 27.6, h: 12.4, color: "#38bdf8", preferSide: "right",
+            zh: {
+              tag: "01 · Grid Dimensions 網格尺寸",
+              title: "奇數四象限欄列縮放（+W / -W · +H / -H）",
+              desc: "自由增減矩陣的 Cols 與 Rows（每次增減 2 並自動維持中心 (0, 0) 四象限對稱）；最上方同時顯示 RTSP 串流狀態燈號。",
+              tip: "✨ 亮點：可依不同舞台寬深度快速擴展或縮小矩陣格數。"
             },
-            {
-                id: "F02",
-                video: "../movice/xy%20group.mp4",
-                alt: "Sync and Arrangement",
-                titleKey: "grid_f2_title",
-                descKey: "grid_f2_desc",
-                hlKey: "grid_f2_hl",
-                fallbackTitle: "同步與排列",
-                fallbackDesc: "深度整合 OSC 與排列工具，加速燈具編排與編程流程。",
-                fallbackHl: "雙向資料流同步視覺佈局與控台狀態，減少對位誤差。"
+            en: {
+              tag: "01 · GRID DIMENSIONS",
+              title: "Symmetric 4-Quadrant Resize (+W/-W · +H/-H)",
+              desc: "Expand or shrink Cols and Rows in steps of 2 while keeping the (0, 0) stage center aligned, with live RTSP status right above.",
+              tip: "✨ Highlight: Adapts cleanly to small black-box stages or massive festival rigs."
+            }
+          },
+          {
+            id: 2, x: 1.4, y: 25.0, w: 27.6, h: 32.5, color: "#a855f7", preferSide: "right",
+            zh: {
+              tag: "02 · 群組管理與 12 色通道色盤",
+              title: "X/Y 分組、交替分組 (XGroups/YGroups) 與 12 色標記",
+              desc: "設定 X分組 / Y分組與 ⊕ 居中對齊，或在「Groups 分組 (交替)」設定 XGroups / YGroups 交替跳組；下方 12 色盤可為不同群組上色區分。",
+              tip: "✨ 亮點：送回 Eos 時會自動依顏色拆出 Group 3001、3002... 獨立子群組！"
             },
-            {
-                id: "F03",
-                image: "../assets/products/etc-grid-tool/feature_color.png",
-                alt: "Open Fade and Color",
-                titleKey: "grid_f3_title",
-                descKey: "grid_f3_desc",
-                hlKey: "grid_f3_hl",
-                fallbackTitle: "OPEN FADE / COLOR",
-                fallbackDesc: "提供完整 Fade 與色彩工具，強化群組式動態效果製作。",
-                fallbackHl: "內建效果可快速產生視覺變化，降低控台額外操作負擔。"
+            en: {
+              tag: "02 · GROUPING & 12-COLOR PALETTE",
+              title: "X/Y Grouping, Interleaved Groups & Color Tags",
+              desc: "Configure X/Y groups with ⊕ center align, interleaved XGroups/YGroups, and 12 preset channel colors.",
+              tip: "✨ Highlight: Sending to Eos automatically splits each color into Group 3001, 3002..."
+            }
+          },
+          {
+            id: 3, x: 1.4, y: 58.2, w: 27.6, h: 25.2, color: "#34d399", preferSide: "right",
+            zh: {
+              tag: "03 · Send 方向與 Open Fade 入口",
+              title: "4 種發送方向 + 一鍵開啟 Open Fade Control",
+              desc: "單選「>>> 由左至右」、「<<< 由右至左」、「>< 外面往中間」、「<> 中間往外面」決定 Group 選燈順序；下方按「Open Fade」立即開啟四宮格推桿與調色視窗。",
+              tip: "✨ 亮點：切換方向免重排網格，一秒做出對稱外擴或內收跑燈順序。"
             },
-            {
-                id: "F04",
-                image: "../pic/etc grid4.2 manual_images/etc_magic_sheet_integration.jpg",
-                alt: "ETC Magic Sheet Integration",
-                titleKey: "grid_f4_title",
-                descKey: "grid_f4_desc",
-                hlKey: "grid_f4_hl",
-                fallbackTitle: "MAGIC SHEET 整合",
-                fallbackDesc: "深度整合 ETC Eos Magic Sheet，透過 OSC 實現遠端遙控。",
-                fallbackHl: "控台畫面直接遙控，無需切換視窗，完美整合工作流。"
+            en: {
+              tag: "03 · SEND DIRECTION & OPEN FADE",
+              title: "4 Ordering Directions + Open Fade Launcher",
+              desc: "Pick Left-to-Right, Right-to-Left, Outside-In, or Inside-Out selection order, and click Open Fade to launch the 4-quadrant live deck.",
+              tip: "✨ Highlight: Flip chase directions instantly without re-arranging a single fixture."
+            }
+          },
+          {
+            id: 4, x: 1.4, y: 84.0, w: 27.6, h: 14.5, color: "#fbbf24", preferSide: "right",
+            zh: {
+              tag: "04 · 布局管理與更多可捲動模組",
+              title: "保存 / 加載 / 清空布局 + 快速加載清單",
+              desc: "將排好的矩陣存成檔案或雙擊「快速加載」瞬間切換；左側欄往下捲還包含 Channel Input 九宮格鍵盤、EOS OSC 開關、XY 3D 座標自動排序與畫線選取模式。",
+              tip: "✨ 亮點：左側欄所有模組皆支援滑鼠拖曳自訂上下順序！"
             },
-            {
-                id: "F05",
-                image: "../pic/etc grid4.2 manual_images/rstp setting.png",
-                alt: "RTSP Multi-Region Streaming",
-                titleKey: "grid_f5_title",
-                descKey: "grid_f5_desc",
-                hlKey: "grid_f5_hl",
-                fallbackTitle: "RTSP 多框串流",
-                fallbackDesc: "內建高效能 RTSP 串流引擎，支援桌面與視窗多區域擷取合成。",
-                fallbackHl: "多來源即時監看，輸出標準串流供其他設備接收。"
+            en: {
+              tag: "04 · LAYOUT MANAGER & MORE MODULES",
+              title: "Save / Load Layouts + Scrollable Keypad & OSC",
+              desc: "Save, load, or double-click quick layouts. Scroll down the sidebar for the Channel Input keypad, EOS OSC toggle, XY 3D auto-sort, and draw-select mode.",
+              tip: "✨ Highlight: Every sidebar module can be dragged up or down to match your workflow."
             }
-        ];
-
-        let featureIndex = 0;
-        let featureIsFlipping = false;
-
-        function getFeatureText(item, keyName, fallbackName) {
-            if (typeof currentLang !== "undefined" &&
-                typeof translations !== "undefined" &&
-                translations[currentLang] &&
-                item[keyName] &&
-                translations[currentLang][item[keyName]]) {
-                return translations[currentLang][item[keyName]];
+          },
+          {
+            id: 5, x: 30.8, y: 8.6, w: 68.0, h: 84.8, color: "#22d3ee", preferSide: "left",
+            zh: {
+              tag: "05 · 四象限 (0, 0) 互動矩陣畫布",
+              title: "以淺藍十字中心為基準的視覺化燈位網格",
+              desc: "點擊網格設紅色起始點、左鍵拖拉框選或畫線選取、自由拖曳通道方塊，並與 ETC Eos 選取狀態即時以青色外框同步；開啟 XY 模式時自動依 Augment3D 座標落位。",
+              tip: "✨ 亮點：支援 Ctrl+[ / Ctrl+] 縮放與 Delete 鍵快速刪除選中通道。"
+            },
+            en: {
+              tag: "05 · 4-QUADRANT (0, 0) MATRIX CANVAS",
+              title: "Interactive Fixture Grid with Live Eos Sync",
+              desc: "Click to set the red start cell, box/draw-select, drag channels freely, or auto-populate from Eos Augment3D coordinates in XY Sort Mode.",
+              tip: "✨ Highlight: Live cyan highlight mirrors whichever channels are selected on Eos."
             }
-            return item[fallbackName];
-        }
-
-        function getPageTexts() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    demoSub: "Review matrix grouping, sync behavior, and Open Fade control in an ETC-focused workflow.",
-                    demoTitle: "DEMO FOCUS",
-                    demoNotes: [
-                        "MA3-style matrix interaction and grouping",
-                        "Bi-directional OSC sync with ETC console state",
-                        "Coordinate-based layout and arrangement flow",
-                        "Fast visual programming with color and fade control"
-                    ],
-                    workflow: [
-                        "Load fixture and channel context as the matrix editing base.",
-                        "Group by color, XY position, or operation logic for fast block control.",
-                        "Exchange OSC state with ETC console and keep both sides aligned.",
-                        "Apply fade and color effects, then push results back to show operation."
-                    ]
-                };
+          },
+          {
+            id: 6, x: 30.8, y: 93.8, w: 68.0, h: 4.8, color: "#f472b6", preferSide: "top",
+            zh: {
+              tag: "06 · 預覽與 Send to Eos 發送列",
+              title: "檢視已選通道並一鍵生成 Group 3000+ 送回控台",
+              desc: "左側即時顯示 Selected Channels 清單；右側填入目標起始 Group（預設 3000），按「Send to Eos」即依方向與顏色自動在控台建立總 Group 3000 與各色子 Group！",
+              tip: "✨ 亮點：配合 Open Fade 視窗的 Group 3000～3010，建立完立刻就能推桿控燈。"
+            },
+            en: {
+              tag: "06 · PREVIEW & SEND TO EOS BAR",
+              title: "Build Group 3000+ Directly on ETC Eos",
+              desc: "Displays Selected Channels on the left; enter your base Group (default 3000) and click 'Send to Eos' to generate the master group plus per-color subgroups.",
+              tip: "✨ Highlight: Feeds straight into Open Fade's Group 3000–3010 controls."
             }
-            return {
-                demoSub: "在 ETC 工作流程中查看矩陣分組、同步行為與 Open Fade 控制操作。",
-                demoTitle: "展示重點",
-                demoNotes: [
-                    "MA3 風格矩陣互動與分組操作",
-                    "與 ETC 控台資料的雙向 OSC 同步",
-                    "以座標為基礎的佈局與排列流程",
-                    "快速完成色彩與 Fade 視覺編程"
-                ],
-                workflow: [
-                    "載入燈具與 Channel 資訊，建立矩陣編輯基礎。",
-                    "依色彩、XY 位置或操作邏輯分組，快速建立區塊控制。",
-                    "與 ETC 控台交換 OSC 狀態，維持軟體與控台一致。",
-                    "套用 Fade 與色彩效果，並回推結果到演出流程。"
-                ]
-            };
-        }
-
-        function applyPageTexts() {
-            const t = getPageTexts();
-            const demoSub = document.getElementById("demo-sub");
-            const demoFocusTitle = document.getElementById("demo-focus-title");
-            if (demoSub) demoSub.textContent = t.demoSub;
-            if (demoFocusTitle) demoFocusTitle.textContent = t.demoTitle;
-            t.demoNotes.forEach((text, i) => {
-                const el = document.getElementById(`demo-note-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-            t.workflow.forEach((text, i) => {
-                const el = document.getElementById(`workflow-step-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-        }
-
-        function getFeatureTotal() {
-            return featureItems.length;
-        }
-
-        function renderFeatureMedia(item) {
-            if (item.video) {
-                return `
-                    <video controls playsinline>
-                        <source src="${item.video}" type="video/mp4">
-                        Your browser does not support video playback.
-                    </video>
-                `;
+          }
+        ]
+      },
+      {
+        key: "open_fade",
+        image: "../assets/products/etc-grid-tool/feature_open_fade.png",
+        tab: { zh: "🎚️ Open Fade 四宮格", en: "🎚️ Open Fade" },
+        title: { zh: "🎚️ Open Fade Control 四宮格即時操控台", en: "🎚️ Open Fade Control 4-Quadrant Live Deck" },
+        desc: {
+          zh: "左上為 Group Focus 扇形推桿、左下為 4 支 Effect 參數推桿、右上為 CIE 1931 雙點漸層色盤、右下為 10 列 Group × Effect 派發矩陣。",
+          en: "Top-left: Group Focus Fan faders · Bottom-left: 4 Effect parameter faders · Top-right: CIE 1931 dual-point gradient · Bottom-right: 10-row Effect dispatcher."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 4.8, w: 45.2, h: 46.2, color: "#38bdf8", preferSide: "right",
+            zh: {
+              tag: "01 · Group 推桿控制（Focus Fan 扇形推桿）",
+              title: "Y_Focus / X_Focus 推桿 + Center / Reverse / Mirror_Out 模式",
+              desc: "填入目標 G: Group 編號（預設 3000）、選取 M: Fan 模式（Center / Reverse / Mirror_Out / NO）按「OK」啟動 Fan，拉動垂直推桿即即時發送 Y_Focus / X_Focus 滾輪指令展開或收合光束！左側「+ / -」可增減推桿對數。",
+              tip: "✨ 亮點：HOME 按鈕可快速將推桿視覺歸零重新起手，調對稱扇形光束超直覺！"
+            },
+            en: {
+              tag: "01 · GROUP FOCUS FAN FADERS",
+              title: "Y_Focus & X_Focus Faders + Fan Mode Selector",
+              desc: "Set target Group (G: 3000), pick Fan Mode (Center / Reverse / Mirror_Out / NO), click OK, and slide the faders to send live Y_Focus / X_Focus wheel deltas. Use +/- to add more fader pairs.",
+              tip: "✨ Highlight: Shape symmetrical beam fans in seconds without hunting console softkeys."
             }
-            return `<img src="${item.image}" alt="${item.alt}">`;
-        }
-
-        function renderFeaturePage(item) {
-            if (!item) return "";
-            const title = getFeatureText(item, "titleKey", "fallbackTitle");
-            const desc = getFeatureText(item, "descKey", "fallbackDesc");
-            const hl = getFeatureText(item, "hlKey", "fallbackHl");
-
-            return `
-                <div class="feature-media">
-                    ${renderFeatureMedia(item)}
-                </div>
-                <div class="feature-body">
-                    <span class="feature-id">${item.id}</span>
-                    <h3>${title}</h3>
-                    <p>${desc}</p>
-                    <div class="feature-highlight">${hl}</div>
-                </div>
-            `;
-        }
-
-        function getLocalHeadingLabels() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    featuresHeading: "CORE FEATURES",
-                    featuresSub: "Flip left/right to inspect one feature at a time in large format.",
-                    integrationHeading: "EOS ECOSYSTEM ENGINE",
-                    integrationSub: "Build a fast visual programming cycle by combining live OSC state, grid layout, and one-click sync.",
-                    indicatorPrefix: "FEATURE"
-                };
+          },
+          {
+            id: 2, x: 1.0, y: 52.0, w: 45.2, h: 46.2, color: "#34d399", preferSide: "right",
+            zh: {
+              tag: "02 · Effect 推桿控制（4 大動態參數推桿）",
+              title: "Effect_Size · Effect_Rate · Effect_Trail · Effect_Grouping",
+              desc: "4 支垂直推桿分別即時控制動態效果的幅度（0~300）、速度（0~300）、拖尾（0~300）與分組（0~20），按 HOME 一鍵回復預設值；左側「+ / -」可擴充多組推桿。",
+              tip: "✨ 亮點：拖動任一支推桿時，會自動同步修改右下角所有亮綠燈「ON」的 Effect 編號！"
+            },
+            en: {
+              tag: "02 · EFFECT PARAMETER FADERS",
+              title: "Effect_Size · Effect_Rate · Effect_Trail · Effect_Grouping",
+              desc: "Four faders control live Size (0–300), Rate (0–300), Trail (0–300), and Grouping (0–20), with HOME reset buttons and +/- to add extra banks.",
+              tip: "✨ Highlight: Automatically targets every Effect row currently switched ON in the bottom-right panel!"
             }
-            return {
-                featuresHeading: "核心功能",
-                featuresSub: "左右翻頁查看功能重點，每次聚焦一個項目。",
-                integrationHeading: "EOS 生態整合",
-                integrationSub: "透過即時 OSC 狀態、矩陣編排與一鍵同步，建立更快速的視覺化編程流程。",
-                indicatorPrefix: "功能"
-            };
-        }
-
-        function applyLocalHeadings() {
-            const labels = getLocalHeadingLabels();
-            const featuresHeading = document.getElementById("features-heading");
-            const featuresSub = document.getElementById("features-sub");
-            const integrationHeading = document.getElementById("integration-heading");
-            const integrationSub = document.getElementById("integration-sub");
-            if (featuresHeading) featuresHeading.textContent = labels.featuresHeading;
-            if (featuresSub) featuresSub.textContent = labels.featuresSub;
-            if (integrationHeading) integrationHeading.textContent = labels.integrationHeading;
-            if (integrationSub) integrationSub.textContent = labels.integrationSub;
-        }
-
-        function renderFeatureSpread() {
-            const single = document.getElementById("feature-page-single");
-            const indicator = document.getElementById("feature-page-indicator");
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            if (!single || !indicator || !prevBtn || !nextBtn) return;
-
-            const total = getFeatureTotal();
-            const current = featureItems[featureIndex];
-            const labels = getLocalHeadingLabels();
-
-            single.innerHTML = renderFeaturePage(current);
-            indicator.textContent = `${labels.indicatorPrefix} ${featureIndex + 1} / ${total}`;
-
-            if (total <= 1) {
-                prevBtn.disabled = true;
-                nextBtn.disabled = true;
+          },
+          {
+            id: 3, x: 47.0, y: 4.8, w: 51.8, h: 55.2, color: "#f472b6", preferSide: "left",
+            zh: {
+              tag: "03 · CIE 色彩選擇器（雙點漸層選色）",
+              title: "拖曳點 1 與點 2，一鍵送出 CIE_X / CIE_Y 雙點漸層色",
+              desc: "在 CIE 1931 色度圖上直接拖曳「點1（紅）」與「點2（橘）」（或手動輸入 x/y 數值），指定右側 GROUP（預設 3000）並按「發送色彩」，立即向控台發送 CIE_X Thru / CIE_Y Thru 雙點漸層！",
+              tip: "✨ 亮點：拖曳兩點連線就能在舞台上即時拉出絲滑雙色漸層光洗。"
+            },
+            en: {
+              tag: "03 · CIE 1931 DUAL-POINT GRADIENT",
+              title: "Drag Point 1 & Point 2 for Instant CIE_X / CIE_Y Thru",
+              desc: "Drag the red Point 1 and orange Point 2 on the CIE 1931 diagram (or enter exact x/y values), set your target GROUP, and send smooth two-color gradients to Eos.",
+              tip: "✨ Highlight: Drag the line between two colors to paint live stage washes."
             }
-        }
-
-        function flipFeature(direction) {
-            const book = document.getElementById("feature-book");
-            if (!book || featureIsFlipping) return;
-
-            const total = getFeatureTotal();
-            if (total <= 1) return;
-
-            featureIsFlipping = true;
-            const cls = direction === "next" ? "is-next" : "is-prev";
-            book.classList.add(cls);
-
-            setTimeout(() => {
-                if (direction === "next") {
-                    featureIndex = (featureIndex + 1) % total;
-                } else {
-                    featureIndex = (featureIndex - 1 + total) % total;
-                }
-                renderFeatureSpread();
-            }, 280);
-
-            setTimeout(() => {
-                book.classList.remove(cls);
-                featureIsFlipping = false;
-            }, 620);
-        }
-
-        function setupFeatureBook() {
-            applyLocalHeadings();
-            applyPageTexts();
-            renderFeatureSpread();
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            prevBtn?.addEventListener("click", () => flipFeature("prev"));
-            nextBtn?.addEventListener("click", () => flipFeature("next"));
-        }
-
-        function syncManualLinks() {
-            const lang = localStorage.getItem("lang") || "zh";
-            const href = lang === "en" ? "../Manual/Grid_Tool_Manual_en.html" : "../Manual/Grid_Tool_Manual.html";
-            const top = document.getElementById("manual-link");
-            if (top) top.href = href;
-        }
-
-        function bootstrapProductPage() {
-            if (typeof applyTranslations === "function") {
-                applyTranslations();
+          },
+          {
+            id: 4, x: 47.0, y: 61.5, w: 51.8, h: 36.8, color: "#fbbf24", preferSide: "left",
+            zh: {
+              tag: "04 · Effect 指令發送（10 組 Group × Effect 矩陣）",
+              title: "10 列獨立開關 + 單列發送 + 底部「全部發送」",
+              desc: "預設對應 Group 3001～3010 與 Effect 1～10：點單列「發送」立即套用該 Effect；綠燈「ON / OFF」同時決定是否納入底部大型「全部發送」，以及是否受左下角 Effect 推桿連動！",
+              tip: "✨ 亮點：多組跑燈一次全開，再用左下 4 支推桿統一調速度與幅度，現場控場超爽快。"
+            },
+            en: {
+              tag: "04 · 10-ROW EFFECT DISPATCHER",
+              title: "Per-Row ON/OFF + Single Send + Master 'Send All'",
+              desc: "Maps Groups 3001–3010 to Effects 1–10. Click any row's Send button immediately, or toggle ON/OFF to control which rows fire on 'Send All' and respond to the Effect faders.",
+              tip: "✨ Highlight: Fire multiple color-grouped chases together and sculpt them live with the Effect faders."
             }
-            syncManualLinks();
-            setupFeatureBook();
-        }
+          }
+        ]
+      },
+      {
+        key: "settings",
+        image: "../assets/products/etc-grid-tool/feature_osc_settings.png",
+        tab: { zh: "🔌 連線與 Magic Sheet", en: "🔌 OSC & Magic Sheet" },
+        title: { zh: "🔌 ETC Eos 內建 TCP 3032 連線與外部 UDP 遙控", en: "🔌 Built-In TCP 3032 Link & External UDP Remote" },
+        desc: {
+          zh: "免設定繁瑣埠號！填寫控台 IP 即以 TCP 3032 雙向握手，並可展開啟用 Magic Sheet `/gride/...` 外部遙控。",
+          en: "Just enter your Eos IP for instant TCP 3032 bi-directional sync, plus optional UDP listener for Magic Sheet remote triggers."
+        },
+        hotspots: [
+          {
+            id: 1, x: 3.0, y: 11.5, w: 94.0, h: 15.0, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 一鍵 TCP 3032 雙向連線",
+              title: "只填 EOS IP Address，免填 In/Out Port",
+              desc: "採用 ETC Eos 內建雙向 TCP Port 3032 連線，填入控台 IP 後按右側「測試連線」立即驗證握手，不用再煩惱雙邊 Port 設反。",
+              tip: "✨ 亮點：本機 Eos Nomad 維持預設 127.0.0.1 即可秒連。"
+            },
+            en: {
+              tag: "01 · BUILT-IN TCP 3032 LINK",
+              title: "Enter Console IP Only — Zero Port Guesswork",
+              desc: "Uses ETC Eos native bi-directional TCP 3032; enter your console IP and click Test Connection to verify immediately.",
+              tip: "✨ Highlight: Local Eos Nomad connects out of the box on 127.0.0.1."
+            }
+          },
+          {
+            id: 2, x: 3.0, y: 27.0, w: 94.0, h: 6.0, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 進階 OSC 與 Magic Sheet 遙控",
+              title: "展開啟用外部 UDP 監聽（支援 Magic Sheet /gride/...）",
+              desc: "點開進階選項可勾選同時監聽外部 UDP 遙控，讓 ETC 原生 Magic Sheet 按鈕直接發送 /gride/... 指令遠端控制網格增減、分組、方向與 Send to Eos。",
+              tip: "✨ 亮點：也保留傳統 UDP 模式供舊版控台相容使用。"
+            },
+            en: {
+              tag: "02 · MAGIC SHEET UDP REMOTE",
+              title: "Listen for External /gride/... Magic Sheet Commands",
+              desc: "Expand Advanced Options to enable external UDP listening so Eos Magic Sheet buttons can remotely drive grid sizing, grouping, direction, and Send to Eos.",
+              tip: "✨ Highlight: Legacy UDP mode is also available when needed."
+            }
+          },
+          {
+            id: 3, x: 3.0, y: 34.5, w: 94.0, h: 17.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 介面語系與套用設定",
+              title: "支援繁體中文 / English 即時切換",
+              desc: "選擇慣用介面語言並點「套用連線設定」，所有連線與偏好設定自動存進 osc_config.json 下次開啟自動載入。",
+              tip: "✨ 亮點：跨國團隊共用同一台電腦也能一秒切換語言。"
+            },
+            en: {
+              tag: "03 · LANGUAGE & APPLY",
+              title: "Instant Traditional Chinese / English UI Toggle",
+              desc: "Switch UI language and click Apply to persist all connection settings to osc_config.json automatically.",
+              tip: "✨ Highlight: Great for international crews sharing a tech table."
+            }
+          }
+        ]
+      },
+      {
+        key: "rtsp",
+        image: "../assets/products/etc-grid-tool/feature_rtsp.png",
+        tab: { zh: "📡 RTSP 多框串流", en: "📡 RTSP Streaming" },
+        title: { zh: "📡 內建多框合成 RTSP 串流引擎", en: "📡 Built-In Multi-Region RTSP Streaming" },
+        desc: {
+          zh: "可串流整個桌面、單一程式視窗或「排版完的串流框」多區域合成畫面，貼進 ETC Magic Sheet 即時監看。",
+          en: "Stream full desktop, app window, or composed multi-region frames straight into Eos Magic Sheets."
+        },
+        hotspots: [
+          {
+            id: 1, x: 3.0, y: 11.5, w: 94.0, h: 16.0, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 串流狀態與 RTSP 網址複製",
+              title: "一鍵複製串流網址貼入控台 Magic Sheet",
+              desc: "顯示串流運作紅/綠狀態燈與專屬 RTSP URL（如 rtsp://...:8554/screen），點擊右側「複製」即可貼進 ETC Magic Sheet 的 Streaming Video 物件。",
+              tip: "✨ 亮點：免安裝複雜第三方串流軟體，內建即開即用。"
+            },
+            en: {
+              tag: "01 · STREAM STATUS & URL",
+              title: "One-Click Copy RTSP URL for Magic Sheets",
+              desc: "Shows live running status and your RTSP URL — click Copy and paste directly into an Eos Magic Sheet Streaming Video object.",
+              tip: "✨ Highlight: Built-in streaming with zero extra software setup."
+            }
+          },
+          {
+            id: 2, x: 3.0, y: 29.0, w: 94.0, h: 16.5, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 解析度與串流目標選擇",
+              title: "1920×1080 / 1280×720 / 800×600 @ 30 FPS",
+              desc: "依網路頻寬選擇輸出解析度，並可切換串流目標為「整個桌面」、「程式視窗」或「排版完的串流框」。",
+              tip: "✨ 亮點：固定 30 FPS 順暢畫面，控台端操作反饋極低延遲。"
+            },
+            en: {
+              tag: "02 · RESOLUTION & TARGET",
+              title: "Desktop · App Window · Composed Multi-Frame",
+              desc: "Choose 1080p, 720p, or 800×600 at 30 FPS and pick between full desktop, app window, or custom composed frames.",
+              tip: "✨ Highlight: Smooth 30 FPS feedback right on your console monitor."
+            }
+          },
+          {
+            id: 3, x: 3.0, y: 46.0, w: 94.0, h: 29.5, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 進階多框合成、浮水印與啟停",
+              title: "「管理擷取框」可視化框選合成 + 浮水印",
+              desc: "可疊加自訂文字浮水印與 XY 位置，點「管理擷取框」自由拖拉多個桌面來源框與輸出排版，設定完成按左下「啟動串流」即刻上線。",
+              tip: "✨ 亮點：可把矩陣畫面＋Open Fade＋時間碼合成同一支 RTSP 畫面一起看！"
+            },
+            en: {
+              tag: "03 · MULTI-FRAME COMPOSER & WATERMARK",
+              title: "Visual Capture Box Editor + Custom Text Overlay",
+              desc: "Add text watermarks, click Manage Capture Boxes to stitch multiple screen regions together, and toggle Start/Stop Streaming.",
+              tip: "✨ Highlight: Combine Grid Matrix, Open Fade, and Timecode into one monitoring feed."
+            }
+          }
+        ]
+      },
+      {
+        key: "magicsheet",
+        image: "../pic/etc grid4.2 manual_images/etc_magic_sheet_integration.jpg",
+        tab: { zh: "🎛️ Magic Sheet 實機整合", en: "🎛️ Magic Sheet Demo" },
+        title: { zh: "🎛️ ETC Eos Magic Sheet 遠端遙控實機畫面", en: "🎛️ ETC Eos Magic Sheet Live Integration" },
+        desc: {
+          zh: "將 RTSP 畫面與 /gride/... 遙控按鈕整進 Eos Magic Sheet，雙手不離控台完成矩陣排燈！",
+          en: "Embed the RTSP view and /gride/... buttons directly inside Eos Magic Sheets for hands-on-desk control."
+        },
+        hotspots: [
+          {
+            id: 1, x: 3.0, y: 10.0, w: 94.0, h: 80.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "01 · 控台原生 Magic Sheet 閉環操控",
+              title: "在控台螢幕直接遙控網格大小、分組、方向與 Send to Eos",
+              desc: "搭配設定頁的外部 UDP 遙控（/gride/...）與 RTSP 串流，直接在 ETC Eos 控台觸控螢幕上就能看見 Grid 畫面並點按鈕操控一切。",
+              tip: "✨ 亮點：真正把外部工具變成 Eos 控台的原生延伸分頁！"
+            },
+            en: {
+              tag: "01 · NATIVE MAGIC SHEET LOOP",
+              title: "Control Grid Size, Grouping, Direction & Send from Eos",
+              desc: "Combine external UDP /gride/... macros with the built-in RTSP stream to view and operate Grid Tool right inside Eos.",
+              tip: "✨ Highlight: Feels like a native extension tab built right into your console."
+            }
+          }
+        ]
+      }
+    ];
 
-        document.addEventListener("DOMContentLoaded", bootstrapProductPage);
-
-        const originalToggleLanguage = window.toggleLanguage;
-        if (typeof originalToggleLanguage === "function") {
-            window.toggleLanguage = function () {
-                originalToggleLanguage();
-                syncManualLinks();
-                applyLocalHeadings();
-                applyPageTexts();
-                renderFeatureSpread();
-            };
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initModernProductPage({
+        pageI18n,
+        screens,
+        manualUrls: {
+          zh: "../Manual/Grid_Tool_Manual.html",
+          en: "../Manual/Grid_Tool_Manual_en.html"
         }
-    </script>
-    <script src="../download-modal.js"></script>
+      });
+    });
+  </script>
+  <script src="../download-modal.js"></script>
 </body>
 
 </html>

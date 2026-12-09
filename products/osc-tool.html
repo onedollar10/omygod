@@ -2,1221 +2,822 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSC Timecode Tool | ONEDOLLER</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="../download-modal.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-95B5G5KQ8B");
-    </script>
-    <style>
-        :root {
-            --bg: #050b19;
-            --panel: rgba(7, 16, 36, 0.82);
-            --panel-soft: rgba(10, 24, 50, 0.72);
-            --line: rgba(120, 188, 255, 0.35);
-            --text: #edf5ff;
-            --text-dim: #a5bdd8;
-            --accent: #7cdfff;
-            --accent-2: #5f8fff;
-            --purple: #8e77ff;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "Noto Sans TC", sans-serif;
-            color: var(--text);
-            line-height: 1.65;
-            background-color: var(--bg);
-            overflow-x: hidden;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                linear-gradient(118deg, rgba(2, 7, 20, 0.68), rgba(5, 13, 35, 0.58) 48%, rgba(18, 7, 38, 0.66)),
-                radial-gradient(circle at 18% 24%, rgba(70, 154, 255, 0.34), transparent 40%),
-                radial-gradient(circle at 84% 56%, rgba(138, 102, 255, 0.3), transparent 42%),
-                url("../assets/hero-neo-photo.png");
-            background-size: cover;
-            background-position: center;
-            filter: saturate(1.06);
-        }
-
-        body::after {
-            content: "";
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background-image:
-                radial-gradient(circle at 15% 22%, rgba(156, 223, 255, 0.16) 0 2px, transparent 2px),
-                radial-gradient(circle at 84% 66%, rgba(150, 168, 255, 0.14) 0 2px, transparent 2px),
-                linear-gradient(transparent 96.7%, rgba(114, 176, 255, 0.12) 100%),
-                linear-gradient(90deg, transparent 98.3%, rgba(114, 176, 255, 0.08) 100%);
-            background-size: 4px 4px, 4px 4px, 100% 30px, 30px 100%;
-            opacity: 0.17;
-        }
-
-        .top-nav {
-            position: sticky;
-            top: 0;
-            z-index: 80;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            padding: 0.9rem 3.6%;
-            border-bottom: 1px solid var(--line);
-            backdrop-filter: blur(14px);
-            background: rgba(4, 10, 26, 0.72);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            min-width: fit-content;
-        }
-
-        .brand img {
-            height: 2.65rem;
-            width: auto;
-        }
-
-        .brand strong {
-            font-family: "Orbitron", "Noto Sans TC", sans-serif;
-            letter-spacing: 0.08em;
-            font-size: 0.98rem;
-        }
-
-        .top-nav-links {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .top-nav a {
-            color: #d8eaff;
-            text-decoration: none;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-        }
-
-        .top-nav a.active {
-            color: var(--accent);
-        }
-
-        #lang-toggle {
-            border: 1px solid rgba(124, 201, 255, 0.48);
-            border-radius: 999px;
-            background: rgba(14, 29, 55, 0.72);
-            color: #d2ecff;
-            padding: 0.36rem 0.82rem;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .page {
-            width: min(1240px, 92%);
-            margin: 0 auto;
-            padding: 2.2rem 0 4.2rem;
-        }
-
-        .hero {
-            display: grid;
-            grid-template-columns: 1.08fr 1fr;
-            gap: 1rem;
-            align-items: stretch;
-            margin-top: 0.3rem;
-        }
-
-        .hero-copy,
-        .hero-ui {
-            border: 1px solid var(--line);
-            border-radius: 1.1rem;
-            background:
-                linear-gradient(152deg, rgba(16, 30, 60, 0.88), rgba(7, 14, 32, 0.9)),
-                repeating-linear-gradient(90deg, rgba(129, 203, 255, 0.08) 0 1px, transparent 1px 8px);
-            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.36);
-        }
-
-        .hero-copy {
-            padding: clamp(1.2rem, 3vw, 2rem);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .hero-kicker {
-            display: inline-block;
-            width: fit-content;
-            border: 1px solid rgba(128, 206, 255, 0.46);
-            border-radius: 999px;
-            padding: 0.33rem 0.72rem;
-            font-size: 0.78rem;
-            color: #afdcff;
-            letter-spacing: 0.09em;
-            font-family: "Rajdhani", sans-serif;
-            margin-bottom: 0.9rem;
-        }
-
-        .hero-title {
-            font-family: "Orbitron", "Noto Sans TC", sans-serif;
-            font-size: clamp(2rem, 5vw, 3.45rem);
-            line-height: 1.08;
-            letter-spacing: 0.03em;
-            margin-bottom: 0.8rem;
-            background: linear-gradient(92deg, #f2fbff 25%, #8cddff 70%, #8fa6ff 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-        }
-
-        .hero-sub {
-            color: #9dbeeb;
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            margin-bottom: 1rem;
-        }
-
-        .hero-points {
-            display: flex;
-            gap: 0.55rem;
-            flex-wrap: wrap;
-            margin-bottom: 1.2rem;
-        }
-
-        .hero-points span {
-            border: 1px solid rgba(114, 222, 255, 0.42);
-            color: #b9ecff;
-            border-radius: 999px;
-            padding: 0.32rem 0.67rem;
-            font-size: 0.84rem;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
-
-        .cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            border-radius: 0.65rem;
-            padding: 0.62rem 0.96rem;
-            font-weight: 700;
-            border: 1px solid transparent;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-
-        .cta:hover {
-            transform: translateY(-1px);
-        }
-
-        .cta.primary {
-            color: #061426;
-            background: linear-gradient(130deg, var(--accent), var(--accent-2));
-        }
-
-        .cta.secondary {
-            color: #d4e8ff;
-            border-color: rgba(124, 196, 255, 0.45);
-            background: rgba(9, 25, 49, 0.68);
-        }
-
-        .cta.cta-video {
-            color: #ffb4b4;
-            border-color: rgba(255, 68, 68, 0.45);
-            background: rgba(45, 12, 18, 0.72);
-        }
-
-        .cta.cta-video:hover {
-            color: #ffffff;
-            border-color: rgba(255, 95, 95, 0.85);
-            background: rgba(220, 38, 38, 0.35);
-            box-shadow: 0 0 16px rgba(239, 68, 68, 0.35);
-        }
-
-        .cta.cta-video i {
-            color: #ff3333;
-            transition: transform 0.2s ease;
-        }
-
-        .cta.cta-video:hover i {
-            color: #ffffff;
-            transform: scale(1.15);
-        }
-
-        .hero-ui {
-            padding: 0.95rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.9rem;
-        }
-
-        .hero-ui img {
-            width: 100%;
-            display: block;
-            border-radius: 0.85rem;
-            border: 1px solid rgba(128, 204, 255, 0.32);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-        }
-
-        .quick-spec {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.6rem;
-        }
-
-        .quick-spec article {
-            border: 1px solid rgba(127, 196, 255, 0.3);
-            border-radius: 0.7rem;
-            padding: 0.65rem 0.58rem;
-            background: rgba(8, 23, 46, 0.75);
-            text-align: center;
-        }
-
-        .quick-spec strong {
-            display: block;
-            font-family: "Orbitron", sans-serif;
-            font-size: 0.84rem;
-            color: #9ce2ff;
-            margin-bottom: 0.2rem;
-        }
-
-        .quick-spec span {
-            color: #d4e7ff;
-            font-size: 0.82rem;
-        }
-
-        .section {
-            margin-top: 1.65rem;
-            border: 1px solid var(--line);
-            border-radius: 1rem;
-            padding: 1.2rem;
-            background: var(--panel);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
-        }
-
-        .section h2 {
-            font-family: "Orbitron", "Noto Sans TC", sans-serif;
-            font-size: clamp(1.2rem, 2.5vw, 1.9rem);
-            margin-bottom: 0.95rem;
-            letter-spacing: 0.04em;
-        }
-
-        .section-sub {
-            color: var(--text-dim);
-            margin-bottom: 1rem;
-        }
-
-        .demo-wrap {
-            display: grid;
-            grid-template-columns: 1fr 0.9fr;
-            gap: 0.9rem;
-            align-items: stretch;
-        }
-
-        .demo-video {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            border-radius: 0.8rem;
-            border: 1px solid rgba(126, 196, 255, 0.36);
-            box-shadow: 0 0 26px rgba(97, 146, 255, 0.2);
-        }
-
-        .demo-video video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .demo-notes {
-            border: 1px solid rgba(127, 196, 255, 0.3);
-            border-radius: 0.8rem;
-            padding: 1rem;
-            background: rgba(10, 25, 50, 0.72);
-        }
-
-        .demo-notes h3 {
-            font-size: 1.04rem;
-            margin-bottom: 0.6rem;
-            color: #9de2ff;
-            font-family: "Orbitron", sans-serif;
-            letter-spacing: 0.03em;
-        }
-
-        .demo-notes ul {
-            list-style: none;
-            display: grid;
-            gap: 0.52rem;
-        }
-
-        .demo-notes li {
-            color: #cde0f6;
-            padding-left: 0.9rem;
-            position: relative;
-        }
-
-        .demo-notes li::before {
-            content: "";
-            width: 0.36rem;
-            height: 0.36rem;
-            border-radius: 50%;
-            background: var(--accent);
-            position: absolute;
-            left: 0;
-            top: 0.6rem;
-        }
-
-        .feature-book-shell {
-            display: grid;
-            grid-template-columns: auto 1fr auto;
-            gap: 0.8rem;
-            align-items: center;
-        }
-
-        .feature-nav {
-            width: 2.75rem;
-            height: 2.75rem;
-            border-radius: 50%;
-            border: 1px solid rgba(130, 203, 255, 0.48);
-            background: rgba(10, 27, 54, 0.82);
-            color: #bfe7ff;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
-
-        .feature-nav:hover {
-            background: linear-gradient(130deg, var(--accent), var(--accent-2));
-            color: #081323;
-        }
-
-        .feature-nav:disabled {
-            opacity: 0.45;
-            cursor: default;
-        }
-
-        .feature-book-wrap {
-            perspective: 1600px;
-            position: relative;
-            max-width: 980px;
-            margin: 0 auto;
-        }
-
-        .feature-book {
-            display: grid;
-            grid-template-columns: 1fr;
-            border: 1px solid rgba(125, 197, 255, 0.38);
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: 0 20px 42px rgba(0, 0, 0, 0.38);
-            background: rgba(6, 17, 37, 0.9);
-        }
-
-        .feature-page {
-            background:
-                linear-gradient(160deg, rgba(15, 31, 63, 0.88), rgba(8, 16, 33, 0.92)),
-                radial-gradient(circle at 18% 20%, rgba(132, 209, 255, 0.16), transparent 55%);
-            padding: 1.3rem;
-            min-height: 42rem;
-            display: flex;
-            flex-direction: column;
-            transform-style: preserve-3d;
-            transition: transform 0.25s ease;
-        }
-
-        .feature-media {
-            width: 100%;
-            height: 24rem;
-            border: 1px solid rgba(125, 198, 255, 0.35);
-            border-radius: 0.78rem;
-            background:
-                linear-gradient(145deg, rgba(13, 32, 64, 0.96), rgba(7, 16, 34, 0.96)),
-                radial-gradient(circle at 20% 18%, rgba(117, 204, 255, 0.18), transparent 56%);
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1.1rem;
-            margin-bottom: 1.1rem;
-            transition: transform 0.24s ease;
-        }
-
-        .feature-media img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
-            border-radius: 0.62rem;
-            filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.28));
-            transition: transform 0.25s ease;
-        }
-
-        .feature-page:hover {
-            transform: translateY(-2px);
-        }
-
-        .feature-page:hover .feature-media {
-            transform: translateZ(14px);
-        }
-
-        .feature-page:hover .feature-media img {
-            transform: scale(1.07);
-        }
-
-        .feature-body {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            max-width: 90%;
-            margin: 0 auto;
-        }
-
-        .feature-id {
-            display: inline-block;
-            border: 1px solid rgba(130, 205, 255, 0.42);
-            border-radius: 999px;
-            color: #99dcff;
-            background: rgba(9, 26, 52, 0.7);
-            font-family: "Rajdhani", sans-serif;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            font-size: 0.86rem;
-            padding: 0.2rem 0.58rem;
-            margin-bottom: 0.52rem;
-            width: fit-content;
-        }
-
-        .feature-body h3 {
-            font-family: "Orbitron", "Noto Sans TC", sans-serif;
-            font-size: 1.52rem;
-            color: #c5f2ff;
-            margin-bottom: 0.7rem;
-            letter-spacing: 0.04em;
-            line-height: 1.35;
-        }
-
-        .feature-body p {
-            color: #d8e9fb;
-            font-size: 1.14rem;
-            line-height: 1.9;
-            margin-bottom: 0.84rem;
-        }
-
-        .feature-highlight {
-            border-left: 3px solid var(--purple);
-            background: rgba(142, 119, 255, 0.16);
-            color: #edf2ff;
-            padding: 0.82rem 0.92rem;
-            border-radius: 0 0.45rem 0.45rem 0;
-            font-size: 1.02rem;
-            line-height: 1.78;
-            margin-top: auto;
-        }
-
-        .feature-book.is-next .feature-page {
-            transform-origin: right center;
-            animation: featureTurnRight 0.58s ease;
-        }
-
-        .feature-book.is-prev .feature-page {
-            transform-origin: left center;
-            animation: featureTurnLeft 0.58s ease;
-        }
-
-        @keyframes featureTurnRight {
-            0% {
-                transform: rotateY(0deg);
-                opacity: 1;
-            }
-
-            50% {
-                transform: rotateY(-92deg);
-                opacity: 0.2;
-            }
-
-            100% {
-                transform: rotateY(-180deg);
-                opacity: 0;
-            }
-        }
-
-        @keyframes featureTurnLeft {
-            0% {
-                transform: rotateY(0deg);
-                opacity: 1;
-            }
-
-            50% {
-                transform: rotateY(92deg);
-                opacity: 0.2;
-            }
-
-            100% {
-                transform: rotateY(180deg);
-                opacity: 0;
-            }
-        }
-
-        .feature-page-indicator {
-            margin-top: 0.8rem;
-            text-align: center;
-            color: #a7c6e3;
-            font-family: "Rajdhani", sans-serif;
-            letter-spacing: 0.08em;
-            font-size: 0.92rem;
-        }
-
-        .workflow {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 0.65rem;
-        }
-
-        .workflow article {
-            border: 1px solid rgba(124, 198, 255, 0.3);
-            border-radius: 0.78rem;
-            background: rgba(10, 25, 50, 0.66);
-            padding: 0.74rem;
-        }
-
-        .workflow strong {
-            display: block;
-            color: #97dfff;
-            margin-bottom: 0.2rem;
-            font-family: "Orbitron", sans-serif;
-            font-size: 0.88rem;
-            letter-spacing: 0.03em;
-        }
-
-        .workflow span {
-            color: #cadef4;
-            font-size: 0.9rem;
-        }
-
-        .specs-row {
-            display: block;
-        }
-
-        .specs-list {
-            list-style: none;
-            display: grid;
-            gap: 0.48rem;
-        }
-
-        .specs-list li {
-            border-left: 3px solid var(--accent-2);
-            padding-left: 0.6rem;
-            color: #d5e5f8;
-        }
-
-        footer {
-            margin-top: 2.2rem;
-            text-align: center;
-            color: #9cb6d3;
-            padding: 1.4rem 0 0.6rem;
-            border-top: 1px solid rgba(124, 188, 255, 0.22);
-        }
-
-        @media (max-width: 1080px) {
-            .hero {
-                grid-template-columns: 1fr;
-            }
-
-            .quick-spec {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .demo-wrap {
-                grid-template-columns: 1fr;
-            }
-
-            .workflow {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 760px) {
-            .top-nav {
-                padding: 0.8rem 3.4%;
-            }
-
-            .brand strong {
-                font-size: 0.85rem;
-            }
-
-            .feature-book-shell {
-                grid-template-columns: 1fr;
-            }
-
-            .feature-nav {
-                width: 100%;
-                border-radius: 0.65rem;
-                height: 2.45rem;
-            }
-
-            .feature-book {
-                grid-template-columns: 1fr;
-            }
-
-            .feature-page {
-                min-height: auto;
-                padding: 0.95rem;
-            }
-
-            .feature-media {
-                height: 14.8rem;
-                padding: 0.7rem;
-            }
-
-            .feature-body h3 {
-                font-size: 1.06rem;
-            }
-
-            .feature-body p {
-                font-size: 0.95rem;
-            }
-
-            .feature-body {
-                max-width: 100%;
-            }
-
-            .feature-book.is-next .feature-page,
-            .feature-book.is-prev .feature-page {
-                animation: none;
-            }
-
-            .specs-row {
-                display: block;
-            }
-
-            .workflow {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSC Timecode Tool v6.0 | ONEDOLLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="./modern-product.css" />
+  <link rel="stylesheet" href="../download-modal.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-95B5G5KQ8B");
+  </script>
 </head>
 
 <body>
-    <header class="top-nav">
-        <div class="brand">
-            <img src="../assets/logo-neo.svg" alt="ONEDOLLER NEO">
-            <strong>OSC TIMECODE TOOL</strong>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo-neo.svg" alt="ONEDOLLER" />
+        <div class="brand-text">
+          <strong>OSC TIMECODE TOOL</strong>
+          <span>v6.0 · AI + LTC / MTC / OSC</span>
         </div>
-        <div class="top-nav-links">
-            <a href="../index.html" data-i18n="nav_home">HOME</a>
-            <a href="#" class="active" data-i18n="nav_products">PRODUCTS</a>
-            <button id="lang-toggle" onclick="toggleLanguage()" data-i18n="lang_toggle">English</button>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-t="nav_home">回首頁</a>
+        <a href="#explorer" data-t="nav_explorer">全介面互動導覽</a>
+        <a href="#highlights" data-t="nav_highlights">核心亮點</a>
+        <a href="#workflow" data-t="nav_workflow">工作流程</a>
+        <a href="#specs" data-t="nav_specs">系統規格</a>
+        <button id="lang-toggle" class="lang-btn" onclick="togglePageLang()">🌐 English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span data-t="hero_kicker">v6.0 · AI 音樂分鏡 × AI 燈光設計 × 時間碼同步</span>
         </div>
-    </header>
+        <h1 class="hero-title">OSC Timecode Tool 6.0</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          播放音樂即同步輸出 LTC / MTC / OSC 時間碼給 ETC Eos 控台；全新 v6.0 整合「AI 音樂辨識自動打點」與「AI 燈光設計工作台」，從聽歌分鏡到控台畫面寫入一站完成。
+        </p>
+        <div class="hero-chips">
+          <span data-t="chip_1">✨ AI 音樂辨識</span>
+          <span data-t="chip_2">💡 AI 燈光設計</span>
+          <span data-t="chip_3">⏱️ LTC / MTC 雙輸出</span>
+          <span data-t="chip_4">⏺️ GO 自動記錄</span>
+          <span data-t="chip_5">📡 sACN DMX 遙控</span>
+          <span data-t="chip_6">💾 雙聲道 WAV 匯出</span>
+        </div>
+        <div class="cta-group">
+          <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
+             data-product="OSC Timecode Tool"
+             data-url="https://drive.google.com/uc?export=download&id=1aK8CzDr-Ae75QEAAseT9rifjpcy7UxQJ">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span data-t="btn_trial">免費下載試用版</span>
+          </a>
+          <a href="mailto:5664762@gmail.com" class="cta cta-primary">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-t="btn_buy">聯絡購買 5664762@gmail.com</span>
+          </a>
+          <a href="https://line.me/ti/p/~5664762" target="_blank" rel="noopener noreferrer" class="cta">
+            <i class="fa-brands fa-line"></i>
+            <span data-t="btn_line">LINE ID: 5664762</span>
+          </a>
+          <a id="manual-link" href="../Manual/osc%20time%20codeManual.html" target="_blank" class="cta">
+            <i class="fa-solid fa-book"></i>
+            <span data-t="btn_manual">使用說明書</span>
+          </a>
+          <a href="https://www.youtube.com/playlist?list=PLPMNpDVjAk9o" target="_blank" rel="noopener noreferrer" class="cta cta-video">
+            <i class="fa-brands fa-youtube"></i>
+            <span data-t="btn_video">YouTube 教學影片</span>
+          </a>
+        </div>
+      </div>
 
-    <main class="page">
-        <section class="hero">
-            <article class="hero-copy">
-                <span class="hero-kicker">SYNC ENGINE / AUDIO + LIGHTING</span>
-                <h1 class="hero-title">OSC TIMECODE TOOL</h1>
-                <p class="hero-sub" data-i18n="osc_hero_subtitle">The Ultimate Sync Solution for Lighting Designers</p>
-                <div class="hero-points">
-                    <span>OSC</span>
-                    <span>LTC / MTC</span>
-                    <span>sACN DMX</span>
-                    <span>Unified Settings</span>
-                </div>
-                <div class="cta-group">
-                    <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
-                       data-product="OSC Timecode Tool"
-                       data-url="https://drive.google.com/uc?export=download&id=1aK8CzDr-Ae75QEAAseT9rifjpcy7UxQJ">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span data-i18n="btn_download_trial">免費下載試用版</span>
-                    </a>
-                    <a href="mailto:5664762@gmail.com" class="cta primary">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span data-i18n="osc_buy_email">欲購買請聯絡 5664762@gmail.com</span>
-                    </a>
-                    <a href="https://line.me/ti/p/~5664762" target="_blank" class="cta secondary">
-                        <i class="fa-brands fa-line"></i>
-                        <span data-i18n="osc_buy_line">LINE 聯繫 ID: 5664762</span>
-                    </a>
-                    <a id="manual-link" href="../Manual/osc time codeManual.html" target="_blank" class="cta secondary">
-                        <i class="fa-solid fa-book"></i>
-                        <span data-i18n="manual_btn">使用說明書 / Manual</span>
-                    </a>
-                    <a id="video-link" href="https://www.youtube.com/playlist?list=PLPMNpDVjAk9o" target="_blank" rel="noopener noreferrer" class="cta secondary cta-video">
-                        <i class="fa-brands fa-youtube"></i>
-                        <span data-i18n="video_tutorial_btn">教學影片</span>
-                    </a>
-                </div>
-            </article>
+      <div class="hero-visual">
+        <div class="hero-shot-wrap">
+          <img src="../assets/products/osc-tool/feature_ai_lighting.png" alt="OSC Timecode Tool 6.0 AI Workspace" />
+          <a href="#explorer" class="hero-shot-badge" data-t="hero_explore_btn">
+            <i class="fa-solid fa-crosshairs"></i> 進入 6 大頁面互動導覽 ↓
+          </a>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong>Timecode</strong>
+            <span>LTC / MTC / OSC</span>
+          </div>
+          <div class="stat-box">
+            <strong>AI Engine</strong>
+            <span data-t="stat_ai">雙階段樂譜＋燈光設計</span>
+          </div>
+          <div class="stat-box">
+            <strong>Frame Rate</strong>
+            <span>24 / 25 / 30 FPS</span>
+          </div>
+          <div class="stat-box">
+            <strong>Platform</strong>
+            <span>Windows 10 / 11</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <article class="hero-ui">
-                <img src="../pic/osc_timecode_tool 5.2 manual_images/Interface_Overview.png" alt="OSC Tool Interface">
-                <div class="quick-spec">
-                    <article>
-                        <strong>Audio</strong>
-                        <span>MP3 / WAV / OGG</span>
-                    </article>
-                    <article>
-                        <strong>FPS</strong>
-                        <span>24 / 25 / 30</span>
-                    </article>
-                    <article>
-                        <strong>TC Output</strong>
-                        <span>LTC / MTC</span>
-                    </article>
-                    <article>
-                        <strong>Protocol</strong>
-                        <span>OSC + sACN</span>
-                    </article>
-                    <article>
-                        <strong>Export</strong>
-                        <span>LTC WAV + CSV</span>
-                    </article>
-                </div>
-            </article>
-        </section>
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">INTERACTIVE INTERFACE EXPLORER</span>
+          <h2 class="sec-title" data-t="exp_title">軟體全頁面實機互動導覽（6 大工作台）</h2>
+          <p class="sec-sub" data-t="exp_sub">切換上方 6 個軟體頁面分頁，滑鼠移過任一區塊或編號光點即可聚光聚焦並檢視操作說明。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 data-i18n="osc_demo">PRODUCT DEMO</h2>
-            <p class="section-sub" id="demo-sub">現場最常用的流程：載入音軌、對齊時間、標記 Cue、即時回放驗證。</p>
-            <div class="demo-wrap">
-                <div class="demo-video">
-                    <video controls aria-label="Product Preview Video">
-                        <source src="../movice/osc_timecode_tool.mp4" type="video/mp4">
-                        Your browser does not support video playback.
-                    </video>
+      <div class="explorer-shell">
+        <div class="screen-tabs" id="screen-tabs"></div>
+
+        <div class="explorer-topbar">
+          <div class="screen-meta">
+            <h3 id="screen-title"></h3>
+            <p id="screen-desc"></p>
+          </div>
+          <div class="explorer-controls">
+            <button class="ctrl-btn" id="btn-tour">▶ 自動導覽</button>
+            <button class="ctrl-btn" id="btn-outlines">🔲 顯示全部熱區框</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="" alt="" />
+            <div class="spotlight-frame" id="spotlight"></div>
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+
+            <div class="callout-card" id="callout">
+              <div class="callout-top">
+                <span class="callout-tag" id="callout-tag"></span>
+                <button class="callout-close" id="callout-close">✕ 關閉</button>
+              </div>
+              <div class="callout-title" id="callout-title"></div>
+              <div class="callout-desc" id="callout-desc"></div>
+              <div class="callout-tip" id="callout-tip"></div>
+              <div class="callout-footer">
+                <span class="callout-step" id="callout-step"></span>
+                <div class="callout-nav">
+                  <button class="mini-btn" id="btn-prev">← 上一個</button>
+                  <button class="mini-btn" id="btn-next">下一個 →</button>
                 </div>
-                <aside class="demo-notes">
-                    <h3 id="demo-focus-title">DEMO FOCUS</h3>
-                    <ul>
-                        <li id="demo-note-1">波形定位與 Mark Cue 速度</li>
-                        <li id="demo-note-2">LTC 輸出穩定度與雙時間顯示</li>
-                        <li id="demo-note-3">sACN 遙控播放動作反應</li>
-                        <li id="demo-note-4">播放清單切換與 Offset 套用</li>
-                    </ul>
-                </aside>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section">
-            <h2 id="features-heading">CORE FEATURES</h2>
-            <p class="section-sub" id="features-sub">左右翻頁查看功能細節，每頁放大展示 1 個核心能力。</p>
-            <div class="feature-book-shell">
-                <button class="feature-nav" id="feature-prev" aria-label="Previous Features">&#10094;</button>
-                <div class="feature-book-wrap">
-                    <div class="feature-book" id="feature-book">
-                        <article class="feature-page" id="feature-page-single"></article>
-                    </div>
-                    <div class="feature-page-indicator" id="feature-page-indicator">FEATURE 1 / 9</div>
-                </div>
-                <button class="feature-nav" id="feature-next" aria-label="Next Features">&#10095;</button>
-            </div>
-        </section>
+        <div class="pill-bar" id="pill-bar"></div>
+        <p class="explorer-hint" data-t="exp_hint">💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。</p>
+      </div>
+    </section>
 
-        <section class="section">
-            <h2 id="integration-heading">SEAMLESS INTEGRATION</h2>
-            <p class="section-sub" id="integration-sub">把現場操作濃縮成最短流程，讓 Timecode 對齊、Cue 標記與播放控制都在同一個節奏內完成。</p>
-            <div class="workflow">
-                <article>
-                    <strong>01 LOAD</strong>
-                    <span id="workflow-step-1">匯入音訊與播放清單，設定 Track Offset。</span>
-                </article>
-                <article>
-                    <strong>02 SYNC</strong>
-                    <span id="workflow-step-2">設定 FPS、LTC、OSC IP 與 Port 連線。</span>
-                </article>
-                <article>
-                    <strong>03 MARK</strong>
-                    <span id="workflow-step-3">播放過程即時 Mark Cue，精準寫入控台。</span>
-                </article>
-                <article>
-                    <strong>04 DELIVER</strong>
-                    <span id="workflow-step-4">匯出 WAV / CSV，並用 sACN 進行遠端控制。</span>
-                </article>
-            </div>
-        </section>
+    <section id="highlights">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="sec-title" data-t="hl_title">從時間碼同步到 AI 自動排燈的全能引擎</h2>
+          <p class="sec-sub" data-t="hl_sub">省去昂貴硬體發射器與繁瑣手動打點，讓排練與演出效率倍增。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 class="specs-title" data-i18n="osc_sys_req">SYSTEM REQUIREMENTS</h2>
-            <div class="specs-row">
-                <ul class="specs-list">
-                    <li><strong data-i18n="spec_os">OS</strong>: Windows</li>
-                    <li><strong data-i18n="spec_console">控台</strong>: ETC EOS Family</li>
-                </ul>
-            </div>
-        </section>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">✨</div>
+          <h3 data-t="b1_t">AI 音樂辨識與互動打點</h3>
+          <p data-t="b1_d">自動辨識 BPM、曲風、段落與重音拍點，支援音波單擊試聽、拖曳移點與雙擊新增，一鍵存成樂譜給下一階段使用。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">💡</div>
+          <h3 data-t="b2_t">AI 燈光設計與即時微調</h3>
+          <p data-t="b2_d">掃描 ETC Eos 3D 燈具能力，依樂譜與風格提示自動設計整首歌燈光並寫入 Cue List 1，支援點選預覽、鎖定 Cue 與自然語言微調。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">⏱️</div>
+          <h3 data-t="b3_t">LTC / MTC / OSC 精準同步</h3>
+          <p data-t="b3_d">支援 24 / 25 / 30 FPS，可透過音訊介面輸出 SMPTE LTC 或透過虛擬/實體 MIDI 輸出 MTC，並提供雙時間對照顯示。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">⏺️</div>
+          <h3 data-t="b4_t">智慧 Cue List 與 GO 自動記錄</h3>
+          <p data-t="b4_d">一鍵從控台讀取完整 Cue 清單；開啟 Record 後，控台每按一次 GO 即自動將當下音樂時間碼寫入對應 Cue。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📡</div>
+          <h3 data-t="b5_t">sACN DMX 遠端遙控播放</h3>
+          <p data-t="b5_d">透過標準 E1.31 sACN 協定自訂 DMX 通道，讓燈光師直接從控台發送指令遠端控制播放、暫停、停止與上下首切換。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">💾</div>
+          <h3 data-t="b6_t">獨立 Offset 與雙聲道 WAV 匯出</h3>
+          <p data-t="b6_d">播放清單每首歌各自記憶起始 Offset，並可離線合成左聲道 LTC 時間碼、右聲道原始音樂的 48kHz 雙聲道 WAV 備份檔。</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="section" id="comments-section">
-            <h2 data-i18n="comments_title">COMMENTS / 留言區</h2>
-            <div class="giscus"></div>
-        </section>
+    <section id="demo-video-sec">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">VIDEO SHOWCASE</span>
+          <h2 class="sec-title" data-t="vid_title">實機操作展示影片</h2>
+        </div>
+      </div>
+      <div class="demo-video-box">
+        <video controls preload="metadata" poster="../pic/osc_timecode_tool 5.2 manual_images/Interface_Overview.png">
+          <source src="../movice/osc_timecode_tool.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 onedoller. Tech & Art Studio.</p>
-        </footer>
+    <section id="workflow">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">SEAMLESS WORKFLOW</span>
+          <h2 class="sec-title" data-t="wf_title">四步驟完成音樂同步與 AI 編排</h2>
+          <p class="sec-sub" data-t="wf_sub">無論是傳統手動對點或最新 AI 雙階段排燈，流程一樣直覺流暢。</p>
+        </div>
+      </div>
 
-        <script src="https://giscus.app/client.js"
-                data-repo="onedollar10/omygod"
-                data-repo-id="R_kgDOQ1Fg5g"
-                data-category="General"
-                data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="dark_dimmed"
-                data-lang="zh-TW"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </main>
+      <div class="workflow-grid">
+        <article class="wf-step">
+          <span class="wf-num">STEP 01 · LOAD</span>
+          <h4 data-t="wf1_t">載入曲目與時間碼設定</h4>
+          <p data-t="wf1_d">匯入 MP3 / WAV / OGG 音檔，在統一設定視窗選好 LTC/MTC、FPS 與控台 IP。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 02 · ANALYZE</span>
+          <h4 data-t="wf2_t">AI 音樂辨識或手動標記</h4>
+          <p data-t="wf2_d">用階段 1 AI 一鍵自動抓拍點與段落，或用 Mark Cue / Record 隨控台 GO 記錄。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 03 · DESIGN</span>
+          <h4 data-t="wf3_t">AI 設計畫面並寫入控台</h4>
+          <p data-t="wf3_d">切到階段 2 掃描控台燈具、一鍵生成燈光設計、寫入 Cue List 1 並即時微調。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 04 · SHOW</span>
+          <h4 data-t="wf4_t">同步開演或匯出備份</h4>
+          <p data-t="wf4_d">切回音樂頁搭配 MTC/LTC 與 sACN 遙控精準開演，或匯出雙聲道 WAV 與 CSV。</p>
+        </article>
+      </div>
+    </section>
 
-    <script src="../i18n.js"></script>
-    <script>
-        const featureItems = [
-            {
-                id: "F01",
-                image: "../assets/products/osc-tool/feature_waveform.png",
-                alt: "Waveform Visualization",
-                titleKey: "osc_f1_title",
-                descKey: "osc_f1_desc",
-                hlKey: "osc_f1_hl",
-                fallbackTitle: "VISUAL WAVEFORM",
-                fallbackDesc: "Precise waveform analysis with zoom and direct click-to-locate control.",
-                fallbackHl: "Cue marks are displayed directly on the waveform for fast rhythm alignment."
+    <section id="specs" class="panel-box">
+      <span class="sec-eyebrow">SYSTEM REQUIREMENTS</span>
+      <h2 class="sec-title" data-t="spec_title">系統需求與相容性</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>OS</strong>
+          <span>Windows 10 / 11 (64-bit)</span>
+        </div>
+        <div class="spec-item">
+          <strong>Console</strong>
+          <span>ETC Eos Family (3.3.4- &amp; 3.3.5+)</span>
+        </div>
+        <div class="spec-item">
+          <strong>Protocols</strong>
+          <span>OSC · SMPTE LTC · MTC · sACN</span>
+        </div>
+        <div class="spec-item">
+          <strong>AI Features</strong>
+          <span>Gemini API Key (Offline V6 Ready)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments-section" class="panel-box">
+      <span class="sec-eyebrow">COMMUNITY</span>
+      <h2 class="sec-title" data-t="comments_title" style="margin-bottom: 18px;">意見回饋與留言區</h2>
+      <div class="giscus"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 onedoller · Tech &amp; Art Studio.</p>
+    </footer>
+  </main>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="onedollar10/omygod"
+          data-repo-id="R_kgDOQ1Fg5g"
+          data-category="General"
+          data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark_dimmed"
+          data-lang="zh-TW"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <script src="./interactive-tour.js"></script>
+  <script>
+    const pageI18n = {
+      zh: {
+        nav_home: "回首頁",
+        nav_explorer: "全介面互動導覽",
+        nav_highlights: "核心亮點",
+        nav_workflow: "工作流程",
+        nav_specs: "系統規格",
+        hero_kicker: "v6.0 · AI 音樂分鏡 × AI 燈光設計 × 時間碼同步",
+        hero_sub: "播放音樂即同步輸出 LTC / MTC / OSC 時間碼給 ETC Eos 控台；全新 v6.0 整合「AI 音樂辨識自動打點」與「AI 燈光設計工作台」，從聽歌分鏡到控台畫面寫入一站完成。",
+        chip_1: "✨ AI 音樂辨識",
+        chip_2: "💡 AI 燈光設計",
+        chip_3: "⏱️ LTC / MTC 雙輸出",
+        chip_4: "⏺️ GO 自動記錄",
+        chip_5: "📡 sACN DMX 遙控",
+        chip_6: "💾 雙聲道 WAV 匯出",
+        btn_trial: "免費下載試用版",
+        btn_buy: "聯絡購買 5664762@gmail.com",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "使用說明書",
+        btn_video: "YouTube 教學影片",
+        hero_explore_btn: "進入 6 大頁面互動導覽 ↓",
+        stat_ai: "雙階段樂譜＋燈光設計",
+        exp_title: "軟體全頁面實機互動導覽（6 大工作台）",
+        exp_sub: "切換上方 6 個軟體頁面分頁，滑鼠移過任一區塊或編號光點即可聚光聚焦並檢視操作說明。",
+        exp_hint: "💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。",
+        hl_title: "從時間碼同步到 AI 自動排燈的全能引擎",
+        hl_sub: "省去昂貴硬體發射器與繁瑣手動打點，讓排練與演出效率倍增。",
+        b1_t: "AI 音樂辨識與互動打點",
+        b1_d: "自動辨識 BPM、曲風、段落與重音拍點，支援音波單擊試聽、拖曳移點與雙擊新增，一鍵存成樂譜給下一階段使用。",
+        b2_t: "AI 燈光設計與即時微調",
+        b2_d: "掃描 ETC Eos 3D 燈具能力，依樂譜與風格提示自動設計整首歌燈光並寫入 Cue List 1，支援點選預覽、鎖定 Cue 與自然語言微調。",
+        b3_t: "LTC / MTC / OSC 精準同步",
+        b3_d: "支援 24 / 25 / 30 FPS，可透過音訊介面輸出 SMPTE LTC 或透過虛擬/實體 MIDI 輸出 MTC，並提供雙時間對照顯示。",
+        b4_t: "智慧 Cue List 與 GO 自動記錄",
+        b4_d: "一鍵從控台讀取完整 Cue 清單；開啟 Record 後，控台每按一次 GO 即自動將當下音樂時間碼寫入對應 Cue。",
+        b5_t: "sACN DMX 遠端遙控播放",
+        b5_d: "透過標準 E1.31 sACN 協定自訂 DMX 通道，讓燈光師直接從控台發送指令遠端控制播放、暫停、停止與上下首切換。",
+        b6_t: "獨立 Offset 與雙聲道 WAV 匯出",
+        b6_d: "播放清單每首歌各自記憶起始 Offset，並可離線合成左聲道 LTC 時間碼、右聲道原始音樂的 48kHz 雙聲道 WAV 備份檔。",
+        vid_title: "實機操作展示影片",
+        wf_title: "四步驟完成音樂同步與 AI 編排",
+        wf_sub: "無論是傳統手動對點或最新 AI 雙階段排燈，流程一樣直覺流暢。",
+        wf1_t: "載入曲目與時間碼設定",
+        wf1_d: "匯入 MP3 / WAV / OGG 音檔，在統一設定視窗選好 LTC/MTC、FPS 與控台 IP。",
+        wf2_t: "AI 音樂辨識或手動標記",
+        wf2_d: "用階段 1 AI 一鍵自動抓拍點與段落，或用 Mark Cue / Record 隨控台 GO 記錄。",
+        wf3_t: "AI 設計畫面並寫入控台",
+        wf3_d: "切到階段 2 掃描控台燈具、一鍵生成燈光設計、寫入 Cue List 1 並即時微調。",
+        wf4_t: "同步開演或匯出備份",
+        wf4_d: "切回音樂頁搭配 MTC/LTC 與 sACN 遙控精準開演，或匯出雙聲道 WAV 與 CSV。",
+        spec_title: "系統需求與相容性",
+        comments_title: "意見回饋與留言區"
+      },
+      en: {
+        nav_home: "Home",
+        nav_explorer: "Interactive Tour",
+        nav_highlights: "Highlights",
+        nav_workflow: "Workflow",
+        nav_specs: "Specs",
+        hero_kicker: "v6.0 · AI MUSIC ANALYSIS × AI LIGHTING STUDIO × TIMECODE",
+        hero_sub: "Plays audio while transmitting LTC / MTC / OSC timecode to ETC Eos consoles. Version 6.0 adds a dual-stage AI Music Analysis & AI Lighting Design Studio to take you from audio track to console cues.",
+        chip_1: "✨ AI Music Analysis",
+        chip_2: "💡 AI Lighting Studio",
+        chip_3: "⏱️ LTC / MTC Output",
+        chip_4: "⏺️ GO Auto-Record",
+        chip_5: "📡 sACN DMX Remote",
+        chip_6: "💾 Stereo WAV Export",
+        btn_trial: "Download Free Trial",
+        btn_buy: "Email 5664762@gmail.com to Buy",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "User Manual",
+        btn_video: "YouTube Tutorials",
+        hero_explore_btn: "Explore All 6 Interactive Screens ↓",
+        stat_ai: "Dual-Stage Blueprint + Design",
+        exp_title: "Interactive Full-Interface Tour (All 6 Workspaces)",
+        exp_sub: "Switch across all 6 workspaces below and hover over any zone or numbered beacon to spotlight its animated guide.",
+        exp_hint: "💡 Tip: Hover to explore or click any zone to pin; use ← / → keys to step through, Esc to close.",
+        hl_title: "From Timecode Sync to AI Show Design",
+        hl_sub: "Eliminate expensive timecode hardware and tedious manual cue-marking during rehearsals.",
+        b1_t: "AI Music Analysis & Auto-Marking",
+        b1_d: "Detects BPM, genre, song sections, and beat accents with click-to-audition waveform editing and one-click blueprint export.",
+        b2_t: "AI Lighting Design & Live Tuning",
+        b2_d: "Scans your ETC Eos 3D fixture capabilities, designs full-song looks, writes Cues + MTC to Cue List 1, and supports natural-language edits.",
+        b3_t: "Precision LTC / MTC / OSC Sync",
+        b3_d: "Supports 24 / 25 / 30 FPS with audio SMPTE LTC or digital MIDI MTC output plus dual frame/playback time displays.",
+        b4_t: "Smart Cue List & GO Auto-Record",
+        b4_d: "Fetch full Cue lists from the console and enable Record to capture exact timestamps automatically whenever you press GO.",
+        b5_t: "sACN DMX Remote Control",
+        b5_d: "Map custom E1.31 DMX channels so lighting operators can trigger Play, Pause, Stop, Prev, and Next right from the desk.",
+        b6_t: "Per-Track Offsets & Stereo WAV",
+        b6_d: "Store independent track offsets in playlists and render offline 48kHz stereo WAV backups (Left = LTC, Right = Music).",
+        vid_title: "Live Operation Showcase",
+        wf_title: "Four Steps from Audio Track to Synced Show",
+        wf_sub: "Streamlined for both classic live timecode marking and AI-assisted show design.",
+        wf1_t: "Load Tracks & Configure TC",
+        wf1_d: "Add MP3 / WAV / OGG files and configure LTC/MTC, FPS, and console IP in Unified Settings.",
+        wf2_t: "AI Beat Marking or Manual Mark",
+        wf2_d: "Run Stage 1 AI analysis to generate markers, or mark live with GO Auto-Record.",
+        wf3_t: "AI Design & Write to Console",
+        wf3_d: "Scan console fixtures in Stage 2, generate lighting looks, write to Cue List 1, and fine-tune live.",
+        wf4_t: "Run Synced Show or Export",
+        wf4_d: "Play back with MTC/LTC and sACN remote control, or export baked-in LTC WAV and CSV logs.",
+        spec_title: "System Requirements & Compatibility",
+        comments_title: "Feedback & Comments"
+      }
+    };
+
+    const screens = [
+      {
+        key: "ai_lighting",
+        image: "../assets/products/osc-tool/feature_ai_lighting.png",
+        tab: { zh: "💡 AI 燈光設計", en: "💡 AI Lighting" },
+        title: { zh: "💡 V6 階段 2：AI 燈光設計工作台", en: "💡 Stage 2: AI Lighting Design Studio" },
+        desc: {
+          zh: "直接讀取階段 1 音樂樂譜與控台 3D 燈具能力，一鍵生成整首歌燈光畫面、寫入控台並即時微調。",
+          en: "Reads your Stage 1 song blueprint and console 3D rig capabilities to generate, write, and fine-tune full-song looks."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 4.5, w: 98.0, h: 20.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 工作區切換與全域進度",
+              title: "無縫切換音樂頁 + 即時任務進度條",
+              desc: "頂部可在「🎵 音樂與 Timecode」與「💡 AI 燈光設計」間即時切換，顯示本曲 Cue 數、FPS 與 Offset，下方進度條即時回報 AI 設計與寫入進度。",
+              tip: "✨ 亮點：右上綠色按鈕可一鍵切回音樂頁直接播放 MTC 驗收整場秀！"
             },
-            {
-                id: "F02",
-                image: "../assets/products/osc-tool/feature_timecode.png",
-                alt: "Precision Timecode",
-                titleKey: "osc_f2_title",
-                descKey: "osc_f2_desc",
-                hlKey: "osc_f2_hl",
-                fallbackTitle: "PRECISION TIMING",
-                fallbackDesc: "Supports 24, 25, and 30 FPS with dual time displays for accurate sync monitoring.",
-                fallbackHl: "View both frame-time and actual playback-time references during programming."
-            },
-            {
-                id: "F03",
-                image: "../assets/products/osc-tool/feature_mark.png",
-                alt: "One-click Mark",
-                titleKey: "osc_f3_title",
-                descKey: "osc_f3_desc",
-                hlKey: "osc_f3_hl",
-                fallbackTitle: "ONE-CLICK MARK",
-                fallbackDesc: "Set console IP and cue target, then write timing marks in real time while listening.",
-                fallbackHl: "One press sends cue timing to ETC console without breaking playback flow."
-            },
-            {
-                id: "F04",
-                image: "../pic/osc_timecode_tool 5.2 manual_images/setting.png",
-                alt: "MTC / LTC Dual Output",
-                titleKey: "osc_f6_title",
-                descKey: "osc_f6_desc",
-                hlKey: "osc_f6_hl",
-                fallbackTitle: "MTC / LTC DUAL OUTPUT",
-                fallbackDesc: "Supports both MTC (MIDI Timecode) and standard LTC (Audio) output via MIDI or audio jack.",
-                fallbackHl: "New 'Unified Settings' window for managing all TC, OSC, and sACN modes in one place."
-            },
-            {
-                id: "F05",
-                image: "../pic/SACN.png",
-                alt: "sACN DMX Remote Control",
-                titleKey: "osc_f5_title",
-                descKey: "osc_f5_desc",
-                hlKey: "osc_f5_hl",
-                fallbackTitle: "sACN DMX REMOTE",
-                fallbackDesc: "Use E1.31 sACN input to remotely trigger playback actions from a lighting console.",
-                fallbackHl: "Map DMX channels flexibly for play, pause, stop, and track navigation."
-            },
-            {
-                id: "F06",
-                image: "../assets/products/osc-tool/feature_playlist.png",
-                alt: "Smart Playlist",
-                titleKey: "osc_f4_title",
-                descKey: "osc_f4_desc",
-                hlKey: "osc_f4_hl",
-                fallbackTitle: "SMART PLAYLIST",
-                fallbackDesc: "Manage multi-track shows with quick reordering and per-track timing control.",
-                fallbackHl: "Each track keeps an independent offset for seamless cue continuity across songs."
-            },
-            {
-                id: "F07",
-                image: "../pic/osc_timecode_tool 5.2 manual_images/Cue_Log.png",
-                alt: "Smart Cue List & Auto-Record",
-                titleKey: "osc_f7_title",
-                descKey: "osc_f7_desc",
-                hlKey: "osc_f7_hl",
-                fallbackTitle: "SMART CUE LIST & AUTO-RECORD",
-                fallbackDesc: "Automated Cue management system. Not only can it fetch the full Cue List directly from the console, but it also features a powerful auto-record function.",
-                fallbackHl: "Auto Capture: Press GO on the console and the software instantly captures the command, writing the exact timecode to the active Cue."
-            },
-            {
-                id: "F08",
-                image: "../assets/products/osc-tool/feature_ai_music.png",
-                alt: "AI Music Analysis & Auto-Marking",
-                titleKey: "osc_f8_title",
-                descKey: "osc_f8_desc",
-                hlKey: "osc_f8_hl",
-                fallbackTitle: "✨ AI MUSIC ANALYSIS & AUTO-MARKING",
-                fallbackDesc: "AI listens to your track to detect BPM, genre, song sections, and beat-aligned accents, generating a complete Cue storyboard and visual style prompt in one click.",
-                fallbackHl: "Interactive Waveform Editing: Click to audition, drag marker lines to adjust timing, double-click to add Cues, and save the blueprint straight into Stage 2."
-            },
-            {
-                id: "F09",
-                image: "../assets/products/osc-tool/feature_ai_lighting.png",
-                alt: "AI Lighting Design Studio",
-                titleKey: "osc_f9_title",
-                descKey: "osc_f9_desc",
-                hlKey: "osc_f9_hl",
-                fallbackTitle: "💡 AI LIGHTING DESIGN STUDIO",
-                fallbackDesc: "Reads your Stage 1 song blueprint and scans your ETC Eos console's 3D fixture capabilities to design full-song lighting looks and write Cues + MTC directly to Cue List 1.",
-                fallbackHl: "Live Preview & Fine-Tuning: Click-to-Go_To_Cue preview, Cue locking, 6 one-click quick adjustments, natural-language editing, and Augment3D screenshot self-check."
+            en: {
+              tag: "01 · WORKSPACE SWITCHER & PROGRESS",
+              title: "Seamless Tab Switching & Live Progress Bar",
+              desc: "Toggle between Music & Timecode and AI Lighting Design, view Cue count/FPS/Offset, and track generation progress live.",
+              tip: "✨ Highlight: Click the green button on the right to jump back and play MTC immediately."
             }
-        ];
-        let featureIndex = 0;
-        let featureIsFlipping = false;
-
-        function getFeatureText(item, keyName, fallbackName) {
-            if (typeof currentLang !== "undefined" &&
-                typeof translations !== "undefined" &&
-                translations[currentLang] &&
-                translations[currentLang][item[keyName]]) {
-                return translations[currentLang][item[keyName]];
+          },
+          {
+            id: 2, x: 1.2, y: 26.5, w: 23.0, h: 70.5, color: "#a855f7", preferSide: "right",
+            zh: {
+              tag: "02 · 控台掃描、燈圖與風格設定",
+              title: "由上到下 4 步驟準備流程",
+              desc: "連線掃描 ETC Eos 3D 座標與燈具能力、排除專屬面光/追光、可選上傳燈圖 PDF 辨識專屬燈，並設定視覺風格提示詞與演唱會參考照。",
+              tip: "✨ 亮點：下方一鍵執行「步驟 A 生成畫面」與「步驟 B 寫入 Cue List 1（安全模式保護其他歌曲）」。"
+            },
+            en: {
+              tag: "02 · CONSOLE SCAN, PLOT & STYLE",
+              title: "Top-to-Bottom 4-Step Preparation Panel",
+              desc: "Scan Eos 3D fixture capabilities, exclude specials, optionally identify fixtures from a PDF light plot, and set style prompts or reference photos.",
+              tip: "✨ Highlight: Safe mode only updates the current song's Cue range in Cue List 1."
             }
-            return item[fallbackName];
-        }
-
-        function getFeatureTotal() { return featureItems.length; }
-
-        function renderFeaturePage(item) {
-            if (!item) return "";
-            const title = getFeatureText(item, "titleKey", "fallbackTitle");
-            const desc = getFeatureText(item, "descKey", "fallbackDesc");
-            const hl = getFeatureText(item, "hlKey", "fallbackHl");
-
-            return `
-                <div class="feature-media">
-                    <img src="${item.image}" alt="${item.alt}">
-                </div>
-                <div class="feature-body">
-                    <span class="feature-id">${item.id}</span>
-                    <h3>${title}</h3>
-                    <p>${desc}</p>
-                    <div class="feature-highlight">${hl}</div>
-                </div>
-            `;
-        }
-
-        function getLocalHeadingLabels() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    featuresHeading: "CORE FEATURES",
-                    featuresSub: "Flip left/right to inspect one feature per page in a large format.",
-                    integrationHeading: "SEAMLESS INTEGRATION",
-                    integrationSub: "Compress onsite operations into the shortest path: align timecode, mark cues, and control playback in one rhythm.",
-                    indicatorPrefix: "FEATURE"
-                };
+          },
+          {
+            id: 3, x: 25.5, y: 26.5, w: 47.0, h: 70.5, color: "#34d399", preferSide: "right",
+            zh: {
+              tag: "03 · 歌曲樂譜與 Cue 分鏡清單",
+              title: "點選即 Go_To_Cue 預覽 + 🔒 鎖定滿意畫面",
+              desc: "上方呈現階段 1 音樂段落與能量曲線，下方列出每一顆 Cue 的時間碼、Up/Down 秒數與鎖拍 FX；點任一列控台立即跳該畫面預覽，按 🔒 鎖定就不怕重畫覆蓋。",
+              tip: "✨ 亮點：換風格重畫不用重新聽歌，已鎖定的滿意 Cue 會完整保留！"
+            },
+            en: {
+              tag: "03 · BLUEPRINT & STORYBOARD LIST",
+              title: "Click-to-Go_To_Cue Preview + 🔒 Cue Locking",
+              desc: "Displays Stage 1 song sections above and every Cue's timing/FX below. Click any row to preview live on Eos, and lock finished Cues with 🔒.",
+              tip: "✨ Highlight: Re-roll styles anytime without losing locked Cues or re-analyzing audio."
             }
-            return {
-                featuresHeading: "核心功能",
-                featuresSub: "左右翻頁查看功能細節，每頁放大展示 1 個核心能力。",
-                integrationHeading: "無縫整合流程",
-                integrationSub: "把現場操作濃縮成最短流程，讓 Timecode 對齊、Cue 標記與播放控制都在同一個節奏內完成。",
-                indicatorPrefix: "功能"
-            };
-        }
-
-        function getPageTexts() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    demoSub: "Most-used onsite flow: load tracks, align time, mark cues, and validate with immediate playback.",
-                    demoTitle: "DEMO FOCUS",
-                    demoNotes: [
-                        "Waveform positioning speed and Mark Cue efficiency",
-                        "LTC output stability with dual time displays",
-                        "sACN remote playback response",
-                        "Playlist switching with per-track offset behavior"
-                    ],
-                    workflow: [
-                        "Import audio and playlist, then set Track Offset.",
-                        "Configure FPS, LTC, OSC IP, and Port connection.",
-                        "Mark Cue in real time during playback for precise console write-in.",
-                        "Export WAV/CSV and control playback remotely via sACN."
-                    ]
-                };
+          },
+          {
+            id: 4, x: 73.5, y: 26.5, w: 25.2, h: 70.5, color: "#fbbf24", preferSide: "left",
+            zh: {
+              tag: "04 · 自檢、快捷與自然語言微調",
+              title: "Augment3D 截圖自檢 + 6 顆快捷鈕 + 文字微調",
+              desc: "檢視單 Cue 燈具明細，可按「擷圖自檢」讓 AI 看 Augment3D 畫面自動修正，或點 6 顆常用快捷微調，也可直接輸入中文/英文指令局部或全曲修改並即時覆寫控台！",
+              tip: "✨ 亮點：想改「副歌背光加亮到 95% 往觀眾席展開」打一句話就搞定。"
+            },
+            en: {
+              tag: "04 · SELF-CHECK & LIVE FINE-TUNING",
+              title: "Augment3D Self-Check + Quick & Text Tuning",
+              desc: "Inspect per-Cue layers, run Augment3D screenshot self-check, fire 6 one-click adjustments, or type natural-language edits for current Cue or entire song.",
+              tip: "✨ Highlight: Overwrites the console in real time so you see changes immediately."
             }
-            return {
-                demoSub: "現場最常用的流程：載入音軌、對齊時間、標記 Cue、即時回放驗證。",
-                demoTitle: "DEMO FOCUS",
-                demoNotes: [
-                    "波形定位與 Mark Cue 速度",
-                    "LTC 輸出穩定度與雙時間顯示",
-                    "sACN 遙控播放動作反應",
-                    "播放清單切換與 Offset 套用"
-                ],
-                workflow: [
-                    "匯入音訊與播放清單，設定 Track Offset。",
-                    "設定 FPS、LTC、OSC IP 與 Port 連線。",
-                    "播放過程即時 Mark Cue，精準寫入控台。",
-                    "匯出 WAV / CSV，並用 sACN 進行遠端控制。"
-                ]
-            };
-        }
-
-        function applyPageTexts() {
-            const t = getPageTexts();
-            const demoSub = document.getElementById("demo-sub");
-            const demoFocusTitle = document.getElementById("demo-focus-title");
-            if (demoSub) demoSub.textContent = t.demoSub;
-            if (demoFocusTitle) demoFocusTitle.textContent = t.demoTitle;
-            t.demoNotes.forEach((text, i) => {
-                const el = document.getElementById(`demo-note-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-            t.workflow.forEach((text, i) => {
-                const el = document.getElementById(`workflow-step-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-        }
-
-        function applyLocalHeadings() {
-            const labels = getLocalHeadingLabels();
-            const featuresHeading = document.getElementById("features-heading");
-            const featuresSub = document.getElementById("features-sub");
-            const integrationHeading = document.getElementById("integration-heading");
-            const integrationSub = document.getElementById("integration-sub");
-            if (featuresHeading) featuresHeading.textContent = labels.featuresHeading;
-            if (featuresSub) featuresSub.textContent = labels.featuresSub;
-            if (integrationHeading) integrationHeading.textContent = labels.integrationHeading;
-            if (integrationSub) integrationSub.textContent = labels.integrationSub;
-        }
-
-        function renderFeatureSpread() {
-            const single = document.getElementById("feature-page-single");
-            const indicator = document.getElementById("feature-page-indicator");
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            if (!single || !indicator || !prevBtn || !nextBtn) return;
-
-            const total = getFeatureTotal();
-            const current = featureItems[featureIndex];
-            const labels = getLocalHeadingLabels();
-
-            single.innerHTML = renderFeaturePage(current);
-            indicator.textContent = `${labels.indicatorPrefix} ${featureIndex + 1} / ${total}`;
-
-            if (total <= 1) {
-                prevBtn.disabled = true;
-                nextBtn.disabled = true;
+          }
+        ]
+      },
+      {
+        key: "ai_music",
+        image: "../assets/products/osc-tool/feature_ai_music.png",
+        tab: { zh: "✨ AI 音樂辨識", en: "✨ AI Music" },
+        title: { zh: "✨ V6 階段 1：AI 音樂分析與互動分鏡工作台", en: "✨ Stage 1: AI Music Analysis & Storyboard" },
+        desc: {
+          zh: "讓 AI 幫整首歌自動抓出 BPM、段落結構與拍點 Cue，再透過互動音波自由拖曳微調並存成樂譜。",
+          en: "Auto-detect BPM, song structure, and beat-aligned Cue points, then refine interactively on the waveform."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 9.5, w: 98.0, h: 11.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 分析模式與編號設定",
+              title: "Gemini + 精準對拍 / 純本地離線分析",
+              desc: "可選 AI 聽歌分析或純本地離線模式，設定標點密度（簡約/標準/細緻）、開關「對齊拍點」、指定起始 Cue 號與 ETC 小數點編號規則，還可填寫「給 AI 補充」需求。",
+              tip: "✨ 亮點：一首歌只需分析一次，結果自動存成標準樂譜供燈光頁無限重用。"
+            },
+            en: {
+              tag: "01 · ANALYSIS & NUMBERING BAR",
+              title: "Gemini Beat-Synced or Local Offline Mode",
+              desc: "Pick analysis mode, marker density, Snap-to-Beat toggle, starting Cue, ETC decimal numbering, and optional extra notes for AI.",
+              tip: "✨ Highlight: Analyze once — reuse the saved blueprint endlessly in Stage 2."
             }
-        }
-
-        function flipFeature(direction) {
-            const book = document.getElementById("feature-book");
-            if (!book || featureIsFlipping) return;
-
-            const total = getFeatureTotal();
-            if (total <= 1) return;
-
-            featureIsFlipping = true;
-            const cls = direction === "next" ? "is-next" : "is-prev";
-            book.classList.add(cls);
-
-            setTimeout(() => {
-                if (direction === "next") {
-                    featureIndex = (featureIndex + 1) % total;
-                } else {
-                    featureIndex = (featureIndex - 1 + total) % total;
-                }
-                renderFeatureSpread();
-            }, 280);
-
-            setTimeout(() => {
-                book.classList.remove(cls);
-                featureIsFlipping = false;
-            }, 620);
-        }
-
-        function setupFeatureBook() {
-            applyLocalHeadings();
-            applyPageTexts();
-            renderFeatureSpread();
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            prevBtn?.addEventListener("click", () => flipFeature("prev"));
-            nextBtn?.addEventListener("click", () => flipFeature("next"));
-        }
-
-        function syncManualLinks() {
-            const lang = localStorage.getItem("lang") || "zh";
-            const href = lang === "en" ? "../Manual/osc_time_code_Manual_en.html" : "../Manual/osc time codeManual.html";
-            const top = document.getElementById("manual-link");
-            if (top) top.href = href;
-        }
-
-        function bootstrapProductPage() {
-            if (typeof applyTranslations === "function") {
-                applyTranslations();
+          },
+          {
+            id: 2, x: 1.0, y: 21.8, w: 98.0, h: 16.5, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 分析進度與視覺風格提示詞",
+              title: "自動整理曲風情緒並同步到燈光頁",
+              desc: "顯示即時分析進度、BPM 與段落摘要，下方「本曲視覺風格提示詞」會自動填入 AI 建議的色調與氛圍，您可以直接改寫並自動帶給階段 2。",
+              tip: "✨ 亮點：從音樂聽覺直接銜接舞台視覺方向，不再詞窮。"
+            },
+            en: {
+              tag: "02 · SUMMARY & STYLE PROMPT",
+              title: "Auto Visual Mood Prompt Carried to Stage 2",
+              desc: "Shows progress, BPM, and section summary while auto-filling an editable visual style prompt that syncs directly into Stage 2.",
+              tip: "✨ Highlight: Bridges musical mood directly into stage lighting direction."
             }
-            syncManualLinks();
-            setupFeatureBook();
-        }
+          },
+          {
+            id: 3, x: 1.0, y: 39.2, w: 98.0, h: 16.5, color: "#34d399", preferSide: "bottom",
+            zh: {
+              tag: "03 · 互動音波微調區",
+              title: "單擊試聽 · 拖曳改秒數 · 雙擊新增標點",
+              desc: "支援放大縮小與全曲檢視，在音波上單擊立即跳播試聽、左右拖曳標線即時改 Cue 秒數（按住 Shift 可自由微調）、雙擊空白處新增標點。",
+              tip: "✨ 亮點：取消勾選清單項目時，標線立刻從音波隱藏，版面超俐落。"
+            },
+            en: {
+              tag: "03 · INTERACTIVE WAVEFORM",
+              title: "Click to Audition · Drag to Shift · Double-Click to Add",
+              desc: "Zoom in/out, click anywhere to audition, drag marker lines to adjust timing (hold Shift for free placement), or double-click to add new points.",
+              tip: "✨ Highlight: Unchecking any row hides its marker from the waveform instantly."
+            }
+          },
+          {
+            id: 4, x: 1.0, y: 56.5, w: 98.0, h: 41.5, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "04 · 樂譜標點表與一鍵套用",
+              title: "逐列編輯層級 / 起伏 / Up-Dn 秒數 + 套用存譜",
+              desc: "點擊切換層級（L1 大畫面 / L2 轉折 / L3 重音）與起伏節奏感，直接修改 Label 與 Notes；確認後按右下角綠色「✅ 套用並存成樂譜」立即寫入主視窗並同步給燈光頁。",
+              tip: "✨ 亮點：僅更新本曲標點，完全不影響播放清單中其他歌曲的 Cue。"
+            },
+            en: {
+              tag: "04 · STORYBOARD TABLE & APPLY",
+              title: "Inline Level / Dynamics / Timing Editing",
+              desc: "Click to cycle Level and Dynamics, edit fade times/Labels/Notes, then click 'Apply & Save Blueprint' to sync with the main window and Stage 2.",
+              tip: "✨ Highlight: Only replaces markers for the active song — other tracks stay intact."
+            }
+          }
+        ]
+      },
+      {
+        key: "main",
+        image: "../pic/osc_timecode_tool 5.2 manual_images/Interface_Overview.png",
+        tab: { zh: "🎵 主播放與 Timecode", en: "🎵 Main & Timecode" },
+        title: { zh: "🎵 主播放、波形與 Timecode 控制頁", en: "🎵 Main Playback, Waveform & Timecode Page" },
+        desc: {
+          zh: "排練與開演的主戰場：播放音樂同步輸出 LTC / MTC / OSC 時間碼，支援點擊波形跳轉、Mark Cue 與控台 GO 自動錄製。",
+          en: "Your live rehearsal & show hub: plays audio with synced LTC / MTC / OSC output, click-to-seek waveform, and GO Auto-Record."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.0, y: 5.0, w: 85.0, h: 11.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 頂部工作區與功能快捷列",
+              title: "一鍵開啟 ✨ 分析音樂、輸出 WAV 與 ⚙️ 設定",
+              desc: "最上方切換音樂頁與 AI 燈光設計頁；下方快速加入曲目，載入波形後紫色「✨ 分析音樂」立即亮起，右側直達雙聲道 WAV 輸出與統一設定視窗。",
+              tip: "✨ 亮點：所有進階設定收進統一設定視窗，主畫面更乾淨專注。"
+            },
+            en: {
+              tag: "01 · TOP TOOLBAR",
+              title: "Quick Access to ✨ Analyze Music, WAV Export & Settings",
+              desc: "Switch workspaces at the top; load tracks, launch Stage 1 AI Music Analysis, export stereo LTC WAV, or open Unified Settings.",
+              tip: "✨ Highlight: Clean main layout with all advanced options neatly organized."
+            }
+          },
+          {
+            id: 2, x: 1.0, y: 17.2, w: 84.5, h: 16.5, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 播放控制與時間碼輸出條",
+              title: "Play / Pause / Stop / Zoom + Track Offset + TC Out",
+              desc: "支援空白鍵/方向鍵快捷播放與波形縮放；可為每首歌設獨立 Track Offset，即時監控 MTC / LTC 輸出燈號與音量滑桿。",
+              tip: "✨ 亮點：MTC 數位時間碼不佔用音訊聲道，搭配 loopMIDI 直連各類軟體。"
+            },
+            en: {
+              tag: "02 · TRANSPORT & TIMECODE BAR",
+              title: "Playback, Zoom, Per-Track Offset & TC Output",
+              desc: "Keyboard-friendly transport & waveform zoom, independent per-track Offset, and live LTC/MTC output switch and status badge.",
+              tip: "✨ Highlight: Digital MTC frees up audio channels and works with virtual MIDI ports."
+            }
+          },
+          {
+            id: 3, x: 1.0, y: 34.0, w: 84.5, h: 27.0, color: "#34d399", preferSide: "bottom",
+            zh: {
+              tag: "03 · 雙時間顯示與互動波形",
+              title: "實際時間 vs 影格時間碼 + 點擊波形瞬間跳轉",
+              desc: "同時呈現實際播放時間與轉換後影格時間碼（HH:MM:SS:FF）；下方波形即時繪製播放頭與彩色 Cue 標線，點擊任意處立即跳轉並同步時間碼。",
+              tip: "✨ 亮點：排練要重跑某段副歌？在波形上點一下，燈控台立刻跟著就位！"
+            },
+            en: {
+              tag: "03 · DUAL CLOCK & WAVEFORM",
+              title: "Clock vs Frame TC + Click-to-Seek Waveform",
+              desc: "Shows both playback clock and frame timecode side by side above the interactive waveform with colored Cue markers.",
+              tip: "✨ Highlight: Click anywhere on the chorus to jump audio and lighting together."
+            }
+          },
+          {
+            id: 4, x: 1.0, y: 61.8, w: 84.5, h: 36.2, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "04 · Mark Cue、Cue Log 與 Record 自動錄製",
+              title: "一鍵標記 + 獲取控台 Cue List + GO 自動捕捉",
+              desc: "按 Mark Cue 立即寫入時間碼並傳送至控台；底部提供 Import/Export CSV、一鍵「獲取控台 Cue List」、全部重發（Resend），以及開啟「Record」隨控台 GO 鍵自動紀錄。",
+              tip: "✨ 亮點：雙擊 Cue Log 任一列即可原地微調編號或時間碼。"
+            },
+            en: {
+              tag: "04 · MARK CUE, LOG & AUTO-RECORD",
+              title: "One-Click Mark + Fetch Console List + GO Capture",
+              desc: "Send Cues live with Mark Cue, import/export CSV, pull full Cue lists from Eos, or enable Record to auto-capture every console GO.",
+              tip: "✨ Highlight: Double-click any Cue row to edit its number or timestamp inline."
+            }
+          },
+          {
+            id: 5, x: 86.2, y: 11.2, w: 13.0, h: 86.8, color: "#f472b6", preferSide: "left",
+            zh: {
+              tag: "05 · 多曲目播放清單",
+              title: "多首演出排序、自動續播與 JSON 存檔",
+              desc: "管理整場演出的多首音軌，支援上下移排序、刪除，以及 Save / Load 完整保存曲目順序與各曲獨立 Offset。",
+              tip: "✨ 亮點：演出中途可搭配 sACN DMX 直接從控台切換上一首 / 下一首。"
+            },
+            en: {
+              tag: "05 · SMART PLAYLIST",
+              title: "Multi-Track Ordering, Offsets & JSON Save/Load",
+              desc: "Manage full show setlists with quick reordering and Save/Load support preserving every track's independent Timecode Offset.",
+              tip: "✨ Highlight: Switch tracks remotely from your console via sACN DMX."
+            }
+          }
+        ]
+      },
+      {
+        key: "settings",
+        image: "../pic/osc_timecode_tool 5.2 manual_images/setting.png",
+        tab: { zh: "⏱️ 統一設定視窗", en: "⏱️ Unified Settings" },
+        title: { zh: "⏱️ 統一設定視窗（Timecode / 控台 / sACN / AI）", en: "⏱️ Unified Settings (Timecode / Console / sACN / AI)" },
+        desc: {
+          zh: "把所有時間碼、ETC 控台版本適配（3.3.5+ / 3.3.4-）、sACN 通道與 AI 金鑰收在同一視窗一站設定。",
+          en: "Manage LTC/MTC devices, ETC Eos version compatibility (3.3.5+ / 3.3.4-), sACN DMX channels, and AI settings in one place."
+        },
+        hotspots: [
+          {
+            id: 1, x: 25.0, y: 7.5, w: 50.0, h: 6.0, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 六大設定分頁列",
+              title: "Timecode · 控台 · sACN · AI · 說明 · 關於",
+              desc: "點選上方頁籤即可切換設定控台 IP/版本、sACN DMX 觸發通道與 Gemini AI 金鑰，不再彈出四五個零散視窗。",
+              tip: "✨ 亮點：控台設定內建 ETC Eos 3.3.5+ 與 3.3.4- 雙路徑適配，新舊控台通吃。"
+            },
+            en: {
+              tag: "01 · 6 SETTINGS TABS",
+              title: "Timecode · Console · sACN · AI · Help · About",
+              desc: "Switch cleanly between timecode devices, console IP/version, sACN DMX mapping, and Gemini AI configuration.",
+              tip: "✨ Highlight: Supports both Eos 3.3.5+ and legacy 3.3.4- OSC timecode paths."
+            }
+          },
+          {
+            id: 2, x: 3.0, y: 14.5, w: 94.0, h: 36.0, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · LTC 音訊與 MTC MIDI 輸出",
+              title: "自由切換類比 LTC 或數位 MTC 傳輸",
+              desc: "選擇輸出模式後指定獨立音訊裝置（LTC）或實體/虛擬 MIDI 埠（如 loopMIDI 輸出 MTC），支援一鍵重新掃描裝置。",
+              tip: "✨ 亮點：即時偵測可用 MIDI Port 數量並以綠字提示，設定零猜測。"
+            },
+            en: {
+              tag: "02 · LTC AUDIO & MTC MIDI",
+              title: "Switch Between Analog LTC or Digital MTC",
+              desc: "Pick a dedicated audio output for SMPTE LTC or a hardware/virtual MIDI port (e.g., loopMIDI) for MTC with one-click refresh.",
+              tip: "✨ Highlight: Live MIDI port detection confirms connection readiness instantly."
+            }
+          },
+          {
+            id: 3, x: 3.0, y: 52.0, w: 94.0, h: 24.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · FPS 影格率與時間格式",
+              title: "24 / 25 / 30 FPS 與套用設定",
+              desc: "依演出或劇院規範選擇 24 / 25 / 30 FPS 以及傳送時間格式，點擊右側「套用設定」即刻生效並自動存檔。",
+              tip: "✨ 亮點：設定一次永久記住，下次開機直接進入演出狀態。"
+            },
+            en: {
+              tag: "03 · FPS & TIME FORMAT",
+              title: "24 / 25 / 30 FPS & Instant Apply",
+              desc: "Choose your standard frame rate and output format, then click Apply to save and activate immediately.",
+              tip: "✨ Highlight: Automatically remembered across sessions."
+            }
+          }
+        ]
+      },
+      {
+        key: "ai_settings",
+        image: "../pic/osc_timecode_tool 5.2 manual_images/ai_settings.png",
+        tab: { zh: "🤖 AI 模型設定", en: "🤖 AI Settings" },
+        title: { zh: "🤖 Gemini AI 設定（階段 1 & 2 共用）", en: "🤖 Gemini AI Settings (Shared by Stage 1 & 2)" },
+        desc: {
+          zh: "填入一次 Gemini API Key 與模型即可同時啟用 AI 音樂辨識、燈圖辨識、AI 燈光設計與自然語言微調。",
+          en: "Configure your Gemini API Key and model once to power music analysis, plot scanning, lighting design, and live fine-tuning."
+        },
+        hotspots: [
+          {
+            id: 1, x: 5.0, y: 27.0, w: 90.0, h: 17.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · Gemini API Key 欄位",
+              title: "遮罩輸入 + 內建 Google AI Studio 申請連結",
+              desc: "貼上您的免費或付費 Gemini API Key（可點右側「顯示」核對），下方附直達 Google AI Studio 申請頁面連結。",
+              tip: "✨ 亮點：金鑰僅儲存在本機 ai_config.json，絕不上傳第三方伺服器。"
+            },
+            en: {
+              tag: "01 · GEMINI API KEY",
+              title: "Masked Input + Direct Google AI Studio Link",
+              desc: "Paste your free or paid Gemini API Key (toggle visibility anytime) with a built-in shortcut to Google AI Studio.",
+              tip: "✨ Highlight: Stored locally in ai_config.json — never sent to third-party servers."
+            }
+          },
+          {
+            id: 2, x: 5.0, y: 46.5, w: 90.0, h: 12.0, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 分析模型選擇",
+              title: "支援最新 Gemini 模型與即時讀取清單",
+              desc: "可使用預設推薦模型，或點擊右側「🔄 讀取可用模型」即時抓出您帳號支援的最新模型清單，也可手動輸入模型名稱。",
+              tip: "✨ 亮點：快模型省額度、Pro 模型重創意，隨時一秒切換。"
+            },
+            en: {
+              tag: "02 · MODEL SELECTOR",
+              title: "Pick Recommended or Fetch Live Model List",
+              desc: "Use the recommended default or click Refresh Models to query the latest Gemini models available to your key.",
+              tip: "✨ Highlight: Switch between fast Flash models and creative Pro models anytime."
+            }
+          },
+          {
+            id: 3, x: 5.0, y: 59.5, w: 45.0, h: 10.5, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 一鍵連線測試與儲存",
+              title: "🧪 測試 API 連線成功即自動存檔",
+              desc: "點擊「測試 API 連線」立即驗證金鑰與模型是否正常，通過測試後自動儲存設定，確保上場不卡關。",
+              tip: "✨ 亮點：若暫時沒有 API Key，階段 1 仍可切換純本地 V6 離線分析打點！"
+            },
+            en: {
+              tag: "03 · CONNECTION TEST & SAVE",
+              title: "🧪 Auto-Save on Successful Test",
+              desc: "Verify your key and selected model in one click — settings save automatically once the connection succeeds.",
+              tip: "✨ Highlight: Stage 1 also supports local offline analysis without an API Key."
+            }
+          }
+        ]
+      },
+      {
+        key: "wav",
+        image: "../pic/osc_timecode_tool 5.2 manual_images/WAV_Export.png",
+        tab: { zh: "💾 雙聲道 WAV 匯出", en: "💾 Stereo WAV Export" },
+        title: { zh: "💾 雙聲道 LTC + 音樂 WAV 離線混音匯出", en: "💾 Dual-Channel LTC + Music WAV Export" },
+        desc: {
+          zh: "一鍵將播放清單曲目合成為 48kHz 16-bit 雙聲道 WAV（左聲道 LTC 時間碼、右聲道原始音樂），適合備援或交給音響直接播放。",
+          en: "Batch-render tracks into 48kHz 16-bit stereo WAVs (Left = LTC Timecode, Right = Original Audio) for backup or FOH playback."
+        },
+        hotspots: [
+          {
+            id: 1, x: 3.0, y: 12.0, w: 94.0, h: 55.0, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 批次勾選曲目清單",
+              title: "顯示曲名、時長與每首專屬 Offset",
+              desc: "自動帶入播放清單所有曲目與各別起始時間碼 Offset，可自由勾選單首或多首曲目一次批次合成。",
+              tip: "✨ 亮點：支援「全選 / 取消全選」，整場演出多首歌一次輸出完畢。"
+            },
+            en: {
+              tag: "01 · BATCH TRACK SELECTOR",
+              title: "Shows Track Name, Duration & Per-Track Offset",
+              desc: "Loads your playlist with each song's individual offset so you can render one or all tracks in a single batch.",
+              tip: "✨ Highlight: One-click Select All makes exporting an entire concert effortless."
+            }
+          },
+          {
+            id: 2, x: 3.0, y: 74.0, w: 94.0, h: 12.0, color: "#a855f7", preferSide: "top",
+            zh: {
+              tag: "02 · 儲存位置與即時進度",
+              title: "自訂輸出資料夾 + 即時合成進度條",
+              desc: "選擇輸出資料夾後，按下「開始輸出」即可觀看即時合成進度，產出標準 48,000 Hz 16-bit PCM 立體聲 WAV。",
+              tip: "✨ 亮點：左聲道純淨 SMPTE LTC、右聲道原始音樂，隨插隨播零電腦負擔！"
+            },
+            en: {
+              tag: "02 · OUTPUT PATH & PROGRESS",
+              title: "48kHz 16-bit Stereo WAV Renderer",
+              desc: "Pick your destination folder and monitor real-time rendering progress as clean SMPTE LTC and music are combined.",
+              tip: "✨ Highlight: Ideal for hardware playback backups or handing off to FOH sound."
+            }
+          }
+        ]
+      }
+    ];
 
-        document.addEventListener("DOMContentLoaded", bootstrapProductPage);
-
-        const originalToggleLanguage = window.toggleLanguage;
-        if (typeof originalToggleLanguage === "function") {
-            window.toggleLanguage = function () {
-                originalToggleLanguage();
-                syncManualLinks();
-                applyLocalHeadings();
-                applyPageTexts();
-                renderFeatureSpread();
-            };
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initModernProductPage({
+        pageI18n,
+        screens,
+        manualUrls: {
+          zh: "../Manual/osc%20time%20codeManual.html",
+          en: "../Manual/osc_time_code_Manual_en.html"
         }
-    </script>
-    <script src="../download-modal.js"></script>
+      });
+    });
+  </script>
+  <script src="../download-modal.js"></script>
 </body>
 
 </html>
-
-

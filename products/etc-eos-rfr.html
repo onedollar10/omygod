@@ -2,457 +2,605 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ETC EOS OSC RFR Controller | ONEDOLLER</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="./product-page.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-95B5G5KQ8B");
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETC EOS OSC RFR Controller | ONEDOLLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="./modern-product.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-95B5G5KQ8B");
+  </script>
 </head>
 
 <body>
-    <header class="top-nav">
-        <div class="brand">
-            <img src="../assets/logo-neo.svg" alt="ONEDOLLER NEO">
-            <strong>ETC EOS OSC RFR</strong>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo-neo.svg" alt="ONEDOLLER" />
+        <div class="brand-text">
+          <strong>ETC EOS OSC RFR</strong>
+          <span>MOBILE &amp; WEB CONSOLE REMOTE</span>
         </div>
-        <div class="top-nav-links">
-            <a href="../index.html" data-i18n="nav_home">HOME</a>
-            <a href="../index.html#apps" data-i18n="nav_apps">APP ZONE</a>
-            <button id="lang-toggle" onclick="toggleLanguage()" data-i18n="lang_toggle">English</button>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-t="nav_home">回首頁</a>
+        <a href="#explorer" data-t="nav_explorer">全介面互動導覽</a>
+        <a href="#highlights" data-t="nav_highlights">核心亮點</a>
+        <a href="#workflow" data-t="nav_workflow">工作流程</a>
+        <a href="#specs" data-t="nav_specs">系統規格</a>
+        <button id="lang-toggle" class="lang-btn" onclick="togglePageLang()">🌐 English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span data-t="hero_kicker">72 鍵調光鍵盤 × 8 旋鈕 × OPENFADE × AI 語音調光</span>
         </div>
-    </header>
+        <h1 class="hero-title">ETC EOS OSC RFR</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          跨平台專業 ETC Eos 無線遙控控制器（Windows / Android APK / iOS PWA）：1:1 還原 72 鍵調光鍵盤、8 組高精度自訂旋鈕、CIE 1931 雙點混色、OpenFade 三欄同屏與 Gemini Live 智慧語音調光。
+        </p>
+        <div class="hero-chips">
+          <span data-t="chip_1">⌨️ 72 鍵 EOS 鍵盤</span>
+          <span data-t="chip_2">🎛️ 8 組高精度旋鈕</span>
+          <span data-t="chip_3">🌈 CIE 1931 雙點混色</span>
+          <span data-t="chip_4">⚡ OpenFade 三欄工作台</span>
+          <span data-t="chip_5">🎙️ AI 語音調光</span>
+          <span data-t="chip_6">📱 Win / Android / iOS</span>
+        </div>
+        <div class="cta-group">
+          <a href="mailto:5664762@gmail.com" class="cta cta-trial">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-t="btn_buy">聯絡購買 5664762@gmail.com</span>
+          </a>
+          <a href="https://line.me/ti/p/~5664762" target="_blank" rel="noopener noreferrer" class="cta cta-primary">
+            <i class="fa-brands fa-line"></i>
+            <span data-t="btn_line">LINE ID: 5664762</span>
+          </a>
+          <a id="manual-link" href="../Manual/ETC_EOS_RFR_Manual.html" target="_blank" class="cta">
+            <i class="fa-solid fa-book"></i>
+            <span data-t="btn_manual">使用說明書</span>
+          </a>
+        </div>
+      </div>
 
-    <main class="page">
-        <section class="hero">
-            <article class="hero-copy">
-                <span class="hero-kicker">LIGHTING RFR / ETC EOS CONTROLLER</span>
-                <h1 class="hero-title">ETC EOS OSC RFR</h1>
-                <p class="hero-sub" data-i18n="rfr_hero_subtitle">針對 ETC Eos 控台打造的高效能無線遙控器 (支援 Gemini AI 智慧語音)</p>
-                <div class="hero-points">
-                    <span>OSC UDP 8000/8001</span>
-                    <span>72-Key Console Keypad</span>
-                    <span>8 Rotary Encoders</span>
-                    <span>CIE 1931 Color Studio</span>
-                    <span>Gemini 3.1 Live AI</span>
-                </div>
-                <div class="cta-group">
-                    <a href="mailto:5664762@gmail.com" class="cta primary">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span data-i18n="osc_buy_email">聯絡 5664762@gmail.com 購買</span>
-                    </a>
-                    <a href="https://line.me/ti/p/~5664762" target="_blank" class="cta secondary">
-                        <i class="fa-brands fa-line"></i>
-                        <span data-i18n="osc_buy_line">LINE 聯繫 ID: 5664762</span>
-                    </a>
-                    <a id="manual-link" href="../Manual/ETC_EOS_RFR_Manual.html" target="_blank" class="cta secondary">
-                        <i class="fa-solid fa-book"></i>
-                        <span data-i18n="manual_btn">使用說明書 / Manual</span>
-                    </a>
-                </div>
-            </article>
+      <div class="hero-visual">
+        <div class="hero-shot-wrap">
+          <img src="../assets/products/etc-eos-rfr/04_openfade_tab.png" alt="ETC EOS OSC RFR OpenFade Interface" />
+          <a href="#explorer" class="hero-shot-badge" data-t="hero_explore_btn">
+            <i class="fa-solid fa-crosshairs"></i> 進入 6 大頁面互動導覽 ↓
+          </a>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong>Platforms</strong>
+            <span>Win / Android / iOS</span>
+          </div>
+          <div class="stat-box">
+            <strong>Console</strong>
+            <span>ETC Eos Family</span>
+          </div>
+          <div class="stat-box">
+            <strong>Voice AI</strong>
+            <span>Gemini Live + 1ms Local</span>
+          </div>
+          <div class="stat-box">
+            <strong>Protocol</strong>
+            <span>OSC 1.0 UDP</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <article class="hero-ui">
-                <img src="../assets/products/etc-eos-rfr/01_remote_main.png" alt="ETC EOS OSC RFR Remote Interface">
-                <div class="quick-spec">
-                    <article>
-                        <strong>Console</strong>
-                        <span>ETC Eos Family</span>
-                    </article>
-                    <article>
-                        <strong>Protocol</strong>
-                        <span>OSC 1.0 UDP</span>
-                    </article>
-                    <article>
-                        <strong>AI Voice</strong>
-                        <span>Gemini 3.1 Live</span>
-                    </article>
-                    <article>
-                        <strong>Platform</strong>
-                        <span>Win / Android / iOS</span>
-                    </article>
-                </div>
-            </article>
-        </section>
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">INTERACTIVE INTERFACE EXPLORER</span>
+          <h2 class="sec-title" data-t="exp_title">軟體全頁面實機互動導覽（6 大操控頁）</h2>
+          <p class="sec-sub" data-t="exp_sub">切換上方 6 個操控頁面，滑鼠移過畫面任一區塊即可聚光聚焦並展開詳細功能說明。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 data-i18n="osc_demo">PRODUCT OVERVIEW / 介面展示</h2>
-            <p class="section-sub" id="demo-sub">提供完整 72 鍵 EOS 語法鍵盤、8 組高精度旋鈕、CIE 1931 色彩選取器與 Gemini AI 語音調光。</p>
-            <div class="demo-wrap">
-                <div class="demo-video">
-                    <img src="../assets/products/etc-eos-rfr/04_openfade_tab.png" alt="OpenFade Simultaneous Workspace" style="width:100%; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+      <div class="explorer-shell">
+        <div class="screen-tabs" id="screen-tabs"></div>
+
+        <div class="explorer-topbar">
+          <div class="screen-meta">
+            <h3 id="screen-title"></h3>
+            <p id="screen-desc"></p>
+          </div>
+          <div class="explorer-controls">
+            <button class="ctrl-btn" id="btn-tour">▶ 自動導覽</button>
+            <button class="ctrl-btn" id="btn-outlines">🔲 顯示全部熱區框</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="" alt="" />
+            <div class="spotlight-frame" id="spotlight"></div>
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+
+            <div class="callout-card" id="callout">
+              <div class="callout-top">
+                <span class="callout-tag" id="callout-tag"></span>
+                <button class="callout-close" id="callout-close">✕ 關閉</button>
+              </div>
+              <div class="callout-title" id="callout-title"></div>
+              <div class="callout-desc" id="callout-desc"></div>
+              <div class="callout-tip" id="callout-tip"></div>
+              <div class="callout-footer">
+                <span class="callout-step" id="callout-step"></span>
+                <div class="callout-nav">
+                  <button class="mini-btn" id="btn-prev">← 上一個</button>
+                  <button class="mini-btn" id="btn-next">下一個 →</button>
                 </div>
-                <aside class="demo-notes">
-                    <h3 id="demo-focus-title">核心特色</h3>
-                    <ul>
-                        <li id="demo-note-1">1:1 官方標準 72 鍵調光鍵盤與即時 Master Cue 盒</li>
-                        <li id="demo-note-2">8 組高精度自訂旋鈕，支援 11 大類參數與粗細調切換</li>
-                        <li id="demo-note-3">CIE 1931 色度圖選色與 P1/P2 雙點色彩漸變混色</li>
-                        <li id="demo-note-4">Gemini 3.1 Live + 1ms 本地正則雙軌智慧語音調光大腦</li>
-                    </ul>
-                </aside>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section">
-            <h2 id="features-heading">核心功能</h2>
-            <p class="section-sub" id="features-sub">左右翻頁查看功能重點，每次聚焦一個項目。</p>
-            <div class="feature-book-shell">
-                <button class="feature-nav" id="feature-prev" aria-label="Previous Features">&#10094;</button>
-                <div class="feature-book-wrap">
-                    <div class="feature-book" id="feature-book">
-                        <article class="feature-page" id="feature-page-single"></article>
-                    </div>
-                    <div class="feature-page-indicator" id="feature-page-indicator">FEATURE 1 / 5</div>
-                </div>
-                <button class="feature-nav" id="feature-next" aria-label="Next Features">&#10095;</button>
-            </div>
-        </section>
+        <div class="pill-bar" id="pill-bar"></div>
+        <p class="explorer-hint" data-t="exp_hint">💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。</p>
+      </div>
+    </section>
 
-        <section class="section">
-            <h2 id="integration-heading">EOS 控台深度串接工作流</h2>
-            <p class="section-sub" id="integration-sub">透過雙向 OSC UDP 8000/8001 封包傳輸，實現與控台完全一致的即時聯動。</p>
-            <div class="workflow">
-                <article>
-                    <strong>01 CONNECT</strong>
-                    <span id="workflow-step-1">輸入控台 IP，一鍵建立 UDP 8000/8001 雙向通訊鏈路。</span>
-                </article>
-                <article>
-                    <strong>02 FOCUS &amp; KEYPAD</strong>
-                    <span id="workflow-step-2">使用 72 鍵數字語法或 Focus 對焦分頁即時選燈與調光。</span>
-                </article>
-                <article>
-                    <strong>03 ENCODERS &amp; CIE</strong>
-                    <span id="workflow-step-3">8 顆旋鈕微調光學/割刀，搭配 CIE 1931 色域圖直覺混色。</span>
-                </article>
-                <article>
-                    <strong>04 AI VOICE COMMAND</strong>
-                    <span id="workflow-step-4">長按語音鍵說出「1號燈 全亮」或自然語言，0.1秒極速執行。</span>
-                </article>
-            </div>
-        </section>
+    <section id="highlights">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="sec-title" data-t="hl_title">把整張 Eos 控台裝進你的平板與手機</h2>
+          <p class="sec-sub" data-t="hl_sub">在舞台上走位對光、改色溫、調切刀，甚至直接開口說話就能精準調燈。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 class="specs-title" data-i18n="grid_tech_specs">TECHNICAL SPECS</h2>
-            <div class="specs-row">
-                <ul class="specs-list">
-                    <li><strong data-i18n="spec_os">OS</strong>: Windows (PC Web Server) / Android (Native APK) / iOS (PWA)</li>
-                    <li><strong data-i18n="spec_console">Console</strong>: ETC Eos Family (Apex, Gio, Ion Xe, Element 2, ETCnomad)</li>
-                    <li><strong>Protocol</strong>: OSC 1.0 Specification (UDP Send 8000 / Listen 8001)</li>
-                    <li><strong>AI Engine</strong>: Google Gemini 3.1 Live WebSocket + Local 1ms Regex Engine</li>
-                    <li><strong>Color Space</strong>: CIE 1931 xyY Chromaticity with P1/P2 Dual-Point Interpolation</li>
-                </ul>
-            </div>
-        </section>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">⌨️</div>
+          <h3 data-t="b1_t">1:1 官方 72 鍵 EOS 鍵盤</h3>
+          <p data-t="b1_d">完整還原 Eos 實體鍵盤手感與指令列雙向回饋，搭配 Master Playback 播放盒，在舞台正中央也能順手操作。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🎛️</div>
+          <h3 data-t="b2_t">8 組高精度自訂旋鈕</h3>
+          <p data-t="b2_d">涵蓋 11 大類超過 60 種燈具參數，支援粗調/細調切換與 10 組自訂 Layout 預設，一滑即切換 Pan/Tilt/Zoom/切刀。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🌈</div>
+          <h3 data-t="b3_t">CIE 1931 雙點漸變選色</h3>
+          <p data-t="b3_d">內建 CIE 1931 色度空間與 P1 / P2 雙點色彩漸變混色，附常用色溫快捷鍵，精準調出舞台氛圍色。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">⚡</div>
+          <h3 data-t="b4_t">OpenFade 三欄多工工作台</h3>
+          <p data-t="b4_d">同一畫面整合推桿與 FAN 展開、CIE 選色盤與 5 通道 Effect 矩陣，單手即可完成現場即興編程。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🎙️</div>
+          <h3 data-t="b5_t">雙軌 AI 智慧語音調光</h3>
+          <p data-t="b5_d">結合本地 1ms 正則秒速指令與 Gemini Live 自然語言理解，在梯子上雙手沒空時直接說中文或英文就能點燈調亮！</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📱</div>
+          <h3 data-t="b6_t">跨平台全裝置支援</h3>
+          <p data-t="b6_d">提供 Windows 桌面/網頁版、Android 原生 APK 與 iOS PWA，透過標準 UDP 8000/8001 直連全系列 Eos 控台。</p>
+        </article>
+      </div>
+    </section>
 
-        <section class="section" id="comments-section">
-            <h2 data-i18n="comments_title">COMMENTS / 留言區</h2>
-            <div class="giscus"></div>
-        </section>
+    <section id="workflow">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">SEAMLESS WORKFLOW</span>
+          <h2 class="sec-title" data-t="wf_title">四步驟開啟無線對光體驗</h2>
+        </div>
+      </div>
 
-        <footer>
-            <p>&copy; 2026 onedoller. Tech &amp; Art Studio.</p>
-        </footer>
+      <div class="workflow-grid">
+        <article class="wf-step">
+          <span class="wf-num">STEP 01 · WIFI</span>
+          <h4 data-t="wf1_t">連上控台無線網路</h4>
+          <p data-t="wf1_d">手機、平板或筆電連上與 ETC Eos 控台同一區網 Wi-Fi。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 02 · LINK</span>
+          <h4 data-t="wf2_t">填入 IP 雙向握手</h4>
+          <p data-t="wf2_d">輸入控台 IP 與 UDP 8000 / 8001，即時接收控台指令列與參數回饋。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 03 · FOCUS</span>
+          <h4 data-t="wf3_t">鍵盤、旋鈕或語音調燈</h4>
+          <p data-t="wf3_d">在舞台上用 72 鍵盤、8 旋鈕、CIE 色盤或開口說語音即時精調燈光。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 04 · RECORD</span>
+          <h4 data-t="wf4_t">直接存檔回控台</h4>
+          <p data-t="wf4_d">調完直接 Record Palette / Preset / Cue，無需跑回控台區。</p>
+        </article>
+      </div>
+    </section>
 
-        <script src="https://giscus.app/client.js"
-                data-repo="onedollar10/omygod"
-                data-repo-id="R_kgDOQ1Fg5g"
-                data-category="General"
-                data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="dark_dimmed"
-                data-lang="zh-TW"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </main>
+    <section id="specs" class="panel-box">
+      <span class="sec-eyebrow">SYSTEM REQUIREMENTS</span>
+      <h2 class="sec-title" data-t="spec_title">系統需求與支援控台</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>Platforms</strong>
+          <span>Windows · Android APK · iOS PWA</span>
+        </div>
+        <div class="spec-item">
+          <strong>Console</strong>
+          <span>Apex · Gio · Ion Xe · Element 2 · Nomad</span>
+        </div>
+        <div class="spec-item">
+          <strong>Protocol</strong>
+          <span>OSC 1.0 UDP (Send 8000 / Listen 8001)</span>
+        </div>
+        <div class="spec-item">
+          <strong>Voice Engine</strong>
+          <span>1ms Local + Gemini Live WebSocket</span>
+        </div>
+      </div>
+    </section>
 
-    <script src="../i18n.js"></script>
-    <script>
-        const featureItems = [
-            {
-                id: "F01",
-                image: "../assets/products/etc-eos-rfr/01_remote_main.png",
-                alt: "72-Key Professional Lighting Keypad",
-                titleKey: "rfr_f1_title",
-                descKey: "rfr_f1_desc",
-                hlKey: "rfr_f1_hl",
-                fallbackTitle: "72 鍵專業調光鍵盤",
-                fallbackDesc: "完整 1:1 官方鍵位佈局，內建 Live、Blind、Sneak、Rem Dim、Palettes 與 Master Playback 即時播放盒。",
-                fallbackHl: "即時連動：雙向 UDP 8000/8001 OSC 通訊，即時回傳 Live 命令行、Chan、Level 與 Cue 狀態。"
+    <section id="comments-section" class="panel-box">
+      <span class="sec-eyebrow">COMMUNITY</span>
+      <h2 class="sec-title" data-t="comments_title" style="margin-bottom: 18px;">意見回饋與留言區</h2>
+      <div class="giscus"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 onedoller · Tech &amp; Art Studio.</p>
+    </footer>
+  </main>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="onedollar10/omygod"
+          data-repo-id="R_kgDOQ1Fg5g"
+          data-category="General"
+          data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark_dimmed"
+          data-lang="zh-TW"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <script src="./interactive-tour.js"></script>
+  <script>
+    const pageI18n = {
+      zh: {
+        nav_home: "回首頁",
+        nav_explorer: "全介面互動導覽",
+        nav_highlights: "核心亮點",
+        nav_workflow: "工作流程",
+        nav_specs: "系統規格",
+        hero_kicker: "72 鍵調光鍵盤 × 8 旋鈕 × OPENFADE × AI 語音調光",
+        hero_sub: "跨平台專業 ETC Eos 無線遙控控制器（Windows / Android APK / iOS PWA）：1:1 還原 72 鍵調光鍵盤、8 組高精度自訂旋鈕、CIE 1931 雙點混色、OpenFade 三欄同屏與 Gemini Live 智慧語音調光。",
+        chip_1: "⌨️ 72 鍵 EOS 鍵盤",
+        chip_2: "🎛️ 8 組高精度旋鈕",
+        chip_3: "🌈 CIE 1931 雙點混色",
+        chip_4: "⚡ OpenFade 三欄工作台",
+        chip_5: "🎙️ AI 語音調光",
+        chip_6: "📱 Win / Android / iOS",
+        btn_buy: "聯絡購買 5664762@gmail.com",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "使用說明書",
+        hero_explore_btn: "進入 6 大頁面互動導覽 ↓",
+        exp_title: "軟體全頁面實機互動導覽（6 大操控頁）",
+        exp_sub: "切換上方 6 個操控頁面，滑鼠移過畫面任一區塊即可聚光聚焦並展開詳細功能說明。",
+        exp_hint: "💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。",
+        hl_title: "把整張 Eos 控台裝進你的平板與手機",
+        hl_sub: "在舞台上走位對光、改色溫、調切刀，甚至直接開口說話就能精準調燈。",
+        b1_t: "1:1 官方 72 鍵 EOS 鍵盤",
+        b1_d: "完整還原 Eos 實體鍵盤手感與指令列雙向回饋，搭配 Master Playback 播放盒，在舞台正中央也能順手操作。",
+        b2_t: "8 組高精度自訂旋鈕",
+        b2_d: "涵蓋 11 大類超過 60 種燈具參數，支援粗調/細調切換與 10 組自訂 Layout 預設，一滑即切換 Pan/Tilt/Zoom/切刀。",
+        b3_t: "CIE 1931 雙點漸變選色",
+        b3_d: "內建 CIE 1931 色度空間與 P1 / P2 雙點色彩漸變混色，附常用色溫快捷鍵，精準調出舞台氛圍色。",
+        b4_t: "OpenFade 三欄多工工作台",
+        b4_d: "同一畫面整合推桿與 FAN 展開、CIE 選色盤與 5 通道 Effect 矩陣，單手即可完成現場即興編程。",
+        b5_t: "雙軌 AI 智慧語音調光",
+        b5_d: "結合本地 1ms 正則秒速指令與 Gemini Live 自然語言理解，在梯子上雙手沒空時直接說中文或英文就能點燈調亮！",
+        b6_t: "跨平台全裝置支援",
+        b6_d: "提供 Windows 桌面/網頁版、Android 原生 APK 與 iOS PWA，透過標準 UDP 8000/8001 直連全系列 Eos 控台。",
+        wf_title: "四步驟開啟無線對光體驗",
+        wf1_t: "連上控台無線網路",
+        wf1_d: "手機、平板或筆電連上與 ETC Eos 控台同一區網 Wi-Fi。",
+        wf2_t: "填入 IP 雙向握手",
+        wf2_d: "輸入控台 IP 與 UDP 8000 / 8001，即時接收控台指令列與參數回饋。",
+        wf3_t: "鍵盤、旋鈕或語音調燈",
+        wf3_d: "在舞台上用 72 鍵盤、8 旋鈕、CIE 色盤或開口說語音即時精調燈光。",
+        wf4_t: "直接存檔回控台",
+        wf4_d: "調完直接 Record Palette / Preset / Cue，無需跑回控台區。",
+        spec_title: "系統需求與支援控台",
+        comments_title: "意見回饋與留言區"
+      },
+      en: {
+        nav_home: "Home",
+        nav_explorer: "Interactive Tour",
+        nav_highlights: "Highlights",
+        nav_workflow: "Workflow",
+        nav_specs: "Specs",
+        hero_kicker: "72-KEY KEYPAD × 8 ENCODERS × OPENFADE × AI VOICE",
+        hero_sub: "Cross-platform ETC Eos wireless remote controller (Windows / Android APK / iOS PWA): 1:1 72-key keypad, 8 customizable precision encoders, CIE 1931 dual-point color picker, OpenFade 3-column studio, and Gemini Live AI voice control.",
+        chip_1: "⌨️ 72-Key Keypad",
+        chip_2: "🎛️ 8 Precision Encoders",
+        chip_3: "🌈 CIE 1931 Color",
+        chip_4: "⚡ OpenFade Studio",
+        chip_5: "🎙️ AI Voice Control",
+        chip_6: "📱 Win / Android / iOS",
+        btn_buy: "Email 5664762@gmail.com to Buy",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "User Manual",
+        hero_explore_btn: "Explore All 6 Interactive Screens ↓",
+        exp_title: "Interactive Full-Interface Tour (6 Control Pages)",
+        exp_sub: "Switch across all 6 control views below and hover over any zone to spotlight its detailed guide.",
+        exp_hint: "💡 Tip: Hover to explore or click any zone to pin; use ← / → keys to step through, Esc to close.",
+        hl_title: "Put an Entire Eos Desk in Your Hands",
+        hl_sub: "Focus lights on stage, dial colors, or speak natural commands hands-free from a ladder.",
+        b1_t: "1:1 72-Key Eos Keypad",
+        b1_d: "Authentic Eos keypad layout with live command-line feedback and Master Playback controls.",
+        b2_t: "8 Precision Custom Encoders",
+        b2_d: "Covers 60+ fixture parameters across 11 categories with Coarse/Fine toggle and 10 custom Layouts.",
+        b3_t: "CIE 1931 Dual-Point Color",
+        b3_d: "Full CIE 1931 gamut with P1/P2 gradient blending and instant color temperature presets.",
+        b4_t: "OpenFade 3-Column Studio",
+        b4_d: "Combines faders + FAN modes, CIE 1931 color, and a 5-channel Effect matrix on one screen.",
+        b5_t: "Dual-Engine AI Voice Control",
+        b5_d: "1ms local regex commands plus Gemini Live WebSocket natural-language lighting control in Chinese & English.",
+        b6_t: "Cross-Platform Everywhere",
+        b6_d: "Runs on Windows, Android APK, and iOS PWA via standard UDP 8000/8001 OSC.",
+        wf_title: "Four Steps to Wireless Stage Focusing",
+        wf1_t: "Join Console Wi-Fi",
+        wf1_d: "Connect your phone, tablet, or laptop to the same LAN as your Eos console.",
+        wf2_t: "Handshake via OSC",
+        wf2_d: "Enter console IP and UDP 8000 / 8001 for instant bi-directional feedback.",
+        wf3_t: "Focus by Touch or Voice",
+        wf3_d: "Use the 72-key keypad, 8 encoders, CIE picker, or voice commands right from the stage.",
+        wf4_t: "Record Directly to Desk",
+        wf4_d: "Store Palettes, Presets, and Cues on the spot without walking back to FOH.",
+        spec_title: "System Requirements & Consoles",
+        comments_title: "Feedback & Comments"
+      }
+    };
+
+    const screens = [
+      {
+        key: "openfade",
+        image: "../assets/products/etc-eos-rfr/04_openfade_tab.png",
+        tab: { zh: "⚡ OpenFade 三欄", en: "⚡ OpenFade" },
+        title: { zh: "⚡ OpenFade 三欄同屏多工工作台", en: "⚡ OpenFade 3-Column Multitask Studio" },
+        desc: {
+          zh: "一屏整合推桿與 FAN 展開、CIE 1931 選色與 5 通道 Effect 矩陣，排練即興調光超流暢。",
+          en: "Combines faders + FAN modes, CIE 1931 color picker, and 5-channel Effect matrix on a single screen."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.5, y: 12.0, w: 32.0, h: 82.0, color: "#38bdf8", preferSide: "right",
+            zh: {
+              tag: "01 · 亮度推桿與 FAN 扇形模式",
+              title: "直覺推桿 + 多種 FAN 展開控制",
+              desc: "流暢拉動多燈亮度與參數扇形分布，現場快速做出層次與對稱光影。",
+              tip: "✨ 亮點：大面積觸控推桿設計，平板與手機手指滑動超精準。"
             },
-            {
-                id: "F02",
-                image: "../assets/products/etc-eos-rfr/03_encoders_tab.png",
-                alt: "8 Precision Rotary Encoders",
-                titleKey: "rfr_f2_title",
-                descKey: "rfr_f2_desc",
-                hlKey: "rfr_f2_hl",
-                fallbackTitle: "8 組高精度自訂旋鈕",
-                fallbackDesc: "支援 Position、CMY、RGB、Optics、Shutter 等 11 大類超過 60 種參數，可自由切換粗調/細調與微調步進。",
-                fallbackHl: "十組 Layout 預設：一鍵快速切換位置、RGB混色、圖案片、割刀、光學與 3D 空間控制。"
+            en: {
+              tag: "01 · FADERS & FAN MODES",
+              title: "Touch Faders + Instant FAN Distribution",
+              desc: "Smoothly shape intensity and parameter fans across selected fixtures right from your tablet.",
+              tip: "✨ Highlight: Touch-optimized faders feel responsive on any mobile screen."
+            }
+          },
+          {
+            id: 2, x: 34.5, y: 12.0, w: 31.0, h: 82.0, color: "#a855f7", preferSide: "right",
+            zh: {
+              tag: "02 · 中央 CIE 1931 選色盤",
+              title: "同屏即時調色不切頁",
+              desc: "邊拉推桿邊直接點選目標色彩，色彩指令即時經 OSC 回傳 Eos 控台。",
+              tip: "✨ 亮點：免來回切換分頁，單一畫面同時搞定亮度與顏色！"
             },
-            {
-                id: "F03",
-                image: "../assets/products/etc-eos-rfr/05_cie_color_tab.png",
-                alt: "CIE 1931 Color Studio",
-                titleKey: "rfr_f3_title",
-                descKey: "rfr_f3_desc",
-                hlKey: "rfr_f3_hl",
-                fallbackTitle: "CIE 1931 色彩工作室",
-                fallbackDesc: "全幅舌形色度圖選色，支援 P1/P2 雙點色彩漸變混色與 3200K/5600K/RGB/Amber 常用色溫色卡快捷。",
-                fallbackHl: "色彩漸變：拖曳雙點建立漸變色扇形分佈，一鍵發送 /eos/color/xy 坐標至控台。"
+            en: {
+              tag: "02 · CENTER CIE 1931 PICKER",
+              title: "Dial Colors Side-by-Side",
+              desc: "Pick colors live while adjusting faders with instant OSC sync back to Eos.",
+              tip: "✨ Highlight: No tab switching needed to balance brightness and color."
+            }
+          },
+          {
+            id: 3, x: 66.5, y: 12.0, w: 32.0, h: 82.0, color: "#fbbf24", preferSide: "left",
+            zh: {
+              tag: "03 · 5 通道 Effect 動態矩陣",
+              title: "快速觸發與微調動態跑燈效果",
+              desc: "右側即時控制 5 組常用 Effect 速度與幅度，現場排練馬上試出動態氛圍。",
+              tip: "✨ 亮點：三欄協同運作，一台平板就是完整的副控工作台。"
             },
-            {
-                id: "F04",
-                image: "../assets/products/etc-eos-rfr/04_openfade_tab.png",
-                alt: "OpenFade 3-Column Desk",
-                titleKey: "rfr_f4_title",
-                descKey: "rfr_f4_desc",
-                hlKey: "rfr_f4_hl",
-                fallbackTitle: "OpenFade 同屏多工工作台",
-                fallbackDesc: "創新三欄同屏佈局：左欄推桿群組搭配 FAN 扇形模式，中欄 CIE 1931 選色，右欄 5 通道獨立 Effect 矩陣。",
-                fallbackHl: "同屏掌控：所有演出常用維度一次展開，無需頻繁跳頁，極大提升現場控燈效率。"
+            en: {
+              tag: "03 · 5-CHANNEL EFFECT MATRIX",
+              title: "Live Dynamic Effect Control",
+              desc: "Trigger and scale 5 effect channels on the fly during live rehearsals.",
+              tip: "✨ Highlight: Three synchronized columns turn any tablet into a mini console."
+            }
+          }
+        ]
+      },
+      {
+        key: "remote",
+        image: "../assets/products/etc-eos-rfr/01_remote_main.png",
+        tab: { zh: "⌨️ 72 鍵 EOS 鍵盤", en: "⌨️ 72-Key Keypad" },
+        title: { zh: "⌨️ 1:1 官方 72 鍵 EOS 調光鍵盤", en: "⌨️ 1:1 Official 72-Key Eos Keypad" },
+        desc: {
+          zh: "完整還原 Eos 實體鍵盤按鍵配置與即時雙向指令列，支援 Master Playback 播放控制。",
+          en: "Faithful 72-key Eos keypad with live bi-directional command line and Master Playback controls."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.5, y: 4.0, w: 97.0, h: 16.0, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 雙向即時指令列與頁籤",
+              title: "同步顯示控台 Command Line 與連線燈號",
+              desc: "即時回饋你目前敲進去的每一個 Chan / Group / Cue 指令與 LIVE/BLIND 狀態，跟坐在控台前一模一樣。",
+              tip: "✨ 亮點：點頂部麥克風隨時呼出 AI 語音調光！"
             },
-            {
-                id: "F05",
-                image: "../assets/products/etc-eos-rfr/13_voice_overlay.png",
-                alt: "Gemini AI Voice Control",
-                titleKey: "rfr_f5_title",
-                descKey: "rfr_f5_desc",
-                hlKey: "rfr_f5_hl",
-                fallbackTitle: "Gemini AI 雙軌智慧語音",
-                fallbackDesc: "結合本地 1ms 離線正則解析引擎與 Gemini 3.1 Live WebSocket 雲端大腦，支援口語化中文與英文調光。",
-                fallbackHl: "自然語言調光：按住說話即可執行「1號燈 全亮」、「把面光調成暖黃色」，0.1 秒極速響應。"
+            en: {
+              tag: "01 · LIVE COMMAND LINE",
+              title: "Real-Time Eos Command Line Feedback",
+              desc: "Mirrors every Chan, Group, and Cue command along with LIVE/BLIND status.",
+              tip: "✨ Highlight: Tap the mic icon anytime for hands-free AI voice control."
             }
-        ];
-
-        let featureIndex = 0;
-        let featureIsFlipping = false;
-
-        function getFeatureText(item, keyName, fallbackName) {
-            if (typeof currentLang !== "undefined" &&
-                typeof translations !== "undefined" &&
-                translations[currentLang] &&
-                item[keyName] &&
-                translations[currentLang][item[keyName]]) {
-                return translations[currentLang][item[keyName]];
+          },
+          {
+            id: 2, x: 1.5, y: 22.0, w: 97.0, h: 74.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "02 · 72 鍵全功能調光鍵盤",
+              title: "完整支援 Thru / + / - / @ / Full / Out / Sneak / Record",
+              desc: "符合燈光師肌肉記憶的標準排列，直接敲指令調燈、存 Cue、叫 Palette 與控制 Master Playback GO / Back。",
+              tip: "✨ 亮點：支援多點觸控與快速連點，舞台上單人對光最佳利器。"
+            },
+            en: {
+              tag: "02 · FULL 72-KEY LAYOUT",
+              title: "Muscle-Memory Eos Programming Anywhere",
+              desc: "Includes Thru, +, -, @, Full, Out, Sneak, Record, and Master Playback GO/Back.",
+              tip: "✨ Highlight: Fast multi-touch response built for solo focusing on stage."
             }
-            return item[fallbackName];
-        }
-
-        function getPageTexts() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    demoSub: "Comprehensive wireless control with 72-key keypad, 8 precision encoders, CIE 1931 picker, and Gemini AI voice control.",
-                    demoTitle: "KEY HIGHLIGHTS",
-                    demoNotes: [
-                        "1:1 official 72-key keypad & live Master Cue playback box",
-                        "8 precision rotary encoders with 11 categories & Coarse/Fine mode",
-                        "CIE 1931 chromaticity diagram with P1/P2 dual-point fan gradients",
-                        "Gemini 3.1 Live + 1ms local regex dual-engine smart voice control"
-                    ],
-                    workflow: [
-                        "Enter console IP to establish bidirectional UDP 8000/8001 OSC link.",
-                        "Directly select channels and control levels using 72-key keypad or Focus tab.",
-                        "Fine-tune optics/shutters with 8 encoders and mix colors via CIE 1931.",
-                        "Hold voice button and speak naturally ('Channel 1 Full') for instant execution in 0.1s."
-                    ]
-                };
+          }
+        ]
+      },
+      {
+        key: "encoders",
+        image: "../assets/products/etc-eos-rfr/03_encoders_tab.png",
+        tab: { zh: "🎛️ 8 組高精度旋鈕", en: "🎛️ 8 Encoders" },
+        title: { zh: "🎛️ 8 組高精度自訂旋鈕工作台", en: "🎛️ 8 Precision Customizable Encoders" },
+        desc: {
+          zh: "涵蓋 11 大類 60+ 燈具參數，支援粗/細調與 10 組自訂 Layout 預設。",
+          en: "60+ fixture parameters across 11 categories with Coarse/Fine precision and 10 custom Layouts."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.0, y: 12.0, w: 96.0, h: 82.0, color: "#a855f7", preferSide: "top",
+            zh: {
+              tag: "01 · 8 組高精度旋鈕與 10 組 Layout",
+              title: "Pan / Tilt / Zoom / Focus / 切刀 / GOBO 自由配置",
+              desc: "可依個人習慣將最常用的 8 個參數排成專屬頁面並存成 10 組 Layout，支援一鍵切換粗調與細調（Fine）。",
+              tip: "✨ 亮點：調長距離切割燈與高空電腦燈對位時，切細調模式手感極度滑順。"
+            },
+            en: {
+              tag: "01 · 8 ENCODERS & 10 LAYOUTS",
+              title: "Customize Pan, Tilt, Zoom, Focus & Shutters",
+              desc: "Map your favorite 8 parameters across 10 saved Layouts and toggle Coarse/Fine precision on demand.",
+              tip: "✨ Highlight: Fine mode makes long-throw moving light focus silky smooth."
             }
-            return {
-                demoSub: "提供完整 72 鍵 EOS 語法鍵盤、8 組高精度旋鈕、CIE 1931 色彩選取器與 Gemini AI 語音調光。",
-                demoTitle: "核心特色",
-                demoNotes: [
-                    "1:1 官方標準 72 鍵調光鍵盤與即時 Master Cue 盒",
-                    "8 組高精度自訂旋鈕，支援 11 大類參數與粗細調切換",
-                    "CIE 1931 色度圖選色與 P1/P2 雙點色彩漸變混色",
-                    "Gemini 3.1 Live + 1ms 本地正則雙軌智慧語音調光大腦"
-                ],
-                workflow: [
-                    "輸入控台 IP，一鍵建立 UDP 8000/8001 雙向通訊鏈路。",
-                    "使用 72 鍵數字語法或 Focus 對焦分頁即時選燈與調光。",
-                    "8 顆旋鈕微調光學/割刀，搭配 CIE 1931 色域圖直覺混色。",
-                    "長按語音鍵說出「1號燈 全亮」或自然語言，0.1秒極速執行。"
-                ]
-            };
-        }
-
-        function applyPageTexts() {
-            const t = getPageTexts();
-            const demoSub = document.getElementById("demo-sub");
-            const demoFocusTitle = document.getElementById("demo-focus-title");
-            if (demoSub) demoSub.textContent = t.demoSub;
-            if (demoFocusTitle) demoFocusTitle.textContent = t.demoTitle;
-            t.demoNotes.forEach((text, i) => {
-                const el = document.getElementById(`demo-note-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-            t.workflow.forEach((text, i) => {
-                const el = document.getElementById(`workflow-step-${i + 1}`);
-                if (el) el.textContent = text;
-            });
-        }
-
-        function getFeatureTotal() {
-            return featureItems.length;
-        }
-
-        function renderFeatureMedia(item) {
-            return `<img src="${item.image}" alt="${item.alt}">`;
-        }
-
-        function renderFeaturePage(item) {
-            if (!item) return "";
-            const title = getFeatureText(item, "titleKey", "fallbackTitle");
-            const desc = getFeatureText(item, "descKey", "fallbackDesc");
-            const hl = getFeatureText(item, "hlKey", "fallbackHl");
-
-            return `
-                <div class="feature-media">
-                    ${renderFeatureMedia(item)}
-                </div>
-                <div class="feature-body">
-                    <span class="feature-id">${item.id}</span>
-                    <h3>${title}</h3>
-                    <p>${desc}</p>
-                    <div class="feature-highlight">${hl}</div>
-                </div>
-            `;
-        }
-
-        function getLocalHeadingLabels() {
-            const lang = (typeof currentLang !== "undefined") ? currentLang : (localStorage.getItem("lang") || "zh");
-            if (lang === "en") {
-                return {
-                    featuresHeading: "CORE FEATURES",
-                    featuresSub: "Flip left/right to inspect one feature at a time in large format.",
-                    integrationHeading: "EOS CONSOLE INTEGRATION WORKFLOW",
-                    integrationSub: "Achieve complete bi-directional synchronization via OSC UDP 8000/8001 packets.",
-                    indicatorPrefix: "FEATURE"
-                };
+          }
+        ]
+      },
+      {
+        key: "color",
+        image: "../assets/products/etc-eos-rfr/05_cie_color_tab.png",
+        tab: { zh: "🌈 CIE 1931 選色", en: "🌈 CIE Color" },
+        title: { zh: "🌈 CIE 1931 色彩與 P1/P2 雙點混色工作室", en: "🌈 CIE 1931 Color & P1/P2 Gradient Studio" },
+        desc: {
+          zh: "精準 CIE 1931 色度選色，支援 P1/P2 兩點線性混色與常用色溫快捷鍵。",
+          en: "Exact CIE 1931 chromaticity control with P1/P2 dual-point blending and Kelvin presets."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.0, y: 12.0, w: 96.0, h: 82.0, color: "#f472b6", preferSide: "top",
+            zh: {
+              tag: "01 · CIE 1931 雙點混色與色溫快選",
+              title: "P1 / P2 漸變混色 + 常用色溫一鍵套用",
+              desc: "除了單點選色，更能設定 P1 與 P2 兩個色點在兩者間平滑拉出中間過渡色，並提供 2700K～6500K 常用白光色溫快捷鈕。",
+              tip: "✨ 亮點：導演說「再偏暖一點點」時，一滑就到位。"
+            },
+            en: {
+              tag: "01 · CIE 1931 & P1/P2 BLENDING",
+              title: "Dual-Point Blending + Instant Kelvin Presets",
+              desc: "Blend smoothly between two target points (P1/P2) or jump straight to standard 2700K–6500K whites.",
+              tip: "✨ Highlight: Nail 'just a touch warmer' notes from the director effortlessly."
             }
-            return {
-                featuresHeading: "核心功能",
-                featuresSub: "左右翻頁查看功能重點，每次聚焦一個項目。",
-                integrationHeading: "EOS 控台深度串接工作流",
-                integrationSub: "透過雙向 OSC UDP 8000/8001 封包傳輸，實現與控台完全一致的即時聯動。",
-                indicatorPrefix: "功能"
-            };
-        }
-
-        function applyLocalHeadings() {
-            const labels = getLocalHeadingLabels();
-            const featuresHeading = document.getElementById("features-heading");
-            const featuresSub = document.getElementById("features-sub");
-            const integrationHeading = document.getElementById("integration-heading");
-            const integrationSub = document.getElementById("integration-sub");
-            if (featuresHeading) featuresHeading.textContent = labels.featuresHeading;
-            if (featuresSub) featuresSub.textContent = labels.featuresSub;
-            if (integrationHeading) integrationHeading.textContent = labels.integrationHeading;
-            if (integrationSub) integrationSub.textContent = labels.integrationSub;
-        }
-
-        function renderFeatureSpread() {
-            const single = document.getElementById("feature-page-single");
-            const indicator = document.getElementById("feature-page-indicator");
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            if (!single || !indicator || !prevBtn || !nextBtn) return;
-
-            const total = getFeatureTotal();
-            const current = featureItems[featureIndex];
-            const labels = getLocalHeadingLabels();
-
-            single.innerHTML = renderFeaturePage(current);
-            indicator.textContent = `${labels.indicatorPrefix} ${featureIndex + 1} / ${total}`;
-
-            if (total <= 1) {
-                prevBtn.disabled = true;
-                nextBtn.disabled = true;
+          }
+        ]
+      },
+      {
+        key: "ds",
+        image: "../assets/products/etc-eos-rfr/07_direct_selects_tab.png",
+        tab: { zh: "🔘 Direct Selects", en: "🔘 Direct Selects" },
+        title: { zh: "🔘 自訂 Direct Selects 快捷鍵盤", en: "🔘 Custom Direct Selects Grid" },
+        desc: {
+          zh: "隨時呼叫控台的 Group、Color/Beam/Focus Palette、Preset、Macro 與 Snapshot。",
+          en: "Instant touch access to console Groups, Palettes, Presets, Macros, and Snapshots."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.0, y: 12.0, w: 96.0, h: 82.0, color: "#38bdf8", preferSide: "top",
+            zh: {
+              tag: "01 · 全分類 Direct Selects 觸控按鈕",
+              title: "即時同步控台標籤名稱，一點就觸發",
+              desc: "自動抓取控台內的所有 Group、Palette 與 Macro 名稱，並可自訂多頁常用快捷板。",
+              tip: "✨ 亮點：對光與彩排時快速切換各區面光與常用色票超方便。"
+            },
+            en: {
+              tag: "01 · LIVE DIRECT SELECTS",
+              title: "Synced Console Labels Ready to Tap",
+              desc: "Automatically pulls labels for Groups, Palettes, and Macros with customizable bank layouts.",
+              tip: "✨ Highlight: Speeds up cueing and focus checks across the entire stage."
             }
-        }
-
-        function flipFeature(direction) {
-            const book = document.getElementById("feature-book");
-            if (!book || featureIsFlipping) return;
-
-            const total = getFeatureTotal();
-            if (total <= 1) return;
-
-            featureIsFlipping = true;
-            const cls = direction === "next" ? "is-next" : "is-prev";
-            book.classList.add(cls);
-
-            setTimeout(() => {
-                if (direction === "next") {
-                    featureIndex = (featureIndex + 1) % total;
-                } else {
-                    featureIndex = (featureIndex - 1 + total) % total;
-                }
-                renderFeatureSpread();
-            }, 280);
-
-            setTimeout(() => {
-                book.classList.remove(cls);
-                featureIsFlipping = false;
-            }, 620);
-        }
-
-        function setupFeatureBook() {
-            applyLocalHeadings();
-            applyPageTexts();
-            renderFeatureSpread();
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            prevBtn?.addEventListener("click", () => flipFeature("prev"));
-            nextBtn?.addEventListener("click", () => flipFeature("next"));
-        }
-
-        function syncManualLinks() {
-            const lang = localStorage.getItem("lang") || "zh";
-            const href = lang === "en" ? "../Manual/ETC_EOS_RFR_Manual_en.html" : "../Manual/ETC_EOS_RFR_Manual.html";
-            const top = document.getElementById("manual-link");
-            if (top) top.href = href;
-        }
-
-        function bootstrapProductPage() {
-            if (typeof applyTranslations === "function") {
-                applyTranslations();
+          }
+        ]
+      },
+      {
+        key: "voice",
+        image: "../assets/products/etc-eos-rfr/13_voice_overlay.png",
+        tab: { zh: "🎙️ AI 語音調光", en: "🎙️ AI Voice" },
+        title: { zh: "🎙️ Gemini Live + 1ms 本地雙軌智慧語音調光", en: "🎙️ Gemini Live + 1ms Local Voice Control" },
+        desc: {
+          zh: "對著手機或電腦直接說「1 到 10 號開 80%、變深藍色」，雙軌引擎秒速轉成標準 OSC 控台指令！",
+          en: "Speak natural commands like 'Channels 1 through 10 at 80% deep blue' to control Eos hands-free."
+        },
+        hotspots: [
+          {
+            id: 1, x: 5.0, y: 12.0, w: 90.0, h: 78.0, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "01 · 雙軌智慧語音引擎",
+              title: "常用指令 1ms 本地秒執行 + 複雜語意交由 Gemini Live",
+              desc: "標準點燈/亮度指令走本地 1ms 引擎零延遲執行；複雜的中英文自然語言描述由 Gemini Live 即時解析並轉成精確 Eos 指令。",
+              tip: "✨ 亮點：站在梯子上調燈或兩手拿東西時，用說的就能點燈、換色、全暗！"
+            },
+            en: {
+              tag: "01 · DUAL-ENGINE VOICE AI",
+              title: "1ms Local Regex + Gemini Live Natural Language",
+              desc: "Common channel/level commands execute locally in 1ms, while complex natural-language requests are translated by Gemini Live.",
+              tip: "✨ Highlight: True hands-free focusing when you're up on a ladder."
             }
-            syncManualLinks();
-            setupFeatureBook();
-        }
+          }
+        ]
+      }
+    ];
 
-        document.addEventListener("DOMContentLoaded", bootstrapProductPage);
-
-        const originalToggleLanguage = window.toggleLanguage;
-        if (typeof originalToggleLanguage === "function") {
-            window.toggleLanguage = function () {
-                originalToggleLanguage();
-                syncManualLinks();
-                applyLocalHeadings();
-                applyPageTexts();
-                renderFeatureSpread();
-            };
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initModernProductPage({
+        pageI18n,
+        screens,
+        manualUrls: {
+          zh: "../Manual/ETC_EOS_RFR_Manual.html",
+          en: "../Manual/ETC_EOS_RFR_Manual_en.html"
         }
-    </script>
+      });
+    });
+  </script>
 </body>
 
 </html>

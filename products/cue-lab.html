@@ -2,515 +2,761 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cue Lab | ONEDOLLER</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link rel="stylesheet" href="./product-page.css">
-    <link rel="stylesheet" href="../download-modal.css">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag("js", new Date());
-        gtag("config", "G-95B5G5KQ8B");
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cue Lab | ONEDOLLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="./modern-product.css" />
+  <link rel="stylesheet" href="../download-modal.css" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-95B5G5KQ8B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-95B5G5KQ8B");
+  </script>
 </head>
 
 <body>
-    <header class="top-nav">
-        <div class="brand">
-            <img src="../assets/logo-neo.svg" alt="ONEDOLLER NEO">
-            <strong>CUE LAB</strong>
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo-neo.svg" alt="ONEDOLLER" />
+        <div class="brand-text">
+          <strong>CUE LAB</strong>
+          <span>WINDOWS SHOW CONTROL</span>
         </div>
-        <div class="top-nav-links">
-            <a href="../index.html" data-i18n="nav_home">HOME</a>
-            <a href="#" class="active" data-i18n="nav_products">PRODUCTS</a>
-            <button id="lang-toggle" onclick="toggleLanguage()" data-i18n="lang_toggle">English</button>
+      </a>
+      <nav class="nav-links">
+        <a href="../index.html" data-t="nav_home">回首頁</a>
+        <a href="#explorer" data-t="nav_explorer">全介面互動導覽</a>
+        <a href="#highlights" data-t="nav_highlights">核心亮點</a>
+        <a href="#workflow" data-t="nav_workflow">工作流程</a>
+        <a href="#specs" data-t="nav_specs">系統規格</a>
+        <button id="lang-toggle" class="lang-btn" onclick="togglePageLang()">🌐 English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">
+          <span class="kicker-dot"></span>
+          <span data-t="hero_kicker">WINDOWS 劇場音影播放 × 網格校正 × 雙機熱備份</span>
         </div>
-    </header>
+        <h1 class="hero-title">Cue Lab</h1>
+        <p class="hero-sub" data-t="hero_sub">
+          專為 Windows 打造的專業劇場音影演出控制軟體：整合多軌音影播放、多螢幕投影與 3×3 網格幾何校正、多音效卡包絡線路由、NDI/RTSP 串流、sACN 遙控與雙機熱備份同步。
+        </p>
+        <div class="hero-chips">
+          <span data-t="chip_1">🎬 多軌音影播放</span>
+          <span data-t="chip_2">📐 3×3 網格校正</span>
+          <span data-t="chip_3">🎚️ 多音效卡路由</span>
+          <span data-t="chip_4">📡 NDI / RTSP 串流</span>
+          <span data-t="chip_5">🌐 OSC / PJLink / sACN</span>
+          <span data-t="chip_6">🛡️ 雙機熱備份</span>
+        </div>
+        <div class="cta-group">
+          <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
+             data-product="Cue Lab"
+             data-url="https://drive.google.com/uc?export=download&id=1RSredyvFAd1tbVIKiJNmSwqhOYmZ0Fof">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span data-t="btn_trial">免費下載試用版</span>
+          </a>
+          <a href="mailto:5664762@gmail.com" class="cta cta-primary">
+            <i class="fa-solid fa-envelope"></i>
+            <span data-t="btn_buy">聯絡購買 5664762@gmail.com</span>
+          </a>
+          <a href="https://line.me/ti/p/~5664762" target="_blank" rel="noopener noreferrer" class="cta">
+            <i class="fa-brands fa-line"></i>
+            <span data-t="btn_line">LINE ID: 5664762</span>
+          </a>
+          <a id="manual-link" href="../Manual/Cue_LAB%20Manual.html" target="_blank" class="cta">
+            <i class="fa-solid fa-book"></i>
+            <span data-t="btn_manual">使用說明書</span>
+          </a>
+          <a href="https://www.youtube.com/playlist?list=PLdw8lI3-AanI" target="_blank" rel="noopener noreferrer" class="cta cta-video">
+            <i class="fa-brands fa-youtube"></i>
+            <span data-t="btn_video">YouTube 教學影片</span>
+          </a>
+        </div>
+      </div>
 
-    <main class="page">
-        <section class="hero">
-            <article class="hero-copy">
-                <span class="hero-kicker">SHOW CONTROL / PLAYBACK</span>
-                <h1 class="hero-title">CUE LAB</h1>
-                <p class="hero-sub" data-i18n="cue_lab_hero_subtitle">macOS QLab-like show control software supporting multi-track playback & 4-corner keystone correction</p>
-                <div class="hero-points">
-                    <span>Multi-track Audio/Video</span>
-                    <span>Multi-Screen Out</span>
-                    <span>Keystone Edit</span>
-                    <span>Project Package</span>
-                </div>
-                <div class="cta-group">
-                    <a href="javascript:void(0)" class="cta cta-trial trigger-download-modal"
-                       data-product="Cue Lab"
-                       data-url="https://drive.google.com/uc?export=download&id=1RSredyvFAd1tbVIKiJNmSwqhOYmZ0Fof">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                        <span data-i18n="btn_download_trial">免費下載試用版</span>
-                    </a>
-                    <a href="mailto:5664762@gmail.com" class="cta primary">
-                        <i class="fa-solid fa-envelope"></i>
-                        <span data-i18n="osc_buy_email">Contact 5664762@gmail.com to Purchase</span>
-                    </a>
-                    <a href="https://line.me/ti/p/~5664762" target="_blank" class="cta secondary">
-                        <i class="fa-brands fa-line"></i>
-                        <span data-i18n="osc_buy_line">LINE Contact ID: 5664762</span>
-                    </a>
-                    <a id="manual-link" href="../Manual/Cue_LAB%20Manual.html" target="_blank" class="cta secondary">
-                        <i class="fa-solid fa-book"></i>
-                        <span data-i18n="manual_btn">User Manual</span>
-                    </a>
-                    <a id="video-link" href="https://www.youtube.com/playlist?list=PLdw8lI3-AanI" target="_blank" rel="noopener noreferrer" class="cta secondary cta-video">
-                        <i class="fa-brands fa-youtube"></i>
-                        <span data-i18n="video_tutorial_btn">教學影片</span>
-                    </a>
-                </div>
-            </article>
+      <div class="hero-visual">
+        <div class="hero-shot-wrap">
+          <img src="../assets/products/cue-lab/01_main.png" alt="Cue Lab Main Interface" />
+          <a href="#explorer" class="hero-shot-badge" data-t="hero_explore_btn">
+            <i class="fa-solid fa-crosshairs"></i> 進入 6 大頁面互動導覽 ↓
+          </a>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong>Media</strong>
+            <span>Audio / Video / NDI</span>
+          </div>
+          <div class="stat-box">
+            <strong>Projection</strong>
+            <span>4-Corner + 3×3 Mesh</span>
+          </div>
+          <div class="stat-box">
+            <strong>Control</strong>
+            <span>OSC / PJLink / sACN</span>
+          </div>
+          <div class="stat-box">
+            <strong>Backup</strong>
+            <span data-t="stat_backup">Master / Standby 熱備份</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <article class="hero-ui">
-                <img id="main-ui-img" src="../pic/cue lab/01_main_window.png" alt="Cue Lab Interface">
-                <div class="quick-spec">
-                    <article>
-                        <strong>Audio Track</strong>
-                        <span>Fade in/out, Loop</span>
-                    </article>
-                    <article>
-                        <strong>Video Out</strong>
-                        <span>Full Screen Projector</span>
-                    </article>
-                    <article>
-                        <strong>Calibration</strong>
-                        <span>4-Corner Keystone</span>
-                    </article>
-                    <article>
-                        <strong>Platform</strong>
-                        <span>Windows</span>
-                    </article>
-                </div>
-            </article>
-        </section>
+    <section id="explorer">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">INTERACTIVE INTERFACE EXPLORER</span>
+          <h2 class="sec-title" data-t="exp_title">軟體全頁面實機互動導覽（6 大核心模組）</h2>
+          <p class="sec-sub" data-t="exp_sub">切換上方 6 個分頁，滑鼠移過畫面任一區域即可聚光聚焦並檢視詳細功能說明。</p>
+        </div>
+      </div>
 
-        <section class="section">
-            <h2 data-i18n="osc_demo">PRODUCT DEMO</h2>
-            <p class="section-sub" id="demo-sub">直觀易用的多媒體演出控制介面，帶來極致流暢的舞台效果與高度穩定的現場執行體驗。</p>
-            <div class="demo-wrap">
-                <div class="demo-video">
-                    <img id="demo-preview-img" src="../pic/cue lab/03_ui_layout.png" alt="Cue Lab UI Layout">
+      <div class="explorer-shell">
+        <div class="screen-tabs" id="screen-tabs"></div>
+
+        <div class="explorer-topbar">
+          <div class="screen-meta">
+            <h3 id="screen-title"></h3>
+            <p id="screen-desc"></p>
+          </div>
+          <div class="explorer-controls">
+            <button class="ctrl-btn" id="btn-tour">▶ 自動導覽</button>
+            <button class="ctrl-btn" id="btn-outlines">🔲 顯示全部熱區框</button>
+          </div>
+        </div>
+
+        <div class="stage-frame">
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="" alt="" />
+            <div class="spotlight-frame" id="spotlight"></div>
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+
+            <div class="callout-card" id="callout">
+              <div class="callout-top">
+                <span class="callout-tag" id="callout-tag"></span>
+                <button class="callout-close" id="callout-close">✕ 關閉</button>
+              </div>
+              <div class="callout-title" id="callout-title"></div>
+              <div class="callout-desc" id="callout-desc"></div>
+              <div class="callout-tip" id="callout-tip"></div>
+              <div class="callout-footer">
+                <span class="callout-step" id="callout-step"></span>
+                <div class="callout-nav">
+                  <button class="mini-btn" id="btn-prev">← 上一個</button>
+                  <button class="mini-btn" id="btn-next">下一個 →</button>
                 </div>
-                <aside class="demo-notes">
-                    <h3 id="demo-focus-title">展示重點</h3>
-                    <ul>
-                        <li id="demo-note-1">多音軌/多視頻無縫播放</li>
-                        <li id="demo-note-2">獨立四角校正適應複雜投影</li>
-                        <li id="demo-note-3">專案打包避免現場資源遺漏</li>
-                    </ul>
-                </aside>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
 
-        <section class="section">
-            <h2 id="features-heading">核心功能</h2>
-            <p class="section-sub" id="features-sub">功能特色與說明</p>
-            <div class="feature-book-shell">
-                <button class="feature-nav" id="feature-prev" aria-label="Previous Features">&#10094;</button>
-                <div class="feature-book-wrap">
-                    <div class="feature-book" id="feature-book">
-                        <article class="feature-page" id="feature-page-single"></article>
-                    </div>
-                    <div class="feature-page-indicator" id="feature-page-indicator">FEATURE 1 / 12</div>
-                </div>
-                <button class="feature-nav" id="feature-next" aria-label="Next Features">&#10095;</button>
-            </div>
-        </section>
+        <div class="pill-bar" id="pill-bar"></div>
+        <p class="explorer-hint" data-t="exp_hint">💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。</p>
+      </div>
+    </section>
 
-        <section class="section">
-            <h2 id="integration-heading">SYSTEM REQUIREMENTS</h2>
-            <p class="section-sub" id="integration-sub">硬體規格與作業系統支援</p>
-            <div class="specs-grid">
-                <ul>
-                    <li><strong>OS</strong>: Windows 10 / 11 (64-bit)</li>
-                    <li><strong>CPU</strong>: Intel Core i5 / AMD Ryzen 5 或以上</li>
-                    <li><strong>Memory</strong>: 8 GB RAM 或以上</li>
-                    <li><strong>Graphics</strong>: 獨立顯示卡 (NVIDIA / AMD) 建議，以獲得最佳多螢幕投影效能</li>
-                </ul>
-            </div>
-        </section>
+    <section id="highlights">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">CORE CAPABILITIES</span>
+          <h2 class="sec-title" data-t="hl_title">為正式劇場與大型活動打造的穩定控播核心</h2>
+          <p class="sec-sub" data-t="hl_sub">在 Windows 上即可享有專業級多軌 Cue 控播、異形投影校正與主備機容錯保障。</p>
+        </div>
+      </div>
 
-        <section class="section" id="comments-section">
-            <h2 data-i18n="comments_title">COMMENTS / 留言區</h2>
-            <div class="giscus"></div>
-        </section>
+      <div class="bento-grid">
+        <article class="bento-card">
+          <div class="bento-icon">🎬</div>
+          <h3 data-t="b1_t">多軌音影播放與 Fade Cue</h3>
+          <p data-t="b1_d">支援音訊、影片、圖片、群組與 Fade Cue 漸變連動，可設自動接續（Auto-Continue / Auto-Follow）精準掌握演出節奏。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📐</div>
+          <h3 data-t="b2_t">四角梯形與 3×3 網格校正</h3>
+          <p data-t="b2_d">內建多螢幕獨立投影與四角/3×3 Mesh Keystone 彎曲表面校正，搭配局部與全域遮罩（Mask）輕鬆對齊異形舞台佈景。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🎚️</div>
+          <h3 data-t="b3_t">多音效卡路由與音量包絡線</h3>
+          <p data-t="b3_d">將不同 Cue 獨立指派至多張音效卡與多聲道輸出，並在波形上直接拉出音量包絡線曲線，免進 DAW 即可精細修音。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">📡</div>
+          <h3 data-t="b4_t">NDI 多通道與 RTSP 虛擬推流</h3>
+          <p data-t="b4_d">支援 Full NDI / NDI HX 最多 5 通道輸入，並可將離屏虛擬輸出轉成 RTSP 串流供後台監看或遠端傳輸。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🌐</div>
+          <h3 data-t="b5_t">Network Cue 與 sACN 燈控連動</h3>
+          <p data-t="b5_d">直接從 Cue 清單發送 OSC 與 PJLink 投影機開關/遮幕指令，並接收 sACN (E1.31) DMX 訊號由燈控台直接觸發 GO。</p>
+        </article>
+        <article class="bento-card">
+          <div class="bento-icon">🛡️</div>
+          <h3 data-t="b6_t">雙機熱備份與一鍵專案打包</h3>
+          <p data-t="b6_d">Master / Standby 雙機即時同步播放狀態與素材，搭配一鍵 Package Project 打包全部影音檔，跨機轉移零掉檔。</p>
+        </article>
+      </div>
+    </section>
 
-        <footer>
-            <p>&copy; 2026 onedoller. Tech &amp; Art Studio.</p>
-        </footer>
+    <section id="workflow">
+      <div class="sec-head">
+        <div>
+          <span class="sec-eyebrow">SEAMLESS WORKFLOW</span>
+          <h2 class="sec-title" data-t="wf_title">四步驟建立零失誤演出專案</h2>
+          <p class="sec-sub" data-t="wf_sub">從素材編排、幾何校正到雙機備援上線，一氣呵成。</p>
+        </div>
+      </div>
 
-        <script src="https://giscus.app/client.js"
-                data-repo="onedollar10/omygod"
-                data-repo-id="R_kgDOQ1Fg5g"
-                data-category="General"
-                data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
-                data-mapping="pathname"
-                data-strict="0"
-                data-reactions-enabled="1"
-                data-emit-metadata="0"
-                data-input-position="bottom"
-                data-theme="dark_dimmed"
-                data-lang="zh-TW"
-                crossorigin="anonymous"
-                async>
-        </script>
-    </main>
+      <div class="workflow-grid">
+        <article class="wf-step">
+          <span class="wf-num">STEP 01 · BUILD</span>
+          <h4 data-t="wf1_t">拖曳建立 Cue 清單</h4>
+          <p data-t="wf1_d">加入音訊、影片、圖片、NDI 與 Network Cue，設定群組與 Fade 漸變連動。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 02 · ROUTE</span>
+          <h4 data-t="wf2_t">配置音訊與投影校正</h4>
+          <p data-t="wf2_d">指派多音效卡輸出、拉好音量包絡線，並用 3×3 網格與遮罩校正投影畫面。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 03 · SYNC</span>
+          <h4 data-t="wf3_t">串聯燈控與雙機備援</h4>
+          <p data-t="wf3_d">設定 sACN / OSC 外部觸發，啟用 Master / Standby 熱備份同步全專案素材。</p>
+        </article>
+        <article class="wf-step">
+          <span class="wf-num">STEP 04 · GO LIVE</span>
+          <h4 data-t="wf4_t">一鍵空白鍵穩定開演</h4>
+          <p data-t="wf4_d">全螢幕順暢控播，演後可一鍵打包完整專案備份保存。</p>
+        </article>
+      </div>
+    </section>
 
-    <script src="../i18n.js"></script>
-    <script>
-        const featureItems = [
-            {
-                id: "F01",
-                image: "../pic/cue lab/14_multi_device_audio.png",
-                alt: "Audio Waveform Playback",
-                titleKey: "cue_lab_f1_title",
-                descKey: "cue_lab_f1_desc",
-                hlKey: "cue_lab_f1_hl",
-                fallbackTitle: "多軌音影播放",
-                fallbackDesc: "支援音軌、影片、圖片依序播放，具備淡入/淡出、自動連動與群組播放功能。",
-                fallbackHl: "特色功能： 提供極致流暢的音視頻混合播放體驗，滿足舞台演出現場的多變節奏需求。"
+    <section id="specs" class="panel-box">
+      <span class="sec-eyebrow">SYSTEM REQUIREMENTS</span>
+      <h2 class="sec-title" data-t="spec_title">系統需求與建議硬體</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <strong>OS</strong>
+          <span>Windows 10 / 11 (64-bit)</span>
+        </div>
+        <div class="spec-item">
+          <strong>CPU / RAM</strong>
+          <span>Intel i5 / Ryzen 5 · 8GB+ RAM</span>
+        </div>
+        <div class="spec-item">
+          <strong>GPU</strong>
+          <span>Dedicated GPU Recommended</span>
+        </div>
+        <div class="spec-item">
+          <strong>Protocols</strong>
+          <span>NDI · RTSP · OSC · PJLink · sACN</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments-section" class="panel-box">
+      <span class="sec-eyebrow">COMMUNITY</span>
+      <h2 class="sec-title" data-t="comments_title" style="margin-bottom: 18px;">意見回饋與留言區</h2>
+      <div class="giscus"></div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 onedoller · Tech &amp; Art Studio.</p>
+    </footer>
+  </main>
+
+  <script src="https://giscus.app/client.js"
+          data-repo="onedollar10/omygod"
+          data-repo-id="R_kgDOQ1Fg5g"
+          data-category="General"
+          data-category-id="DIC_kwDOQ1Fg5s4C7zG2"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="dark_dimmed"
+          data-lang="zh-TW"
+          crossorigin="anonymous"
+          async>
+  </script>
+
+  <script src="./interactive-tour.js"></script>
+  <script>
+    const pageI18n = {
+      zh: {
+        nav_home: "回首頁",
+        nav_explorer: "全介面互動導覽",
+        nav_highlights: "核心亮點",
+        nav_workflow: "工作流程",
+        nav_specs: "系統規格",
+        hero_kicker: "WINDOWS 劇場音影播放 × 網格校正 × 雙機熱備份",
+        hero_sub: "專為 Windows 打造的專業劇場音影演出控制軟體：整合多軌音影播放、多螢幕投影與 3×3 網格幾何校正、多音效卡包絡線路由、NDI/RTSP 串流、sACN 遙控與雙機熱備份同步。",
+        chip_1: "🎬 多軌音影播放",
+        chip_2: "📐 3×3 網格校正",
+        chip_3: "🎚️ 多音效卡路由",
+        chip_4: "📡 NDI / RTSP 串流",
+        chip_5: "🌐 OSC / PJLink / sACN",
+        chip_6: "🛡️ 雙機熱備份",
+        btn_trial: "免費下載試用版",
+        btn_buy: "聯絡購買 5664762@gmail.com",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "使用說明書",
+        btn_video: "YouTube 教學影片",
+        hero_explore_btn: "進入 6 大頁面互動導覽 ↓",
+        stat_backup: "Master / Standby 熱備份",
+        exp_title: "軟體全頁面實機互動導覽（6 大核心模組）",
+        exp_sub: "切換上方 6 個分頁，滑鼠移過畫面任一區域即可聚光聚焦並檢視詳細功能說明。",
+        exp_hint: "💡 提示：直接滑過畫面探索，或點擊任一熱區鎖定說明框；按鍵盤 ← / → 可快速切換，Esc 關閉聚焦。",
+        hl_title: "為正式劇場與大型活動打造的穩定控播核心",
+        hl_sub: "在 Windows 上即可享有專業級多軌 Cue 控播、異形投影校正與主備機容錯保障。",
+        b1_t: "多軌音影播放與 Fade Cue",
+        b1_d: "支援音訊、影片、圖片、群組與 Fade Cue 漸變連動，可設自動接續（Auto-Continue / Auto-Follow）精準掌握演出節奏。",
+        b2_t: "四角梯形與 3×3 網格校正",
+        b2_d: "內建多螢幕獨立投影與四角/3×3 Mesh Keystone 彎曲表面校正，搭配局部與全域遮罩（Mask）輕鬆對齊異形舞台佈景。",
+        b3_t: "多音效卡路由與音量包絡線",
+        b3_d: "將不同 Cue 獨立指派至多張音效卡與多聲道輸出，並在波形上直接拉出音量包絡線曲線，免進 DAW 即可精細修音。",
+        b4_t: "NDI 多通道與 RTSP 虛擬推流",
+        b4_d: "支援 Full NDI / NDI HX 最多 5 通道輸入，並可將離屏虛擬輸出轉成 RTSP 串流供後台監看或遠端傳輸。",
+        b5_t: "Network Cue 與 sACN 燈控連動",
+        b5_d: "直接從 Cue 清單發送 OSC 與 PJLink 投影機開關/遮幕指令，並接收 sACN (E1.31) DMX 訊號由燈控台直接觸發 GO。",
+        b6_t: "雙機熱備份與一鍵專案打包",
+        b6_d: "Master / Standby 雙機即時同步播放狀態與素材，搭配一鍵 Package Project 打包全部影音檔，跨機轉移零掉檔。",
+        wf_title: "四步驟建立零失誤演出專案",
+        wf_sub: "從素材編排、幾何校正到雙機備援上線，一氣呵成。",
+        wf1_t: "拖曳建立 Cue 清單",
+        wf1_d: "加入音訊、影片、圖片、NDI 與 Network Cue，設定群組與 Fade 漸變連動。",
+        wf2_t: "配置音訊與投影校正",
+        wf2_d: "指派多音效卡輸出、拉好音量包絡線，並用 3×3 網格與遮罩校正投影畫面。",
+        wf3_t: "串聯燈控與雙機備援",
+        wf3_d: "設定 sACN / OSC 外部觸發，啟用 Master / Standby 熱備份同步全專案素材。",
+        wf4_t: "一鍵空白鍵穩定開演",
+        wf4_d: "全螢幕順暢控播，演後可一鍵打包完整專案備份保存。",
+        spec_title: "系統需求與建議硬體",
+        comments_title: "意見回饋與留言區"
+      },
+      en: {
+        nav_home: "Home",
+        nav_explorer: "Interactive Tour",
+        nav_highlights: "Highlights",
+        nav_workflow: "Workflow",
+        nav_specs: "Specs",
+        hero_kicker: "WINDOWS SHOW CONTROL × MESH KEYSTONE × REDUNDANCY",
+        hero_sub: "Professional Windows show control software featuring multi-track audio/video cues, 4-corner & 3×3 Mesh Keystone, multi-device audio envelopes, NDI/RTSP streaming, sACN remote, and hot-standby redundancy.",
+        chip_1: "🎬 Multi-Track Playback",
+        chip_2: "📐 3×3 Mesh Keystone",
+        chip_3: "🎚️ Multi-Device Audio",
+        chip_4: "📡 NDI / RTSP Streams",
+        chip_5: "🌐 OSC / PJLink / sACN",
+        chip_6: "🛡️ Dual-Machine Backup",
+        btn_trial: "Download Free Trial",
+        btn_buy: "Email 5664762@gmail.com to Buy",
+        btn_line: "LINE ID: 5664762",
+        btn_manual: "User Manual",
+        btn_video: "YouTube Tutorials",
+        hero_explore_btn: "Explore All 6 Interactive Screens ↓",
+        stat_backup: "Master / Standby Sync",
+        exp_title: "Interactive Full-Interface Tour (6 Core Modules)",
+        exp_sub: "Switch across all 6 screens below and hover over any zone to spotlight its detailed guide.",
+        exp_hint: "💡 Tip: Hover to explore or click any zone to pin; use ← / → keys to step through, Esc to close.",
+        hl_title: "Built for Live Theater & Show-Critical Playback",
+        hl_sub: "QLab-style multi-track show control engineered natively for Windows.",
+        b1_t: "Multi-Track & Fade Cues",
+        b1_d: "Sequence audio, video, images, groups, and Fade Cues with Auto-Continue and Auto-Follow chains.",
+        b2_t: "4-Corner & 3×3 Mesh Keystone",
+        b2_d: "Multi-screen projection output with curved-surface 3×3 mesh warping plus local and global masking.",
+        b3_t: "Multi-Audio Routing & Envelopes",
+        b3_d: "Route individual cues to separate sound cards and draw per-channel volume envelopes directly on the waveform.",
+        b4_t: "NDI Multi-Channel & RTSP",
+        b4_d: "Ingest up to 5 Full NDI / NDI HX feeds and stream offscreen virtual displays via RTSP for backstage monitoring.",
+        b5_t: "Network Cue & sACN Trigger",
+        b5_d: "Send OSC and PJLink projector shutter/power commands from cues, or trigger GO remotely from lighting desks via sACN.",
+        b6_t: "Hot-Standby & Project Packaging",
+        b6_d: "Real-time Master/Standby failover sync plus one-click Package Project to bundle all show media safely.",
+        wf_title: "Four Steps to a Fail-Safe Show",
+        wf_sub: "From cue sequencing and projection warping to redundant live operation.",
+        wf1_t: "Build Your Cue List",
+        wf1_d: "Drop in audio, video, image, NDI, and Network Cues with Fade and Group links.",
+        wf2_t: "Route Audio & Warp Video",
+        wf2_d: "Assign audio outputs, shape volume envelopes, and calibrate screens with 3×3 Mesh Keystone.",
+        wf3_t: "Link Console & Backup",
+        wf3_d: "Enable sACN / OSC triggers and sync full project media to your Standby machine.",
+        wf4_t: "Run Live with Confidence",
+        wf4_d: "Fire cues cleanly with Spacebar and package your entire project for archiving.",
+        spec_title: "System Requirements & Hardware",
+        comments_title: "Feedback & Comments"
+      }
+    };
+
+    const screens = [
+      {
+        key: "main",
+        image: "../assets/products/cue-lab/01_main.png",
+        tab: { zh: "🎬 主控播介面", en: "🎬 Main Workspace" },
+        title: { zh: "🎬 Cue Lab 主控播工作台（純垂直分層介面）", en: "🎬 Cue Lab Main Show Workspace" },
+        desc: {
+          zh: "上方 11 種 Cue 快速工具列與雙機備份燈號、中央 9 欄 Cue 清單與動態屬性檢視器、底部大按鈕 GO 播放控制列。",
+          en: "11-type cue toolbar & redundancy badge on top, 9-column cue list + dynamic Inspector in the middle, and bold GO transport bar below."
+        },
+        hotspots: [
+          {
+            id: 1, x: 0.4, y: 3.5, w: 99.2, h: 7.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 11 種 Cue 工具列與雙機狀態鈕",
+              title: "一鍵建立音訊 / 影片 / 視訊輸入 / 圖片 / 文字 / 暗場 / 群組 / 遮罩 / 時間碼 / FADE / 網路 Cue",
+              desc: "左側快速新建/開啟/儲存專案與新增 11 種演出 Cue，第二列提供刪除與上下移；最右側常駐「🔴 雙機: 未連線 / 🟢 主機 / 備機」狀態按鈕，點擊直達雙機熱備份視窗。",
+              tip: "✨ 亮點：也支援直接拖曳影音檔進入清單，或由頂部「檔案 → 打包所有檔案」一鍵打包跨機攜帶。"
             },
-            {
-                id: "F02",
-                image: "../pic/cue lab/13_video_preview.png",
-                alt: "Multi-Screen Projection",
-                titleKey: "cue_lab_f2_title",
-                descKey: "cue_lab_f2_desc",
-                hlKey: "cue_lab_f2_hl",
-                fallbackTitle: "多螢幕投影輸出",
-                fallbackDesc: "支援將影片與圖片全螢幕投影輸出至外部顯示器或投影機，為舞台視覺效果提供靈活的配置方案。",
-                fallbackHl: "特色功能： 可獨立控制各個投影端點的顯示內容，輕鬆達成多視角的同步演出。"
-            },
-            {
-                id: "F03",
-                image: "../pic/cue lab/19_mesh_keystone.png",
-                alt: "4-Corner & Mesh Keystone Calibration",
-                titleKey: "cue_lab_f3_title",
-                descKey: "cue_lab_f3_desc",
-                hlKey: "cue_lab_f3_hl",
-                fallbackTitle: "四角與多點網格幾何校正",
-                fallbackDesc: "內建傳統四角梯形校正 (Keystone) 與 3x3 多點網格幾何校正 (Mesh Keystone)，支援全域螢幕與單一 Cue 雙層級校正，完美對位曲面幕或異形幕。",
-                fallbackHl: "特色功能： 支援鍵盤方向鍵單像素級高精度微調，底層透過 homography 矩陣進行 GPU 一次性渲染變換，確保 60 FPS 執行流暢度。"
-            },
-            {
-                id: "F04",
-                image: "../pic/cue lab/10_project_menu.png",
-                alt: "Project Package & Management",
-                titleKey: "cue_lab_f4_title",
-                descKey: "cue_lab_f4_desc",
-                hlKey: "cue_lab_f4_hl",
-                fallbackTitle: "專案打包與管理",
-                fallbackDesc: "一鍵打包專案（Package Project），將音訊、影片、圖片等所有演出資源與設定整合，無縫轉移至其他電腦。",
-                fallbackHl: "特色功能： 自動修正資源相對路徑，徹底避免演出現場因找不到檔案而發生的意外。"
-            },
-            {
-                id: "F05",
-                image: "../pic/cue lab/15_audio_envelope.png",
-                alt: "Multi-Device Audio Routing & Envelopes",
-                titleKey: "cue_lab_f5_title",
-                descKey: "cue_lab_f5_desc",
-                hlKey: "cue_lab_f5_hl",
-                fallbackTitle: "多音效卡路由與包絡線",
-                fallbackDesc: "支援同時向多個獨立音訊設備輸出，並可單獨針對各個裝置的各聲道繪製線性漸變音量包絡線。",
-                fallbackHl: "特色功能： 提供聲道級別的動態音量分配，配合 WMI 啟動防卡死保護，打造高可靠度的現場演出放音系統。"
-            },
-            {
-                id: "F06",
-                image: "../pic/cue lab/08_mask_editor.png",
-                alt: "Local & Global Masks",
-                titleKey: "cue_lab_f6_title",
-                descKey: "cue_lab_f6_desc",
-                hlKey: "cue_lab_f6_hl",
-                fallbackTitle: "局部與全域遮罩",
-                fallbackDesc: "支援自訂多個遮罩項目，具備 Crop（保留）、Block（遮蔽）等混合模式與全域啟用開關，解決現場投影遮擋與去邊問題。",
-                fallbackHl: "特色功能： 支援自訂圖片遮罩，可一鍵開啟或停用全域遮罩，為複雜舞台結構提供完美的面幅調校與遮擋。"
-            },
-            {
-                id: "F07",
-                image: "../pic/cue lab/16_fade_cue_inspector.png",
-                alt: "FADE Cue & Chain Control",
-                titleKey: "cue_lab_f7_title",
-                descKey: "cue_lab_f7_desc",
-                hlKey: "cue_lab_f7_hl",
-                fallbackTitle: "FADE 漸變與連續鏈控制",
-                fallbackDesc: "支援音量、不透明度、畫面尺寸、Keystone 幾何多軌漸變，並支持遞迴目標追溯與設計/實時分離抓取值。",
-                fallbackHl: "特色功能： FADE 連續鏈控制能精確對齊漸變軌跡，並提供實時同步調試，徹底改善複雜燈光與多媒體漸變邏輯。"
-            },
-            {
-                id: "F08",
-                image: "../pic/cue lab/17_rtsp_streaming_settings.png",
-                alt: "RTSP Virtual Screen Streaming",
-                titleKey: "cue_lab_f8_title",
-                descKey: "cue_lab_f8_desc",
-                hlKey: "cue_lab_f8_hl",
-                fallbackTitle: "離屏 RTSP 虛擬螢幕推流",
-                fallbackDesc: "將特定螢幕（索引>=90）設定為虛擬螢幕進行背景推流，內置 MediaMTX，支持 FFmpeg 編碼自動降級與黑場不中斷廣播。",
-                fallbackHl: "特色功能： 與 OBS、vMix 或拉流硬體無縫銜接，提供低延遲、高穩定的劇場與直播混合傳輸通道。"
-            },
-            {
-                id: "F09",
-                image: "../pic/cue lab/20_ndi_video.png",
-                alt: "NDI Video Streaming",
-                titleKey: "cue_lab_f9_title",
-                descKey: "cue_lab_f9_desc",
-                hlKey: "cue_lab_f9_hl",
-                fallbackTitle: "NDI 視訊串流輸出",
-                fallbackDesc: "支援將主視訊渲染畫面即時轉為 NDI 訊號發送至局域網路，可設定 Full NDI 與 NDI HX 雙模式，最多支援 5 個獨立通道同步廣播。",
-                fallbackHl: "特色功能： 可在 OBS、vMix、MadMapper 等外部軟體中直接以 NDI 訊號源讀取 Cue Lab 的投影畫面，實現無實體連接線的多軟體協同工作。"
-            },
-            {
-                id: "F10",
-                image: "../pic/cue lab/18_network_cue.png",
-                alt: "Network Cue (OSC & PJLink)",
-                titleKey: "cue_lab_f10_title",
-                descKey: "cue_lab_f10_desc",
-                hlKey: "cue_lab_f10_hl",
-                fallbackTitle: "網路控制 Cue (Network Cue)",
-                fallbackDesc: "內建標準 OSC 與 PJLink 投影機控制協定，可透過網路連動燈光控台、音訊軟體，並一鍵控制多台投影機的電源與 Shutter 快門開關。",
-                fallbackHl: "特色功能： 具備格式化防呆輸入，支援多裝置同步廣播或單播，是多媒體劇場與展演中不可或缺的中央控制中樞。"
-            },
-            {
-                id: "F11",
-                image: "../pic/cue lab/21_sacn_dialog.png",
-                alt: "sACN (E1.31) Lighting Network Remote Control",
-                titleKey: "cue_lab_f11_title",
-                descKey: "cue_lab_f11_desc",
-                hlKey: "cue_lab_f11_hl",
-                fallbackTitle: "sACN (E1.31) 燈光網路遙控",
-                fallbackDesc: "支援外部專業燈光控台（GrandMA2/3、ETC Eos、Avolites、Chamsys 等）透過 sACN 網路協定遠端控制 GO、Pause、Stop、Panic、Prev、Next 等 6 大動作。",
-                fallbackHl: "特色功能： 內建單次狀態鎖定 (State Latch) 與 0xDD 優先級封包過濾，徹底杜絕重複誤觸與網路串擾。"
-            },
-            {
-                id: "F12",
-                image: "../pic/cue lab/22_redundancy_dialog.png",
-                alt: "Dual-Machine Hot-Standby Redundancy",
-                titleKey: "cue_lab_f12_title",
-                descKey: "cue_lab_f12_desc",
-                hlKey: "cue_lab_f12_hl",
-                fallbackTitle: "雙機熱備份與連線同步",
-                fallbackDesc: "專為國家級劇場與大型演出打造的 Master/Standby 雙機熱備架構，支援 UDP 自動探索、微秒級播放跟隨與專案素材一鍵完整覆蓋同步。",
-                fallbackHl: "特色功能： 具備雙向心跳監控與即時狀態燈號，支援全專案與媒體檔案打包傳輸，確保主備機素材 100% 一致無縫切換。"
+            en: {
+              tag: "01 · 11-CUE TOOLBAR & REDUNDANCY BADGE",
+              title: "Create Any Cue Type + Live Dual-Machine Status",
+              desc: "Quickly add Audio, Video, Video Input (NDI/RTSP), Image, Text, Blackout, Group, Mask, Timecode, Fade, and Network Cues, with a permanent Redundancy status pill on the right.",
+              tip: "✨ Highlight: Use File → Package Project to bundle all show media for touring."
             }
-        ];
-
-        let featureIndex = 0;
-        let featureIsFlipping = false;
-
-        function getFeatureTotal() {
-            return featureItems.length;
-        }
-
-        function getLocalHeadingLabels() {
-            const lang = localStorage.getItem("lang") || "zh";
-            if (lang === "en") {
-                return {
-                    featuresHeading: "CORE FEATURES",
-                    featuresSub: "Flip left/right to inspect one feature at a time in large format.",
-                    integrationHeading: "SYSTEM REQUIREMENTS",
-                    integrationSub: "Hardware specifications and OS compatibility",
-                    indicatorPrefix: "FEATURE"
-                };
+          },
+          {
+            id: 2, x: 0.4, y: 11.5, w: 99.2, h: 58.2, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 9 欄主演出 Cue 清單",
+              title: "# · 類型 · 名稱 · 檔案 · 時長 · 淡入 · 淡出 · Follow · 狀態",
+              desc: "清楚呈現每筆 Cue 的編號、類型、素材檔名、時長、淡入淡出與自動接續（Auto-Continue / Auto-Follow）狀態，右鍵或按上方按鈕皆可快速編排。",
+              tip: "✨ 亮點：支援多軌同時疊加播放、Group 群組同步觸發與完整的復原/重做（Undo/Redo）。"
+            },
+            en: {
+              tag: "02 · 9-COLUMN CUE LIST",
+              title: "# · Type · Name · File · Duration · Fade In/Out · Follow · Status",
+              desc: "Displays every cue's timing, fades, auto-follow links, and live playback status in a clean dark table.",
+              tip: "✨ Highlight: Supports simultaneous multi-track layers, Group triggers, and full Undo/Redo."
             }
-            return {
-                featuresHeading: "核心功能",
-                featuresSub: "左右翻頁，在大圖模式下逐一了解核心技術特點。",
-                integrationHeading: "系統需求",
-                integrationSub: "硬體規格與作業系統支援",
-                indicatorPrefix: "功能"
-            };
-        }
-
-        function getLocalNotesLabels() {
-            const lang = localStorage.getItem("lang") || "zh";
-            if (lang === "en") {
-                return {
-                    demoFocusTitle: "Showcase Focus",
-                    note1: "Seamless multi-track audio & video playback",
-                    note2: "4-corner keystone calibration adapt to complex projections",
-                    note3: "One-click Project Packaging to avoid missing files",
-                    specsTitle: "SYSTEM REQUIREMENTS",
-                    specsSub: "Hardware specifications and OS compatibility"
-                };
+          },
+          {
+            id: 3, x: 0.4, y: 71.0, w: 99.2, h: 18.2, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 動態屬性檢視器（Inspector）",
+              title: "依選取 Cue 自動切換音訊 / 波形包絡線 / 顯示 / 遮罩 / 色彩 / 網路 / 視訊輸入分頁",
+              desc: "點選任一 Cue 即自動顯示對應屬性分頁：包含多音效卡路由、波形音量自動化包絡線（起點/標點/尾點）、投影梯形校正、遮罩、PJLink/OSC 網路控制與 NDI/RTSP 輸入設定。",
+              tip: "✨ 亮點：上下分隔線可自由拖曳調整清單與屬性區高度比例。"
+            },
+            en: {
+              tag: "03 · DYNAMIC INSPECTOR PANEL",
+              title: "Context-Aware Tabs: Audio, Envelope, Display, Mask, Network & NDI/RTSP",
+              desc: "Automatically reveals relevant tabs for the selected cue including multi-soundcard routing, waveform volume envelopes, keystone, masks, PJLink/OSC, and NDI/RTSP input.",
+              tip: "✨ Highlight: Drag the splitter bar to resize the cue list vs. Inspector anytime."
             }
-            return {
-                demoFocusTitle: "展示重點",
-                note1: "多音軌/多視頻無縫播放",
-                note2: "獨立四角校正適應複雜投影",
-                note3: "專案打包避免現場資源遺漏",
-                specsTitle: "系統需求",
-                specsSub: "硬體規格與作業系統支援"
-            };
-        }
-
-        function applyPageTexts() {
-            const notes = getLocalNotesLabels();
-            const demoFocusTitle = document.getElementById("demo-focus-title");
-            const note1 = document.getElementById("demo-note-1");
-            const note2 = document.getElementById("demo-note-2");
-            const note3 = document.getElementById("demo-note-3");
-            if (demoFocusTitle) demoFocusTitle.textContent = notes.demoFocusTitle;
-            if (note1) note1.textContent = notes.note1;
-            if (note2) note2.textContent = notes.note2;
-            if (note3) note3.textContent = notes.note3;
-        }
-
-        function getFeatureText(item, keyName, fallbackName) {
-            if (typeof currentLang !== "undefined" &&
-                typeof translations !== "undefined" &&
-                translations[currentLang] &&
-                item[keyName] &&
-                translations[currentLang][item[keyName]]) {
-                return translations[currentLang][item[keyName]];
+          },
+          {
+            id: 4, x: 0.4, y: 89.5, w: 99.2, h: 10.0, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "04 · 底部播放控制列與狀態列",
+              title: "醒目綠色 ▶ GO 大按鈕 + 全部停止 + 進度條 + sACN 監聽狀態",
+              desc: "整合上一個、全部停止、停止、140×54 大尺寸 GO 按鈕、暫停、下一個、即時進度拖曳條與時間顯示；最底狀態列即時回報 sACN 監聽 Universe 與自動備份狀態。",
+              tip: "✨ 亮點：現場直接敲空白鍵 GO、Esc 緊急全部停止，防誤觸又超安心。"
+            },
+            en: {
+              tag: "04 · TRANSPORT & STATUS BAR",
+              title: "Oversized Green ▶ GO Button + Stop All + Scrub Bar + sACN Status",
+              desc: "Prev, Stop All, Stop, oversized GO button, Pause, Next, scrubbable progress slider, and live sACN Universe status along the bottom edge.",
+              tip: "✨ Highlight: Spacebar fires GO and Esc triggers instant Stop All during live shows."
             }
-            return item[fallbackName];
-        }
-
-        function renderFeatureMedia(item) {
-            const lang = localStorage.getItem("lang") || "zh";
-            let imageSrc = item.image;
-            if (lang === "en" && item.image.includes("/cue lab/")) {
-                imageSrc = item.image.replace("/cue lab/", "/cue lab/en/");
+          }
+        ]
+      },
+      {
+        key: "mesh",
+        image: "../assets/products/cue-lab/02_keystone.png",
+        tab: { zh: "📐 網格校正與遮罩", en: "📐 Mesh Keystone" },
+        title: { zh: "📐 多點網格幾何校正（2×2～10×10）與全域遮罩", en: "📐 Multi-Point Mesh Keystone (2×2–10×10) & Global Mask" },
+        desc: {
+          zh: "左側拖曳控制點對齊弧幕或異形佈景，右側調整 Cols/Rows 網格密度、精確 XY 座標與多 Layer 圖層管理。",
+          en: "Drag mesh handles on the left canvas while tuning Cols/Rows (2–10), exact XY coordinates, Layers, and Global Masks on the right."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.5, y: 2.5, w: 72.5, h: 92.0, color: "#38bdf8", preferSide: "right",
+            zh: {
+              tag: "01 · 互動幾何校正畫布",
+              title: "內建專業測試圖 + 滑鼠拖曳 / 框選 / 方向鍵微調",
+              desc: "支援 2×2 四角梯形至最高 10×10 曲面網格控制點，可直接拖曳、框選多點或用鍵盤方向鍵做像素級微調，外接投影機即時同步更新。",
+              tip: "✨ 亮點：可切換深/淺/灰三種測試圖，暗場對邊對焦超清楚。"
+            },
+            en: {
+              tag: "01 · INTERACTIVE WARP CANVAS",
+              title: "Built-In Calibration Charts + Drag / Box-Select / Arrow Keys",
+              desc: "Supports 2×2 four-corner up to 10×10 curved mesh points with live output preview on external projectors.",
+              tip: "✨ Highlight: Cycle dark/light/gray test charts for fast dark-stage alignment."
             }
-            return `<img src="${imageSrc}" alt="${item.alt}" class="feature-img">`;
-        }
-
-        function renderFeaturePage(item) {
-            if (!item) return "";
-            const title = getFeatureText(item, "titleKey", "fallbackTitle");
-            const desc = getFeatureText(item, "descKey", "fallbackDesc");
-            const hl = getFeatureText(item, "hlKey", "fallbackHl");
-
-            return `
-                <div class="feature-media">
-                    ${renderFeatureMedia(item)}
-                </div>
-                <div class="feature-body">
-                    <span class="feature-id">${item.id}</span>
-                    <h3>${title}</h3>
-                    <p>${desc}</p>
-                    <div class="feature-highlight">${hl}</div>
-                </div>
-            `;
-        }
-
-        function applyLocalHeadings() {
-            const labels = getLocalHeadingLabels();
-            const featuresHeading = document.getElementById("features-heading");
-            const featuresSub = document.getElementById("features-sub");
-            const integrationHeading = document.getElementById("integration-heading");
-            const integrationSub = document.getElementById("integration-sub");
-            if (featuresHeading) featuresHeading.textContent = labels.featuresHeading;
-            if (featuresSub) featuresSub.textContent = labels.featuresSub;
-            if (integrationHeading) integrationHeading.textContent = labels.integrationHeading;
-            if (integrationSub) integrationSub.textContent = labels.integrationSub;
-        }
-
-        function renderFeatureSpread() {
-            const single = document.getElementById("feature-page-single");
-            const indicator = document.getElementById("feature-page-indicator");
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            if (!single || !indicator || !prevBtn || !nextBtn) return;
-
-            const total = getFeatureTotal();
-            const current = featureItems[featureIndex];
-            const labels = getLocalHeadingLabels();
-
-            single.innerHTML = renderFeaturePage(current);
-            indicator.textContent = `${labels.indicatorPrefix} ${featureIndex + 1} / ${total}`;
-
-            if (total <= 1) {
-                prevBtn.disabled = true;
-                nextBtn.disabled = true;
+          },
+          {
+            id: 2, x: 75.2, y: 1.5, w: 23.8, h: 30.0, color: "#a855f7", preferSide: "left",
+            zh: {
+              tag: "02 · 網格密度與精確座標微調",
+              title: "切換「全螢幕全域遮罩」+ Cols/Rows (2~10) + XY 數值",
+              desc: "頂部可切至「全螢幕全域遮罩」繪製遮光區域；勾選「預覽」即時輸出至螢幕，設定 Cols(X) / Rows(Y) 網格數並以 0.000~1.000 數值精準定位選中點。",
+              tip: "✨ 亮點：點 ◀ / ▶ 可快速切換內建測試底圖。"
+            },
+            en: {
+              tag: "02 · GRID DENSITY & EXACT XY",
+              title: "Global Mask Tab + Cols/Rows (2–10) + Coordinate Spinners",
+              desc: "Switch to the Full-Screen Global Mask tab, toggle live preview, adjust grid Cols/Rows, and type exact 0.000–1.000 XY values.",
+              tip: "✨ Highlight: Use ◀ / ▶ buttons to cycle calibration test patterns."
             }
-        }
-
-        function flipFeature(direction) {
-            const book = document.getElementById("feature-book");
-            if (!book || featureIsFlipping) return;
-
-            const total = getFeatureTotal();
-            if (total <= 1) return;
-
-            featureIsFlipping = true;
-            const cls = direction === "next" ? "is-next" : "is-prev";
-            book.classList.add(cls);
-
-            setTimeout(() => {
-                if (direction === "next") {
-                    featureIndex = (featureIndex + 1) % total;
-                } else {
-                    featureIndex = (featureIndex - 1 + total) % total;
-                }
-                renderFeatureSpread();
-            }, 280);
-
-            setTimeout(() => {
-                book.classList.remove(cls);
-                featureIsFlipping = false;
-            }, 620);
-        }
-
-        function setupFeatureBook() {
-            applyLocalHeadings();
-            applyPageTexts();
-            renderFeatureSpread();
-            const prevBtn = document.getElementById("feature-prev");
-            const nextBtn = document.getElementById("feature-next");
-            prevBtn?.addEventListener("click", () => flipFeature("prev"));
-            nextBtn?.addEventListener("click", () => flipFeature("next"));
-        }
-
-        function syncManualLinks() {
-            const lang = localStorage.getItem("lang") || "zh";
-            const href = lang === "en" ? "../Manual/Cue_LAB Manual_en.html" : "../Manual/Cue_LAB Manual.html";
-            const top = document.getElementById("manual-link");
-            if (top) top.href = href;
-
-            const mainUiImg = document.getElementById("main-ui-img");
-            if (mainUiImg) {
-                mainUiImg.src = lang === "en" ? "../pic/cue lab/en/01_main_window.png" : "../pic/cue lab/01_main_window.png";
+          },
+          {
+            id: 3, x: 75.2, y: 32.5, w: 23.8, h: 65.5, color: "#34d399", preferSide: "left",
+            zh: {
+              tag: "03 · 多 Layer 校正圖層管理",
+              title: "為不同佈景建立多個 Layer 隨時切換 + 一鍵重置",
+              desc: "同一台投影機可建立多個命名 Layer（如主幕、側翼佈景），點「新建 / 刪除」管理，底部「重置校正」可一鍵恢復原始矩形。",
+              tip: "✨ 亮點：一場演出換景時，不同 Cue 可各自套用對應的校正圖層！"
+            },
+            en: {
+              tag: "03 · MULTI-LAYER MANAGEMENT",
+              title: "Create Named Warp Layers per Scenic Surface",
+              desc: "Save multiple named keystone Layers for a single projector and reset anytime in one click.",
+              tip: "✨ Highlight: Assign different warp layers to different cues during scene changes."
             }
-            const demoPreviewImg = document.getElementById("demo-preview-img");
-            if (demoPreviewImg) {
-                demoPreviewImg.src = lang === "en" ? "../pic/cue lab/en/03_ui_layout.png" : "../pic/cue lab/03_ui_layout.png";
+          }
+        ]
+      },
+      {
+        key: "display",
+        image: "../assets/products/cue-lab/03_display_rtsp_ndi.png",
+        tab: { zh: "📡 輸出與 RTSP/NDI", en: "📡 Patch & RTSP/NDI" },
+        title: { zh: "📡 多螢幕 Output Patch 與 RTSP / NDI 虛擬螢幕輸出", en: "📡 Output Patch & RTSP / NDI Virtual Screens" },
+        desc: {
+          zh: "配置 5 組邏輯輸出通道對應至實體螢幕或離屏 RTSP / NDI 虛擬螢幕，跨場地巡演免重改 Cue！",
+          en: "Map 5 named output patches to physical monitors or offscreen RTSP/NDI virtual screens for effortless touring."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.5, y: 6.5, w: 93.0, h: 14.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 全域預設螢幕與螢幕矯正",
+              title: "指定 Fallback 螢幕、解析度與開啟全域螢幕矯正",
+              desc: "設定預設輸出螢幕與原生解析度，點「螢幕矯正」直接開啟該螢幕的多點網格校正與全螢幕全域遮罩編輯器。",
+              tip: "✨ 亮點：單一處校正完，所有指派到這台螢幕的影片與圖片 Cue 自動套用！"
+            },
+            en: {
+              tag: "01 · DEFAULT SCREEN & CALIBRATION",
+              title: "Fallback Display, Resolution & Screen Calibration",
+              desc: "Choose the default display and resolution, or click Screen Calibration to open global mesh warping & masking.",
+              tip: "✨ Highlight: Calibrate once and every cue routed to that screen inherits it."
             }
-        }
-
-        function bootstrapProductPage() {
-            if (typeof applyTranslations === "function") {
-                applyTranslations();
+          },
+          {
+            id: 2, x: 2.5, y: 22.0, w: 93.0, h: 31.0, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 輸出通道對應（Output Patch 1～5）",
+              title: "自訂別名（如 Main Wall / LED_Wall_Right）彈性對應螢幕",
+              desc: "為 5 組邏輯通道取好舞台名稱並對應到實體螢幕或 RTSP/NDI 虛擬螢幕；巡演換場地時只要改這裡的對應表，全部 Cue 不用重設！",
+              tip: "✨ 亮點：點「🔄 重新整理螢幕裝置」即時偵測熱插拔的外接投影機。"
+            },
+            en: {
+              tag: "02 · 5-CHANNEL OUTPUT PATCH",
+              title: "Named Logical Outputs (Main Wall, LED Wall, Virtual Screens)",
+              desc: "Assign friendly names to 5 output patches and route them to physical monitors or RTSP/NDI virtual screens.",
+              tip: "✨ Highlight: Touring venues only require re-patching here — zero Cue edits needed!"
             }
-            syncManualLinks();
-            setupFeatureBook();
-        }
+          },
+          {
+            id: 3, x: 2.5, y: 54.5, w: 93.0, h: 39.0, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · RTSP 與 NDI 虛擬螢幕串流輸出",
+              title: "最多 5 路 RTSP 虛擬螢幕 + 5 路 NDI Full / NDI HX 輸出",
+              desc: "勾選啟用即可產生離屏虛擬輸出：設定 RTSP Port、螢幕數（1~5）、解析度、30/60 FPS 並自動生成可複製 URL；下方同步提供 NDI Full（低延遲無損）與 NDI HX 模式。",
+              tip: "✨ 亮點：沒接實體投影機也能透過網路直接把畫面推給導播機或後台監看！"
+            },
+            en: {
+              tag: "03 · RTSP & NDI VIRTUAL OUTPUTS",
+              title: "Up to 5 RTSP Streams + 5 NDI Full / HX Outputs",
+              desc: "Enable offscreen RTSP virtual displays (custom port, resolution, 30/60 FPS, copyable URLs) and NDI Full/HX network outputs.",
+              tip: "✨ Highlight: Feed switchers or backstage monitors over LAN without extra HDMI cables."
+            }
+          }
+        ]
+      },
+      {
+        key: "network",
+        image: "../assets/products/cue-lab/04_network_pjlink_osc.png",
+        tab: { zh: "🌐 PJLink & OSC", en: "🌐 PJLink & OSC" },
+        title: { zh: "🌐 投影機管理（PJLink）與 OSC 目標設定", en: "🌐 PJLink Projectors & OSC Target Manager" },
+        desc: {
+          zh: "集中登記場館投影機與燈控台／音控台 IP，在 Network Cue 中直接打勾就能發送遮幕、開關機與 OSC 指令。",
+          en: "Register venue projectors and OSC targets once, then fire shutter/power and OSC commands straight from Network Cues."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.5, y: 6.5, w: 95.0, h: 35.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 📽️ 投影機管理（PJLink）",
+              title: "統一管理多台場館投影機名稱、IP 與密碼",
+              desc: "在此新增所有支援 PJLink 的投影機，回到主畫面的 Network Cue 即可單選或複選投影機執行「開機 / 關機 / Shutter 關（遮蔽）/ Shutter 開（顯示）」。",
+              tip: "✨ 亮點：暗場 Cue 自動關閉投影機機械遮幕，徹底消除灰底漏光！"
+            },
+            en: {
+              tag: "01 · 📽️ PJLINK PROJECTOR MANAGER",
+              title: "Manage Multiple Venue Projectors (Name, IP, Password)",
+              desc: "Register PJLink-capable projectors once, then trigger Power On/Off and Shutter Open/Close directly from Network Cues.",
+              tip: "✨ Highlight: Automate mechanical projector shutters during blackouts for true dark stages."
+            }
+          },
+          {
+            id: 2, x: 2.5, y: 43.0, w: 95.0, h: 35.5, color: "#a855f7", preferSide: "top",
+            zh: {
+              tag: "02 · 🎛️ OSC 目標管理",
+              title: "登記燈控台、音控台或互動伺服器 IP 與 Port",
+              desc: "新增多個 OSC 接收目標，Cue 執行時可同步將指定 OSC 指令群發至多台設備，實現跨部門全自動聯動。",
+              tip: "✨ 亮點：一次設定好全場目標，日後換 IP 只要改這張表就好。"
+            },
+            en: {
+              tag: "02 · 🎛️ OSC TARGET MANAGER",
+              title: "Register Lighting Desks, Audio Consoles & Media Servers",
+              desc: "Save named OSC destinations with IP and Port so Network Cues can broadcast commands to multiple machines at once.",
+              tip: "✨ Highlight: Change an IP here once and every Network Cue updates automatically."
+            }
+          }
+        ]
+      },
+      {
+        key: "sacn",
+        image: "../assets/products/cue-lab/05_sacn.png",
+        tab: { zh: "🎛️ sACN 燈控遙控", en: "🎛️ sACN Remote" },
+        title: { zh: "🎛️ sACN (E1.31) 燈光網路遙控與即時訊號監控", en: "🎛️ sACN (E1.31) DMX Remote & Live Monitor" },
+        desc: {
+          zh: "讓燈控台直接透過 DMX 網路遙控 Cue Lab 的 GO、暫停、停止與上下一筆 Cue，並即時監看 0–255 訊號條。",
+          en: "Let lighting consoles trigger GO, Pause, Stop, and Cue navigation over sACN E1.31 with live 0–255 meters."
+        },
+        hotspots: [
+          {
+            id: 1, x: 2.0, y: 2.0, w: 96.0, h: 12.5, color: "#34d399", preferSide: "bottom",
+            zh: {
+              tag: "01 · sACN 接收服務狀態卡",
+              title: "即時監聽燈號 + 一鍵啟動 / 停用接收",
+              desc: "清楚顯示目前是否正在監聽及目標 Universe（如 Universe 8），右側大按鈕可隨時啟動或暫停 sACN 接收服務。",
+              tip: "✨ 亮點：排練測試時可一鍵暫停接收，避免燈光師調光誤觸影音播放。"
+            },
+            en: {
+              tag: "01 · SACN SERVICE STATUS",
+              title: "Live Listening Indicator + One-Click Start / Stop",
+              desc: "Shows active Universe monitoring status with a prominent toggle button on the right.",
+              tip: "✨ Highlight: Pause listening during lighting focus so techs never trigger media by accident."
+            }
+          },
+          {
+            id: 2, x: 2.0, y: 16.0, w: 96.0, h: 20.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "02 · 通訊與網路參數",
+              title: "Universe (1~63999) · 監聽網卡 · 觸發閾值 (0~255)",
+              desc: "自由指定 sACN Universe、綁定特定網路介面（或 0.0.0.0 全介面），並用滑桿設定 DMX 上升沿觸發閾值（如 150）。",
+              tip: "✨ 亮點：多網卡環境指定專網介面，穩定抗干擾。"
+            },
+            en: {
+              tag: "02 · NETWORK & THRESHOLD",
+              title: "Universe (1–63999) · NIC Selection · Trigger Threshold",
+              desc: "Pick your Universe, bind a specific network interface, and dial in the 0–255 DMX trigger threshold.",
+              tip: "✨ Highlight: Bind directly to your dedicated lighting LAN adapter for rock-solid reliability."
+            }
+          },
+          {
+            id: 3, x: 2.0, y: 38.0, w: 96.0, h: 55.0, color: "#fbbf24", preferSide: "top",
+            zh: {
+              tag: "03 · 6 大動作 DMX 通道對應與即時監控",
+              title: "GO · 暫停 · 停止當前 · 停止全部 (Panic) · 上一個 · 下一個",
+              desc: "為 6 個核心播放動作各自指派 DMX 通道（1~512），右側進度條即時顯示控台送來的 0~255 訊號值，現場對點秒確認！",
+              tip: "✨ 亮點：一個燈光 Cue 同時觸發燈光與投影/音效，單人也能穩控全場。"
+            },
+            en: {
+              tag: "03 · 6-ACTION DMX MAPPING & LIVE METERS",
+              title: "GO · Pause · Stop Current · Panic · Prev · Next",
+              desc: "Assign any DMX channel (1–512) to each transport action and watch live 0–255 level bars to verify console triggers instantly.",
+              tip: "✨ Highlight: Fire lighting, audio, and video together from a single lighting console GO."
+            }
+          }
+        ]
+      },
+      {
+        key: "redundancy",
+        image: "../assets/products/cue-lab/06_redundancy.png",
+        tab: { zh: "🛡️ 雙機熱備份", en: "🛡️ Redundancy" },
+        title: { zh: "🛡️ 雙機連線熱備份（自動搜尋 + Full Sync 同步）", en: "🛡️ Dual-Machine Hot-Standby Redundancy" },
+        desc: {
+          zh: "開窗自動偵測同網段 Cue Lab 設備，支援一鍵將整包專案與影音素材完整覆蓋推送給備機！",
+          en: "Auto-discovers Cue Lab peers on LAN and pushes full project cues & media to your Standby machine in one click."
+        },
+        hotspots: [
+          {
+            id: 1, x: 1.5, y: 1.2, w: 97.0, h: 21.5, color: "#38bdf8", preferSide: "bottom",
+            zh: {
+              tag: "01 · 總開關與本機網路資訊",
+              title: "安全總開關 + 自動偵測本機名稱 / IP 與通訊埠",
+              desc: "頂部勾選即啟用雙機備份（未勾選時完全關閉不佔埠、不彈窗），下方自動顯示本機名稱、本機 IP 與通訊連接埠。",
+              tip: "✨ 亮點：單機排練時取消勾選即可保持純淨環境。"
+            },
+            en: {
+              tag: "01 · MASTER SWITCH & LOCAL INFO",
+              title: "Enable Toggle + Auto-Detected Hostname, IP & Port",
+              desc: "Toggle redundancy cleanly on or off; automatically displays your local hostname, IP address, and sync port.",
+              tip: "✨ Highlight: Unchecking completely disables network listeners when running solo."
+            }
+          },
+          {
+            id: 2, x: 1.5, y: 24.0, w: 97.0, h: 46.5, color: "#a855f7", preferSide: "bottom",
+            zh: {
+              tag: "02 · 方式 A：區域網路自動搜尋",
+              title: "開窗自動探測同網段備機，免背 IP 一鍵配對",
+              desc: "打開此視窗即自動掃描區網內所有開啟中的 Cue Lab 電腦，列表顯示設備名稱與 IP，點右側操作即可快速連線配對。",
+              tip: "✨ 亮點：可按「🔄 重新搜尋」隨時刷新區網設備列表。"
+            },
+            en: {
+              tag: "02 · METHOD A: LAN AUTO-DISCOVERY",
+              title: "Automatically Finds Peers on Your Local Network",
+              desc: "Scans the LAN automatically on open and lists every available Cue Lab machine for one-click pairing.",
+              tip: "✨ Highlight: No need to look up IP addresses — just click to connect."
+            }
+          },
+          {
+            id: 3, x: 1.5, y: 71.5, w: 97.0, h: 27.5, color: "#34d399", preferSide: "top",
+            zh: {
+              tag: "03 · 方式 B 手動直連 + Full Sync 一鍵覆蓋 + 連線診斷",
+              title: "⚡ 立即將本機專案完整覆蓋至對向主機（Full Sync）",
+              desc: "也支援手動輸入對向 IP 與埠號直連；連線後按「Full Sync」直接把本機最新 Cue 清單與全部影音檔經區網推送給備機，左下角還附「📊 連線診斷」檢視延遲與同步紀錄！",
+              tip: "✨ 亮點：徹底告別拿隨身碟到處拷貝素材、主備機版本不一致的煩惱。"
+            },
+            en: {
+              tag: "03 · MANUAL CONNECT + FULL SYNC + DIAGNOSTICS",
+              title: "⚡ Push Full Project & Media to Standby in One Click",
+              desc: "Supports direct IP connection, one-click Full Sync to mirror all cues and media files over LAN, plus a built-in Sync Diagnostics panel.",
+              tip: "✨ Highlight: Keeps Master and Standby 100% identical with zero USB file copying."
+            }
+          }
+        ]
+      }
+    ];
 
-        document.addEventListener("DOMContentLoaded", bootstrapProductPage);
-
-        const originalToggleLanguage = window.toggleLanguage;
-        if (typeof originalToggleLanguage === "function") {
-            window.toggleLanguage = function () {
-                originalToggleLanguage();
-                syncManualLinks();
-                applyLocalHeadings();
-                applyPageTexts();
-                renderFeatureSpread();
-            };
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initModernProductPage({
+        pageI18n,
+        screens,
+        manualUrls: {
+          zh: "../Manual/Cue_LAB%20Manual.html",
+          en: "../Manual/Cue_LAB%20Manual_en.html"
         }
-    </script>
-    <script src="../download-modal.js"></script>
+      });
+    });
+  </script>
+  <script src="../download-modal.js"></script>
 </body>
 
 </html>
