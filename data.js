@@ -287,7 +287,8 @@ const freeTools = [
             { ep: "EP11", url: "https://www.youtube.com/shorts/t31KFaTC2nk", title: "EP11 說好的特殊景呢？！立起來瞬間學長當場破防崩潰...是綠幕啊！" },
             { ep: "EP12", url: "https://www.youtube.com/shorts/LjZuhmX4WDg", title: "EP12 Apex 控台當機整片變綠！" },
             { ep: "EP13", url: "https://www.youtube.com/shorts/LG0456irHB8", title: "EP13 條燈梯居然沒電升不上去！" },
-            { ep: "EP14", url: "https://www.youtube.com/shorts/wVOwWELLzs8", title: "EP14 控台上面綠色數字是幹什麼的？" }
+            { ep: "EP14", url: "https://www.youtube.com/shorts/wVOwWELLzs8", title: "EP14 控台上面綠色數字是幹什麼的？" },
+            { ep: "EP15", url: "https://www.youtube.com/shorts/y5WYHBNOUnQ", title: "EP15 學長好久不見最近在忙什麼？綠燈一打秒變反派：我去兼差演毀滅博士了！" }
         ]
     },
     {
