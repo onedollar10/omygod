@@ -67,12 +67,37 @@ function renderFreeTools() {
         const btnText = currentLang === "en" ? translations.en[btnKey] : translations.zh[btnKey];
         const manualBtnText = currentLang === "en" ? translations.en.manual_btn : translations.zh.manual_btn;
         const manualUrl = currentLang === "en" ? (item.manual_en || item.manual) : item.manual;
-        const shortsLabel = currentLang === "en" ? "🎬 YouTube Shorts Episodes" : "🎬 小櫻劇場 Shorts 集數";
-        const shortsHtml = item.shorts_episodes && item.shorts_episodes.length
-            ? `<div class="shorts-section">
-                    <div class="shorts-label">${shortsLabel}</div>
-                    <div class="ep-grid">
-                        ${item.shorts_episodes.map(s => `<a href="${s.url}" class="ep-btn" target="_blank" rel="noopener noreferrer" title="${s.title}" onclick="trackClick('${item.id}_${s.ep}', 'ShortsClick')">${s.ep}</a>`).join("")}
+        const shortsCount = item.shorts_episodes ? item.shorts_episodes.length : 0;
+        const firstEp = shortsCount ? item.shorts_episodes[0].ep : "";
+        const lastEp = shortsCount ? item.shorts_episodes[shortsCount - 1].ep : "";
+        const watchSeriesLabel = currentLang === "en"
+            ? `📺 Watch Shorts (${shortsCount} EPs)`
+            : `📺 追劇連播 (${shortsCount} 集)`;
+        const triggerLabel = currentLang === "en"
+            ? `🎬 Quick Select (${firstEp}–${lastEp}) ▾`
+            : `🎬 靠近選集 (${firstEp}–${lastEp}) ▾`;
+        const popoverTitle = currentLang === "en"
+            ? `Sakura Shorts · ${shortsCount} Episodes`
+            : `小櫻劇場 Shorts · 共 ${shortsCount} 集`;
+        const openPlayerLabel = currentLang === "en" ? "Open Player ↗" : "開啟播放器 ↗";
+        const shortsHtml = shortsCount
+            ? `<div class="shorts-launcher">
+                    <a href="./sakura-shorts.html" class="btn shorts-watch-btn" target="_blank" rel="noopener noreferrer" onclick="trackClick('${item.id}_ShortsHub', 'ShortsClick')">${watchSeriesLabel}</a>
+                    <div class="shorts-hover-box">
+                        <button type="button" class="shorts-trigger" aria-expanded="false">${triggerLabel}</button>
+                        <div class="shorts-popover" role="region" aria-label="${popoverTitle}">
+                            <div class="shorts-popover-head">
+                                <span>${popoverTitle}</span>
+                                <a href="./sakura-shorts.html" target="_blank" rel="noopener noreferrer" onclick="trackClick('${item.id}_ShortsHub', 'ShortsClick')">${openPlayerLabel}</a>
+                            </div>
+                            <div class="ep-grid">
+                                ${item.shorts_episodes.map((s, idx) => {
+                                    const isLatest = idx === shortsCount - 1;
+                                    const epHref = `./sakura-shorts.html?ep=${encodeURIComponent(s.ep)}`;
+                                    return `<a href="${epHref}" class="ep-btn${isLatest ? " is-latest" : ""}" target="_blank" rel="noopener noreferrer" title="${s.title}" onclick="trackClick('${item.id}_${s.ep}', 'ShortsClick')">${s.ep}</a>`;
+                                }).join("")}
+                            </div>
+                        </div>
                     </div>
                </div>`
             : "";
@@ -85,12 +110,47 @@ function renderFreeTools() {
                 <ul>
                     ${features ? features.map(f => `<li>${f}</li>`).join("") : ""}
                 </ul>
-                ${item.url ? `<a href="${item.url}" class="btn" target="_blank" style="margin-right:8px" onclick="trackClick('${item.id}_${item.btn_key || "link"}', 'FreeToolClick')">${btnText}</a>` : ""}
-                ${manualUrl ? `<a href="${manualUrl}" class="btn" style="margin-top:10px; background:linear-gradient(45deg, #7bdcff, #568fff); color:#051427;" target="_blank" onclick="trackClick('${item.id}_Manual', 'ManualView')">${manualBtnText}</a>` : ""}
+                <div class="card-actions">
+                    ${item.url ? `<a href="${item.url}" class="btn" target="_blank" onclick="trackClick('${item.id}_${item.btn_key || "link"}', 'FreeToolClick')">${btnText}</a>` : ""}
+                    ${manualUrl ? `<a href="${manualUrl}" class="btn" style="background:linear-gradient(45deg, #7bdcff, #568fff); color:#051427;" target="_blank" onclick="trackClick('${item.id}_Manual', 'ManualView')">${manualBtnText}</a>` : ""}
+                </div>
                 ${shortsHtml}
             </div>
         `;
     }).join("");
+
+    setupShortsPopovers(container);
+}
+
+let shortsOutsideClickBound = false;
+
+function setupShortsPopovers(container) {
+    container.querySelectorAll(".shorts-trigger").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const box = btn.closest(".shorts-hover-box");
+            if (!box) return;
+            const willOpen = !box.classList.contains("is-open");
+            container.querySelectorAll(".shorts-hover-box.is-open").forEach(other => {
+                other.classList.remove("is-open");
+                other.querySelector(".shorts-trigger")?.setAttribute("aria-expanded", "false");
+            });
+            box.classList.toggle("is-open", willOpen);
+            btn.setAttribute("aria-expanded", String(willOpen));
+        });
+    });
+
+    if (!shortsOutsideClickBound) {
+        shortsOutsideClickBound = true;
+        document.addEventListener("click", (e) => {
+            if (!e.target.closest(".shorts-hover-box")) {
+                document.querySelectorAll(".shorts-hover-box.is-open").forEach(box => {
+                    box.classList.remove("is-open");
+                    box.querySelector(".shorts-trigger")?.setAttribute("aria-expanded", "false");
+                });
+            }
+        });
+    }
 }
 
 function renderFilters() {
