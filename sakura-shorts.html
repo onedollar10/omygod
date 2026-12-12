@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>小櫻劇場生活 Shorts 追劇播放器 | ONEDOLLER</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +47,11 @@
                     <button type="button" class="tool-btn" id="btn-aspect">🖥️ 切換 16:9</button>
                     <a href="#" target="_blank" rel="noopener noreferrer" class="tool-btn yt-link" id="btn-open-yt">▶ 在 YouTube 開啟</a>
                 </div>
+            </div>
+
+            <div class="local-notice" id="local-notice" style="display:none;">
+                <div class="local-notice-text" id="local-notice-text"></div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="tool-btn yt-link" id="btn-local-yt">▶ 在 YouTube 開啟本集</a>
             </div>
 
             <div class="player-stage">
@@ -110,6 +116,8 @@
                 aspectWide: "🖥️ 切換 16:9",
                 aspectPortrait: "📱 切換 9:16",
                 openYt: "▶ 在 YouTube 開啟",
+                localNotice: "偵測到目前是本機 file:// 直接開啟網頁，YouTube 安全策略會封鎖無網域來源的內嵌播放器（Error 153）。上線後透過 HTTPS 網址開啟即可直接播放，現在也可直接點右側按鈕前往 YouTube 觀看：",
+                localBtn: "▶ 前往 YouTube 觀看",
                 hint: "提示：可使用鍵盤 ← / → 快速切換上一集與下一集；若影片尚未公開為私人狀態，可點擊右上「在 YouTube 開啟」觀看。",
                 prev: "⏮ 上一集",
                 next: "下一集 ⏭",
@@ -133,6 +141,8 @@
                 aspectWide: "🖥️ Switch 16:9",
                 aspectPortrait: "📱 Switch 9:16",
                 openYt: "▶ Open on YouTube",
+                localNotice: "Opened via local file:// protocol. YouTube blocks embedded playback without an HTTP/HTTPS domain origin (Error 153). It plays normally once hosted online, or you can open this episode directly on YouTube:",
+                localBtn: "▶ Watch on YouTube",
                 hint: "Tip: Use Left / Right arrow keys to switch episodes. If a video is still set to private, click 'Open on YouTube' above.",
                 prev: "⏮ Previous",
                 next: "Next ⏭",
@@ -147,6 +157,17 @@
                 latest: "NEW"
             }
         };
+
+        const isLocalFile = window.location.protocol === "file:";
+
+        function trackSakuraEvent(action, label) {
+            if (typeof gtag === "function") {
+                gtag("event", action, {
+                    event_category: "SakuraShorts",
+                    event_label: label
+                });
+            }
+        }
 
         function extractYouTubeId(url) {
             if (!url) return "";
@@ -174,6 +195,9 @@
             document.getElementById("btn-back-home").textContent = t.backHome;
             document.getElementById("btn-aspect").textContent = isWide ? t.aspectPortrait : t.aspectWide;
             document.getElementById("btn-open-yt").textContent = t.openYt;
+            document.getElementById("local-notice").style.display = isLocalFile ? "flex" : "none";
+            document.getElementById("local-notice-text").textContent = t.localNotice;
+            document.getElementById("btn-local-yt").textContent = t.localBtn;
             document.getElementById("episode-hint").textContent = t.hint;
             document.getElementById("playlist-heading").textContent = t.playlistHeading;
             document.getElementById("playlist-count").textContent = t.countFmt(episodes.length);
@@ -193,6 +217,7 @@
             document.getElementById("ep-progress").textContent = t.progressFmt(currentIndex + 1, episodes.length);
             document.getElementById("current-ep-title").textContent = ep.title;
             document.getElementById("btn-open-yt").href = ep.url;
+            document.getElementById("btn-local-yt").href = ep.url;
 
             const iframe = document.getElementById("yt-iframe");
             const embedUrl = videoId
@@ -221,12 +246,7 @@
 
             renderPlaylist();
 
-            if (typeof gtag === "function") {
-                gtag("event", "view_episode", {
-                    event_category: "SakuraShorts",
-                    event_label: ep.ep
-                });
-            }
+            trackSakuraEvent("view_episode", ep.ep);
         }
 
         function renderPlaylist() {
@@ -250,7 +270,9 @@
 
             container.querySelectorAll(".playlist-item").forEach(btn => {
                 btn.addEventListener("click", () => {
-                    selectEpisode(Number(btn.dataset.index), true);
+                    const idx = Number(btn.dataset.index);
+                    if (episodes[idx]) trackSakuraEvent("select_from_list", episodes[idx].ep);
+                    selectEpisode(idx, true);
                 });
             });
 
@@ -259,15 +281,34 @@
         }
 
         document.getElementById("btn-prev").addEventListener("click", () => {
-            if (currentIndex > 0) selectEpisode(currentIndex - 1, true);
+            if (currentIndex > 0) {
+                trackSakuraEvent("click_prev", episodes[currentIndex - 1].ep);
+                selectEpisode(currentIndex - 1, true);
+            }
         });
 
         document.getElementById("btn-next").addEventListener("click", () => {
-            if (currentIndex < episodes.length - 1) selectEpisode(currentIndex + 1, true);
+            if (currentIndex < episodes.length - 1) {
+                trackSakuraEvent("click_next", episodes[currentIndex + 1].ep);
+                selectEpisode(currentIndex + 1, true);
+            }
+        });
+
+        document.getElementById("btn-open-yt").addEventListener("click", () => {
+            if (episodes[currentIndex]) trackSakuraEvent("open_youtube", episodes[currentIndex].ep);
+        });
+
+        document.getElementById("btn-local-yt").addEventListener("click", () => {
+            if (episodes[currentIndex]) trackSakuraEvent("open_youtube_local", episodes[currentIndex].ep);
+        });
+
+        document.getElementById("btn-play-3d").addEventListener("click", () => {
+            trackSakuraEvent("open_3d_game", "topbar");
         });
 
         document.getElementById("btn-sort").addEventListener("click", () => {
             newestFirst = !newestFirst;
+            trackSakuraEvent("sort_toggle", newestFirst ? "newest_first" : "oldest_first");
             updateStaticLabels();
             renderPlaylist();
         });
@@ -275,20 +316,24 @@
         document.getElementById("btn-aspect").addEventListener("click", () => {
             isWide = !isWide;
             document.getElementById("player-frame").classList.toggle("is-wide", isWide);
+            trackSakuraEvent("aspect_toggle", isWide ? "16:9" : "9:16");
             updateStaticLabels();
         });
 
         document.getElementById("btn-lang").addEventListener("click", () => {
             lang = lang === "zh" ? "en" : "zh";
             localStorage.setItem("lang", lang);
+            trackSakuraEvent("lang_toggle", lang);
             updateStaticLabels();
             selectEpisode(currentIndex, false);
         });
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "ArrowLeft" && currentIndex > 0) {
+                trackSakuraEvent("key_prev", episodes[currentIndex - 1].ep);
                 selectEpisode(currentIndex - 1, true);
             } else if (e.key === "ArrowRight" && currentIndex < episodes.length - 1) {
+                trackSakuraEvent("key_next", episodes[currentIndex + 1].ep);
                 selectEpisode(currentIndex + 1, true);
             }
         });

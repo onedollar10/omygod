@@ -223,6 +223,27 @@ body::before {
   color: #fff;
 }
 
+.local-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 174, 92, 0.45);
+  background: rgba(64, 34, 8, 0.55);
+}
+
+.local-notice-text {
+  flex: 1;
+  min-width: 220px;
+  font-size: 0.82rem;
+  color: #ffe2bd;
+  line-height: 1.45;
+}
+
 .player-stage {
   display: flex;
   justify-content: center;

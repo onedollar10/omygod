@@ -125,6 +125,12 @@ function renderFreeTools() {
 let shortsOutsideClickBound = false;
 
 function setupShortsPopovers(container) {
+    container.querySelectorAll(".shorts-hover-box").forEach(box => {
+        box.addEventListener("mouseenter", () => {
+            trackClick("sakura_theater_game_ShortsPopoverHover", "ShortsClick");
+        });
+    });
+
     container.querySelectorAll(".shorts-trigger").forEach(btn => {
         btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -137,6 +143,9 @@ function setupShortsPopovers(container) {
             });
             box.classList.toggle("is-open", willOpen);
             btn.setAttribute("aria-expanded", String(willOpen));
+            if (willOpen) {
+                trackClick("sakura_theater_game_ShortsPopoverToggle", "ShortsClick");
+            }
         });
     });
 
