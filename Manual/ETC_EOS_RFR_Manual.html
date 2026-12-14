@@ -108,7 +108,7 @@
         .header .subtitle {
             font-size: 1.25em;
             color: #94a3b8;
-            max-width: 800px;
+            max-width: 860px;
             margin: 0 auto 15px auto;
         }
 
@@ -139,6 +139,19 @@
             color: #38bdf8;
         }
 
+        .new-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            font-size: 0.72em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 6px;
+            letter-spacing: 0.5px;
+        }
+
         /* 內容佈局 */
         .content {
             padding: 50px 45px;
@@ -158,12 +171,16 @@
         .toc h2 {
             color: #0f172a;
             font-size: 1.5em;
-            margin-bottom: 20px;
+            margin: 0 0 20px 0;
             display: flex;
             align-items: center;
             gap: 10px;
             border-bottom: 2px solid #e2e8f0;
             padding-bottom: 10px;
+        }
+
+        .toc h2::after {
+            display: none;
         }
 
         .toc-grid {
@@ -174,10 +191,12 @@
 
         .toc ul {
             list-style: none;
+            margin: 0;
         }
 
         .toc li {
             padding: 6px 0;
+            margin: 0;
         }
 
         .toc a {
@@ -207,6 +226,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         h2::after {
@@ -287,8 +307,9 @@
 
         .feature-card h4 {
             color: #0f172a;
+            margin-top: 0;
             margin-bottom: 10px;
-            font-size: 1.2em;
+            font-size: 1.18em;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -537,7 +558,12 @@
             }
 
             .header {
-                padding: 35px 20px;
+                padding: 45px 20px 35px 20px;
+            }
+
+            .lang-toggle {
+                position: static;
+                margin-bottom: 15px;
             }
 
             .header h1 {
@@ -561,18 +587,11 @@
 
 <body>
     <div class="container">
-        <!-- 頁首標題與規格徽章 -->
+        <!-- 頁首標題 -->
         <header class="header">
             <a href="ETC_EOS_RFR_Manual_en.html" class="lang-toggle">English Version 🇬🇧</a>
             <h1>ETC EOS OSC RFR 專業燈光遙控控制器</h1>
-            <p class="subtitle">針對專業劇場、電視台、巡演活動打造的高效能 ETC Eos 控台雙向遙控軟體</p>
-            <div class="badge-container">
-                <span class="badge highlight">⚡ OSC UDP 8000 / 8001 雙向即時通訊</span>
-                <span class="badge">🎙️ Gemini AI 3.1 智慧語音調光</span>
-                <span class="badge">🎛️ 11 大類高精度自訂旋鈕</span>
-                <span class="badge">🎨 CIE 1931 色彩選取器</span>
-                <span class="badge">📱 跨平台: Windows / Android / iOS</span>
-            </div>
+            <p class="subtitle">針對專業劇場、電視台、巡演活動打造的高效能 ETC Eos 控台雙向無線遙控與切刀視覺化系統</p>
         </header>
 
         <div class="content">
@@ -581,132 +600,150 @@
                 <h2>📑 目錄導覽</h2>
                 <div class="toc-grid">
                     <ul>
-                        <li><a href="#intro">1. 軟體簡介與系統架構</a></li>
-                        <li><a href="#quickstart">2. 快速啟動與連線教學 (run.bat)</a></li>
-                        <li><a href="#osc-setup">3. ETC Eos 控台 OSC 網路設定</a></li>
+                        <li><a href="#intro">1. 軟體簡介與雙軌系統架構</a></li>
+                        <li><a href="#quickstart">2. 快速啟動與連線設定 (TCP 3032 免設控台 IP)</a></li>
+                        <li><a href="#osc-setup">3. ETC Eos 控台端 OSC 網路設定</a></li>
                         <li><a href="#remote-tab">4. REMOTE 分頁：72 鍵專業調光鍵盤</a></li>
                         <li><a href="#focus-tab">5. FOCUS 分頁：對焦綜合工作區</a></li>
-                        <li><a href="#encoders-tab">6. ENCODERS 分頁：8 組旋鈕滾輪</a></li>
+                        <li><a href="#encoders-tab">6. ENCODERS 分頁：8 組旋鈕與新版 Layout 1~10</a></li>
                         <li><a href="#encoder-settings">7. 🎛️ 滾輪參數與自訂義詳細設定</a></li>
+                        <li><a href="#openfade-tab">8. OPENFADE 分頁：三欄同屏多工工作台</a></li>
                     </ul>
                     <ul>
-                        <li><a href="#openfade-tab">8. OPENFADE 分頁：同屏多工工作台</a></li>
                         <li><a href="#cie-color-tab">9. CIE COLOR 分頁：CIE 1931 色彩工作室</a></li>
-                        <li><a href="#effects-tab">10. EFFECTS 分頁：特效推桿與矩陣</a></li>
-                        <li><a href="#direct-selects-tab">11. DIRECT SELECTS 分頁：直選矩陣</a></li>
-                        <li><a href="#playback-tab">12. PLAYBACK 分頁：10 軌推桿與播放</a></li>
-                        <li><a href="#voice-gemini">13. 🎙️ 語音辨識與 Gemini AI 調光</a></li>
-                        <li><a href="#syntax-ref">14. 常用語法與語音指令對照表</a></li>
-                        <li><a href="#troubleshoot">15. 常見問題與故障排除 (FAQ)</a></li>
+                        <li><a href="#effects-tab">10. EFFECTS 分頁：特效絕對推桿與矩陣</a></li>
+                        <li><a href="#direct-selects-tab">11. DIRECT SELECTS 分頁：40 格直選矩陣與分流</a></li>
+                        <li><a href="#playback-tab">12. PLAYBACK 分頁：10 軌 1:1 推桿與快速換頁</a></li>
+                        <li><a href="#shutter-tab">13. 🔪 SHUTTER 分頁：獨立自適應切刀監視器</a></li>
+                        <li><a href="#voice-gemini">14. 🎙️ 語音辨識與 Gemini Live AI 智慧調光</a></li>
+                        <li><a href="#syntax-ref">15. 常用語法與語音指令對照表</a></li>
+                        <li><a href="#troubleshoot">16. 常見問題與故障排除 (FAQ)</a></li>
                     </ul>
                 </div>
             </div>
 
             <!-- 1. 軟體簡介與系統架構 -->
             <section id="intro">
-                <h2>1. 軟體簡介與系統架構</h2>
-                <p><strong>ETC EOS OSC RFR Controller</strong> 是一款專為 ETC Eos 系列燈光控台（包括 Apex、Gio、Ion Xe、Element 2 以及 ETCnomad）打造的專業全功能無線遙控軟體。軟體完全模擬實體 RFR 遙控器與進階工作台功能，提供零延遲雙向 OSC 通訊、即時狀態回傳、多功能滾輪控制、推桿矩陣、CIE 1931 色域圖、以及最先進的 <strong>Gemini 3.1 Live 智慧語意大腦</strong>。</p>
+                <h2>1. 軟體簡介與雙軌系統架構</h2>
+                <p><strong>ETC EOS OSC RFR Controller</strong> 是一款專為 ETC Eos 全系列燈光控台（包括 Apex、Gio、Ion Xe、Element 2 以及 ETCnomad）打造的旗艦級無線遙控與現場調燈工作站。新版全面升級 <strong>TCP 3032 官方 RFR 長連線雙向同步架構</strong>（免在控台端填寫手機或電腦 IP，連線即自動訂閱所有狀態回傳），並新增<strong>獨立自適應 Shutter 切刀監視器</strong>、<strong>40 格智慧分流 Direct Selects</strong>、<strong>10 軌 1:1 控台同步推桿換頁系統</strong>與 <strong>Gemini Live WebSocket 智慧語意大腦</strong>。</p>
 
                 <div class="screenshot">
                     <img src="images/01_remote_main.png" alt="REMOTE 主介面全覽">
-                    <div class="screenshot-caption">圖 1：ETC EOS OSC RFR 主介面（REMOTE 72 鍵數字鍵盤與狀態列）</div>
+                    <div class="screenshot-caption">圖 1：ETC EOS OSC RFR 最新主介面（頂部 TCP 3032 雙向同步橫幅、9 大工作分頁、即時狀態列與 72 鍵標準鍵盤）</div>
                 </div>
 
-                <h3>主要核心特色</h3>
+                <h3>九大核心功能亮點</h3>
                 <div class="feature-grid">
                     <div class="feature-card">
-                        <h4>⌨️ 72 鍵專業數字鍵盤</h4>
-                        <p>完整對應 ETC Eos 官方鍵位，支援 Live、Blind、Sneak、Rem Dim、Palettes、Update 等所有語法。</p>
+                        <h4>🟢 TCP 3032 免設控台 IP</h4>
+                        <p>優先採用官方 TCP 3032 長連線（自動相容 OSC 1.0 Packet Length 與 OSC 1.1 SLIP），只需輸入控台 IP 即可雙向同步，斷線自動無縫切換 UDP 8000/8001 備援。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎛️ 8 組高精度自訂旋鈕</h4>
-                        <p>提供 Position、CMY、RGB、Optics、Shutter、Augment3d 3D 空間等 11 大類、超過 60 種參數自訂與微調。</p>
+                        <h4>🔪 自適應 Shutter 切刀監視器</h4>
+                        <p>即時渲染 2D 幾何光斑與 ABCD 四刀遮光投影，支援隨 Pan/Tilt 視角自適應旋轉、基準群組跟隨管理、四分圓盤拖曳映射與電腦版專案一鍵同步。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎨 CIE 1931 色彩選取器</h4>
-                        <p>直覺式色域圖選色、P1/P2 雙點色彩漸變混色、3200K/5600K 常用色溫色卡一鍵切換發送。</p>
+                        <h4>⌨️ 72 鍵防卡鍵專業鍵盤</h4>
+                        <p>1:1 完整對應 ETC Eos 實體鍵位，採用 40ms 精準脈衝釋放機制防止卡鍵與命令列誤清，並動態顯示 LIVE / BLIND / PATCH 模式與 Master Cue。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎚️ 10 軌推桿與 Effect 矩陣</h4>
-                        <p>支援 Submaster、Cue List、Grandmaster 分控，搭配 Size/Rate/Trail/Grouping 絕對值特效推桿。</p>
+                        <h4>🎛️ 8 組旋鈕與 Layout 1~10</h4>
+                        <p>重構 10 組實戰導向預設佈局，涵蓋 11 大類超過 60 種燈具屬性，支援離散選取輪 6 倍加速與不支援參數防誤觸整燈 Home 保護。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎙️ Gemini AI 智慧語音</h4>
-                        <p>支援自然語言對話調光（如「1到5號全亮」、「側光調成暖黃色」），免電腦端本機或雲端極速解析。</p>
+                        <h4>🔲 40 格智慧直選矩陣</h4>
+                        <p>2 大 Bank × 20 格（共 40 格）大型觸控磁貼，支援 14 種類別、P1~P50（#1~1000）一鍵跳頁，並智慧分流「保留選燈套用調色盤」與「清空命令列觸發」。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>📱 跨平台多裝置支援</h4>
-                        <p>Windows PC、Android 專屬 APK 原生應用、iOS Safari PWA 全螢幕模式，一鍵即可同步連線。</p>
+                        <h4>🎚️ 10 軌 1:1 控台同步推桿</h4>
+                        <p>10 軌垂直推桿與控台實體 Fader Wing 1:1 即時雙向連動（同步顯示推桿名稱與電平），配備 Stop / Fire 雙鍵與右側 P1~P10 快速換頁欄。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎨 OpenFade &amp; CIE 1931 混色</h4>
+                        <p>三欄同屏整合推桿、安全確認式 FAN 排扇（Center / Reverse / Mirror + OK 單次精準發送）、CIE 1931 P1/P2 雙點漸變與 5 通道 Effect 矩陣。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎙️ Gemini Live AI 語意調光</h4>
+                        <p>結合本地 1ms 離線規則引擎與 Gemini Live WebSocket 多工具語意管線，支援自然口語控制亮度、位置、色紙 Gel、Gobo、切刀與燈具狀態查詢。</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📱 跨平台原生體驗</h4>
+                        <p>支援 Windows Python 橋接伺服器、Android 原生雙軌 OSC APK（免電腦獨立連線控台）以及 iOS Safari PWA 全螢幕橫向運作。</p>
                     </div>
                 </div>
             </section>
 
             <!-- 2. 快速啟動與連線教學 -->
             <section id="quickstart">
-                <h2>2. 快速啟動與連線教學</h2>
-                <p>軟體採用輕量化 Python 背景服務與極速前端架構，可透過目錄中的 <code>run.bat</code> 一鍵啟動：</p>
+                <h2>2. 快速啟動與連線設定 (TCP 3032 免設控台 IP)</h2>
+                <p>本系統支援<strong>手機 Android APK 免電腦直連控台</strong>，亦可於 Windows / macOS 透過輕量化 Python 橋接伺服器（<code>server.py</code> / <code>run.bat</code>）為平板、筆電與 iOS 裝置提供高速 SSE 即時串流服務：</p>
 
                 <div class="step-box">
-                    <h4>🚀 Windows 本機啟動步驟</h4>
+                    <h4>🚀 快速啟動與連線步驟</h4>
                     <ol>
-                        <li>點擊執行根目錄的 <code>run.bat</code> 批次檔。</li>
-                        <li>系統將自動啟動 Python OSC 橋接伺服器（預設監聽連接埠 <code>8080</code>）。</li>
-                        <li>使用 Chrome、Edge 或平板瀏覽器開啟 <code>http://localhost:8080</code> 或區域網路 IP（例如 <code>http://192.168.1.100:8080</code>）。</li>
-                        <li>點擊右上角齒輪圖示 ⚙ 進入設定視窗，輸入控台 IP 並儲存即可完成連線。</li>
+                        <li><strong>Android 原生版</strong>：安裝 <code>ETC_EOS_RFR.apk</code> 後直接開啟 App；<strong>Windows / 網頁版</strong>：雙擊執行根目錄的 <code>run.bat</code>（預設啟動 HTTP/SSE 連接埠 <code>8080</code>），並以瀏覽器開啟 <code>http://localhost:8080</code> 或區網網址。</li>
+                        <li>點擊右上角齒輪圖示 <strong>⚙ (連線設定)</strong> 開啟設定視窗。</li>
+                        <li>在 <strong>控台 IP 地址 (Console IP)</strong> 輸入 ETC 控台或 ETCnomad 的 IP 位址（例如 <code>192.168.31.49</code>）。</li>
+                        <li>點擊 <strong>儲存並連線</strong>！系統將自動連線控台 <strong>TCP 3032</strong> 並完成雙向狀態訂閱，頂部橫幅亮起綠燈：<span style="color:#10b981; font-weight:bold;">🟢 TCP 3032 雙向同步 [IP] (User 1) 免設控台IP</span>。</li>
                     </ol>
                 </div>
 
                 <div class="screenshot">
                     <img src="images/09_settings_modal.png" alt="ETC EOS OSC 連線與系統設定視窗">
-                    <div class="screenshot-caption">圖 2：ETC EOS OSC 連線與系統設定視窗（Settings Modal）</div>
+                    <div class="screenshot-caption">圖 2：新版連線與系統設定視窗（支援 TCP 3032 自動雙向同步、UDP 備援連接埠、User 隔離與 Gemini Live 設定）</div>
                 </div>
 
                 <h3>設定視窗各項參數說明</h3>
                 <table>
                     <tr>
-                        <th style="width: 25%;">設定項目</th>
+                        <th style="width: 26%;">設定項目</th>
                         <th style="width: 20%;">預設值</th>
-                        <th style="width: 55%;">功能與詳細說明</th>
+                        <th style="width: 54%;">功能與詳細說明</th>
                     </tr>
                     <tr>
                         <td><strong>控台 IP 地址 (Console IP)</strong></td>
                         <td><code>192.168.31.49</code></td>
-                        <td>ETC 控台或 ETCnomad 電腦在區域網路中的 IP 位址（例如 <code>192.168.1.101</code>）。</td>
+                        <td>ETC 控台或 ETCnomad 電腦之區網 IP。<strong>輸入後自動建立 TCP 3032 長連線並訂閱控台回傳，完全免在控台端填寫手機 IP！</strong></td>
                     </tr>
                     <tr>
-                        <td><strong>OSC 發送 Port (Send)</strong></td>
+                        <td><strong>UDP 備援發送 Port</strong></td>
                         <td><code>8000</code></td>
-                        <td>傳送指令至 ETC 控台的 UDP 接收連接埠（預設 8000）。</td>
+                        <td>當 TCP 3032 未開啟或中斷時，自動回退使用的 UDP OSC 發送連接埠（避免雙發重複觸發）。</td>
                     </tr>
                     <tr>
-                        <td><strong>OSC 接收 Port (Listen)</strong></td>
+                        <td><strong>UDP 備援接收 Port</strong></td>
                         <td><code>8001</code></td>
-                        <td>接收來自 ETC 控台狀態回傳（Live 狀態、Cue 編號等）的 UDP 連接埠。</td>
+                        <td>UDP 備援模式下，接收控台狀態回傳的共享 Socket 監聽連接埠。</td>
                     </tr>
                     <tr>
                         <td><strong>User 號碼 (User Number)</strong></td>
-                        <td><code>User 1</code></td>
-                        <td>指定目前遙控器在 Eos 系統中的 User ID（1~99）。不同 User 可獨立選燈互不干擾。</td>
+                        <td><code>User 1 (預設主控)</code></td>
+                        <td>支援 <code>User 1 ~ 6</code> 及 <code>User 0 (Auto / 背景)</code>。具備嚴格 User 訊息過濾隔離，多位燈光師同時選燈互不干擾。</td>
                     </tr>
                     <tr>
                         <td><strong>語音辨識語言 (Voice Lang)</strong></td>
                         <td><code>zh-TW (繁體中文)</code></td>
-                        <td>設定語音辨識模型語系（支援繁體中文、普通話、English US）。</td>
+                        <td>設定語音輸入識別語系（支援繁體中文、普通話 <code>zh-CN</code>、美式英文 <code>en-US</code>）。</td>
                     </tr>
                     <tr>
                         <td><strong>Gemini API Key</strong></td>
-                        <td>已內建</td>
-                        <td>Google AI Studio 金鑰，驅動 Gemini 3.1 Live 即時自然語言語意解析。</td>
+                        <td>自行填入 / 已配置</td>
+                        <td>Google AI Studio API 金鑰（<code>AIzaSy...</code>），驅動免電腦獨立運作的智慧語意調光引擎。</td>
                     </tr>
                     <tr>
-                        <td><strong>震動與按鍵音效</strong></td>
-                        <td><code>啟用 (Checked)</code></td>
-                        <td>按鍵觸發時提供觸覺與聲學回饋，模擬實體按鍵敲擊手感。</td>
+                        <td><strong>AI 語意模型</strong></td>
+                        <td><code>gemini-3.8-live</code></td>
+                        <td>指定 Gemini Live WebSocket 即時雙向語意模型名稱（系統另內建 <code>gemini-2.5-flash</code> REST 自動保底）。</td>
                     </tr>
                     <tr>
-                        <td><strong>指令即時測試 (Simulation)</strong></td>
+                        <td><strong>回饋與 AI 開關</strong></td>
+                        <td><code>全部勾選</code></td>
+                        <td>可獨立開關「啟用 Gemini 智慧語意調光」、「震動回饋 (Haptic)」與「按鍵音效 (Audio)」。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>語意指令即時測試</strong></td>
                         <td>-</td>
-                        <td>可直接在輸入框輸入中文測試語音解析與 OSC 指令生成效果。</td>
+                        <td>免開麥克風，直接輸入中文或英文句子（如 <code>1到5號 80</code>）並點擊「測試執行」，立即驗證解析與控台反應。</td>
                     </tr>
                 </table>
             </section>
@@ -714,74 +751,70 @@
             <!-- 3. ETC Eos 控台 OSC 網路設定 -->
             <section id="osc-setup">
                 <h2>3. ETC Eos 控台端 OSC 網路設定</h2>
-                <p>為了讓 ETC 控台能與本控制器正常雙向溝通，請在 ETC 控台（或 ETCnomad）中完成以下設定：</p>
+                <p>由於新版已原生支援官方 RFR 使用的 <strong>TCP 3032 雙向訂閱協定</strong>，控台端設定變得極度簡單，再也不必每次手機換 IP 就去控台改設定！</p>
 
                 <div class="step-box">
-                    <h4>🛠️ ETC Eos 控台端設定流程</h4>
+                    <h4>🛠️ 推薦設定：TCP 3032 零配置雙向連線（免填手機 IP）</h4>
                     <ol>
-                        <li>在 Eos 主畫面按下 <span class="kbd-key">Browser</span> 或按 <span class="kbd-key">Displays</span> → 點選 <strong>Setup</strong>。</li>
-                        <li>進入 <strong>System Settings</strong> → 選擇 <strong>Show Control</strong>。</li>
-                        <li>在 <strong>OSC</strong> 標籤頁進行以下配置：
-                            <ul style="margin-top: 8px;">
-                                <li><strong>OSC RX (Receive)</strong>：設為 <code>Enabled (開啟)</code>。</li>
-                                <li><strong>OSC TX (Transmit)</strong>：設為 <code>Enabled (開啟)</code>。</li>
-                                <li><strong>OSC UDP RX Port</strong>：設為 <code>8000</code>（對應軟體端的 Send Port）。</li>
-                                <li><strong>OSC UDP TX Port</strong>：設為 <code>8001</code>（對應軟體端的 Listen Port）。</li>
-                                <li><strong>OSC UDP TX IP Address</strong>：設為執行此軟體之電腦/手機/平板的 IP 位址，或設為廣播位址（如 <code>255.255.255.255</code>）。</li>
-                                <li><strong>String RX / TX</strong>：設為 <code>Enabled</code>。</li>
-                            </ul>
-                        </li>
-                        <li>回到 Live 畫面，此時軟體頂部連線狀態將顯示綠色 <span style="color:#00ff88; font-weight:bold;">Connected to Eos at [IP]:8000</span>。</li>
+                        <li>在 Eos 主畫面開啟 <strong>Browser</strong> 或按下 <span class="kbd-key">Displays</span> → 進入 <strong>Setup</strong>。</li>
+                        <li>點選 <strong>System Settings</strong> → 選擇 <strong>Show Control</strong> → 切換至 <strong>OSC</strong> 標籤頁。</li>
+                        <li>將 <strong>OSC RX (Receive)</strong> 與 <strong>OSC TX (Transmit)</strong> 設為 <code>Enabled (開啟)</code>（並確認控台網路設定允許 Third Party OSC / WiFi Remote TCP 3032 連線）。</li>
+                        <li><strong>無需填寫 OSC UDP TX IP Address！</strong>直接在本軟體輸入控台 IP，系統即會透過 TCP 3032 自動發送 <code>/eos/subscribe</code>、<code>/eos/user/&lt;n&gt;/subscribe</code> 與 <code>/eos/fader/1/config/1/10</code>，並自動識別 OSC 1.0 (Packet Length) 或 OSC 1.1 (SLIP) 封包格式。</li>
                     </ol>
                 </div>
 
+                <div class="info-box">
+                    <h4>🔄 傳統 UDP 8000 / 8001 備援模式設定（選用）</h4>
+                    <p>若您的網路環境封鎖 TCP 3032 而希望改走傳統 UDP 模式，只需在 Eos 的 Show Control &gt; OSC 中設定：<code>OSC UDP RX Port = 8000</code>、<code>OSC UDP TX Port = 8001</code>，並將 <code>OSC UDP TX IP Address</code> 設為執行本軟體之裝置 IP（或區網廣播位址）。當 TCP 未連線時，軟體會自動無縫切換至 UDP 模式。</p>
+                </div>
+
                 <div class="warning-box">
-                    <h4>⚠️ 防火牆與網路注意事項</h4>
-                    <p>請確保執行本軟體的裝置與 ETC 控台處於同一個 Wi-Fi 或區域網路網段（Subnet）。Windows 電腦請確認 Windows 防火牆允許 Python 與 UDP 8000 / 8001 通訊，避免封包遭阻擋。</p>
+                    <h4>⚠️ 防火牆與路由器注意事項</h4>
+                    <p>請確保手機/電腦與 ETC 控台連接於同一個區域網路網段（Subnet），且 Wi-Fi 路由器未開啟「AP 隔離 (Client / AP Isolation)」。若於 Windows 執行 <code>run.bat</code>，首次啟動請允許 Python 通過 Windows 防火牆（TCP 8080/3032 與 UDP 8000/8001）。</p>
                 </div>
             </section>
 
             <!-- 4. REMOTE 分頁 -->
             <section id="remote-tab">
                 <h2>4. REMOTE 分頁：72 鍵專業調光鍵盤</h2>
-                <p><strong>REMOTE 分頁</strong> 是最核心的主控工作台，具備完整 72 顆標準 EOS 佈局按鍵與即時 Master Cue 播放器，提供與官方硬體一模一樣的操作體驗。</p>
+                <p><strong>REMOTE 分頁</strong> 是最核心的編程主控台，完整還原 ETC Eos 標準 72 顆實體語法按鍵、左下角大尺寸語音觸發鍵與 Master Playback 主播放器。所有按鍵皆採用 <strong>40ms 精準脈衝發送（按下 1.0 ➔ 40ms ➔ 釋放 0.0）</strong>，徹底杜絕無線網路掉包造成的控台卡鍵或命令列被意外清空。</p>
 
                 <div class="screenshot">
                     <img src="images/01_remote_main.png" alt="REMOTE 分頁完整介面">
-                    <div class="screenshot-caption">圖 3：REMOTE 分頁（頂部即時指令狀態列 + 72 鍵鍵盤 + Master Playback）</div>
+                    <div class="screenshot-caption">圖 3：REMOTE 分頁（動態模式命令列 + 72 鍵專業調光鍵盤 + Master Playback 即時 Cue 狀態）</div>
                 </div>
 
                 <h3>頂部即時狀態列 (Live Display Panel)</h3>
                 <table>
                     <tr>
-                        <th>顯示欄位</th>
-                        <th>圖示 / 標籤</th>
-                        <th>功能說明</th>
+                        <th style="width: 22%;">顯示欄位</th>
+                        <th style="width: 28%;">顯示範例</th>
+                        <th style="width: 50%;">功能說明</th>
                     </tr>
                     <tr>
-                        <td><strong>LIVE 命令行</strong></td>
-                        <td><code>LIVE: [指令] _</code></td>
-                        <td>即時顯示目前輸入中的語法字串（如 <code>Chan 1 Thru 10 At Full Enter</code>）。</td>
+                        <td><strong>動態模式命令列</strong></td>
+                        <td><code>LIVE: Chan 101 Thru 104 At Full #</code></td>
+                        <td>自動依控台狀態切換顯示 <code>LIVE:</code>、<code>BLIND:</code>、<code>PATCH:</code> 或 <code>SETUP:</code>，並自動剝除冗餘 Cue 前綴，清晰呈現當前輸入語法（<code>#</code> 代表已終結落地）。</td>
                     </tr>
                     <tr>
                         <td><strong>Chan (頻道)</strong></td>
-                        <td><code>Chan: 1</code></td>
-                        <td>當前選取的目標燈具 Channel 編號。</td>
+                        <td><code>Chan: 101</code></td>
+                        <td>當前選取的主控目標燈具 Channel 編號。</td>
                     </tr>
                     <tr>
                         <td><strong>Level (亮度)</strong></td>
-                        <td><code>Level: 100%</code></td>
-                        <td>當前選取燈具的實際輸出亮度百分比。</td>
+                        <td><code>Level: % 100</code></td>
+                        <td>當前選取燈具的即時輸出亮度百分比。</td>
                     </tr>
                     <tr>
-                        <td><strong>Patch (迴路)</strong></td>
-                        <td><code>Patch: 1/1</code></td>
-                        <td>顯示該燈具對應之 DMX 輸出 Universe / Address。</td>
+                        <td><strong>Patch (迴路與型號)</strong></td>
+                        <td><code>Patch: 2/1 (SolaFrame)</code></td>
+                        <td>即時同步顯示該通道對應之 DMX Universe/Address 與燈具型號名稱。</td>
                     </tr>
                     <tr>
                         <td><strong>Info (系統狀態)</strong></td>
-                        <td><code>Info: Ready</code></td>
-                        <td>顯示控台回傳訊息、模式狀態或巨集執行提示。</td>
+                        <td><code>Info: TCP 3032 Ready</code></td>
+                        <td>顯示目前連線協定狀態、推桿換頁提示、滾輪指派訊息或語音解析回饋。</td>
                     </tr>
                 </table>
 
@@ -789,19 +822,19 @@
                 <div class="feature-grid">
                     <div class="feature-card">
                         <h4>🟦 語法與模式鍵</h4>
-                        <p><span class="kbd-key green">LIVE</span> <span class="kbd-key">SNEAK</span> <span class="kbd-key">REM DIM</span> <span class="kbd-key">HOME</span> <span class="kbd-key">HIGHLIGHT</span> <span class="kbd-key">FAN</span> 等舞台調燈關鍵指令。</p>
+                        <p><span class="kbd-key green">LIVE</span> <span class="kbd-key">SNEAK</span> <span class="kbd-key">REM DIM</span> <span class="kbd-key">HOME</span> <span class="kbd-key">HIGHLIGHT</span> <span class="kbd-key">FAN</span> <span class="kbd-key">CAPTURE</span> <span class="kbd-key">PARK</span> 等現場調燈必備指令。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🟨 Palette 調色盤鍵</h4>
-                        <p><span class="kbd-key">INT PALETTE</span> <span class="kbd-key">FOCUS PALETTE</span> <span class="kbd-key">COLOR PALETTE</span> <span class="kbd-key">BEAM PALETTE</span> <span class="kbd-key">PRESET</span>。</p>
+                        <h4>🟨 Palette 調色盤與預設</h4>
+                        <p><span class="kbd-key">INT PALETTE</span> <span class="kbd-key">FOCUS PALETTE</span> <span class="kbd-key">COLOR PALETTE</span> <span class="kbd-key">BEAM PALETTE</span> <span class="kbd-key">PRESET</span>，搭配 <span class="kbd-key">RECORD</span> / <span class="kbd-key">UPDATE</span> 快速存盤。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🔢 數字與範圍鍵</h4>
-                        <p><span class="kbd-key">0</span> ~ <span class="kbd-key">9</span>、<span class="kbd-key">THRU</span>、<span class="kbd-key">+</span>、<span class="kbd-key">-</span>、<span class="kbd-key">/</span>、<span class="kbd-key">.</span>、<span class="kbd-key">AT</span>、<span class="kbd-key">FULL</span>、<span class="kbd-key">OUT</span>、<span class="kbd-key">+%</span>、<span class="kbd-key">-%</span>。</p>
+                        <h4>🔢 數字與範圍選擇鍵</h4>
+                        <p><span class="kbd-key">0</span> ~ <span class="kbd-key">9</span>、<span class="kbd-key">THRU</span>、<span class="kbd-key">+</span>、<span class="kbd-key">-</span>、<span class="kbd-key">/</span>、<span class="kbd-key">.</span>、<span class="kbd-key">AT</span>、<span class="kbd-key">FULL</span>、<span class="kbd-key">OUT</span>、<span class="kbd-key">+%</span>、<span class="kbd-key">-%</span>、<span class="kbd-key">SELECT LAST / MANUAL / ACTIVE</span>。</p>
                     </div>
                     <div class="feature-card">
-                        <h4>▶️ Playback 主控與執行</h4>
-                        <p><span class="kbd-key green">GO (綠三角)</span> 推進 Cue、<span class="kbd-key red">STOP / BACK (紅方塊)</span> 停止/倒退，並即時顯示 Active Cue 與 Pending Cue。</p>
+                        <h4>▶️ Master Playback 主控</h4>
+                        <p>即時顯示 <code>List : Master</code> 目前執行中的 Active Cue 與待命 Pending Cue，下方配置大型 <span class="kbd-key red">STOP / BACK (紅方塊)</span> 與 <span class="kbd-key green">GO (綠三角)</span> 執行鍵。</p>
                     </div>
                 </div>
             </section>
@@ -809,112 +842,112 @@
             <!-- 5. FOCUS 分頁 -->
             <section id="focus-tab">
                 <h2>5. FOCUS 分頁：對焦綜合工作區</h2>
-                <p><strong>FOCUS 對焦分頁</strong> 專為燈光技術員現場對焦與微調設計，將<strong>常用四組滾輪</strong>、<strong>8 格迷你 Direct Selects 群組按鈕</strong> 與 <strong>調光語法鍵盤</strong> 完美整合在同一個畫面中，無需頻繁切換分頁。</p>
+                <p><strong>FOCUS 對焦分頁</strong> 專為舞台現場對焦（Focus Session）量身打造，將<strong>最常用的四組滾輪（Int / Pan / Zoom / Tilt）</strong>、<strong>8 格迷你 Direct Selects</strong> 與 <strong>精簡調光鍵盤</strong> 完美濃縮於單一畫面中，無需頻繁切換分頁。</p>
 
                 <div class="screenshot">
                     <img src="images/02_focus_tab.png" alt="FOCUS 分頁介面">
-                    <div class="screenshot-caption">圖 4：FOCUS 對焦綜合工作區（左側 Int/Pan 滾輪 + 中央 Mini Direct Selects & 鍵盤 + 右側 Zoom/Tilt 滾輪）</div>
+                    <div class="screenshot-caption">圖 4：FOCUS 對焦綜合工作區（左欄 Int/Pan 滾輪 + 中央 Mini Direct Selects 與含 SNEAK 鍵的對焦鍵盤 + 右欄 Zoom/Tilt 滾輪）</div>
                 </div>
 
                 <h3>區域佈局說明</h3>
                 <table>
                     <tr>
                         <th style="width: 25%;">區域名稱</th>
-                        <th style="width: 25%;">畫面位置</th>
-                        <th style="width: 50%;">控制功能與操作方式</th>
+                        <th style="width: 23%;">畫面位置</th>
+                        <th style="width: 52%;">控制功能與操作亮點</th>
                     </tr>
                     <tr>
                         <td><strong>左側滾輪控制欄</strong></td>
                         <td>左側垂直欄</td>
-                        <td>上方為 <strong>Intensity 亮度滾輪</strong>，下方為 <strong>Pan 水平旋轉滾輪</strong>，中間配有 <code>LAST</code> 與 <code>SELECT MANUAL</code> 快捷鍵。</td>
+                        <td>上方為 <strong>Int (亮度滾輪)</strong>，下方為 <strong>Pan (水平旋轉滾輪)</strong>；兩輪之間整合 <code>LAST</code> 與 <code>SELECT MANUAL</code> 快捷選燈鍵。</td>
                     </tr>
                     <tr>
                         <td><strong>Mini Direct Selects</strong></td>
-                        <td>中央上方 (4x2 格)</td>
-                        <td>提供 8 組即時 Group 快速選燈鍵，支援 <code>SELECT</code> 切換類別與 <code>▲ / ▼</code> 翻頁。</td>
+                        <td>中央上方 (4×2 格)</td>
+                        <td>提供 8 格快速直選按鈕（預設 <code>Group 1 ~ 8</code>），右側附有 <code>SELECT</code> 類別切換與 <code>▲ / ▼</code> 上下翻頁鍵。</td>
                     </tr>
                     <tr>
-                        <td><strong>中央調光數字鍵盤</strong></td>
-                        <td>中央下方 (7x5 鍵)</td>
-                        <td>包含數字 0~9、Cue、Record、Thru、Sub、Group、Full、Level、Delay、Time、Clear、At、Enter 等核心對焦語法鍵。</td>
+                        <td><strong>中央對焦語法鍵盤</strong></td>
+                        <td>中央下方 (7×5 鍵)</td>
+                        <td>整合 0~9、Cue、Record、Record Only、Update、Focus/Beam Palette、Rem Dim、Out、Full、Level、At、Enter，<strong>並於右上角配置高頻使用的 <code>SNEAK</code> 鍵</strong>（取代舊版少用的 MARK），對焦完畢可一鍵平滑釋放手動值！</td>
                     </tr>
                     <tr>
                         <td><strong>右側滾輪控制欄</strong></td>
                         <td>右側垂直欄</td>
-                        <td>上方為 <strong>Zoom 光束縮放滾輪</strong>，下方為 <strong>Tilt 垂直俯仰滾輪</strong>，中間配有 <code>SELECT LAST</code> 與 <code>NEXT</code> 換燈鍵。</td>
+                        <td>上方為 <strong>Zoom (光束縮放滾輪)</strong>，下方為 <strong>Tilt (垂直俯仰滾輪)</strong>；中間配有 <code>SELECT LAST</code> 與 <code>NEXT</code> 換燈鍵，單手即可逐燈完成對焦。</td>
                     </tr>
                 </table>
             </section>
 
             <!-- 6. ENCODERS 分頁 -->
             <section id="encoders-tab">
-                <h2>6. ENCODERS 分頁：8 組旋鈕滾輪</h2>
-                <p><strong>ENCODERS 分頁</strong> 提供 8 組全尺寸高精度虛擬旋鈕，支援<strong>圓周拖曳</strong>、<strong>垂直滑動</strong>、<strong>滑鼠滾輪滾動</strong>等多點觸控操作方式，並具備 <strong>Layout 1~10</strong> 快速預設切換功能。</p>
+                <h2>6. ENCODERS 分頁：8 組旋鈕與新版 Layout 1~10</h2>
+                <p><strong>ENCODERS 分頁</strong> 提供 8 組全尺寸高精度虛擬旋鈕，支援<strong>圓周觸控拖曳</strong>與<strong>垂直滑動微調</strong>。新版全面重構了中央 <strong>LAYOUT 1 ~ 10</strong> 十大實戰預設佈局，並加入<strong>智慧參數別名對齊</strong>與<strong>動態參數安全防護</strong>（若當前燈具不支援該滾輪參數，點擊 Home/Min/Max 將自動攔截，避免控台誤將整盞燈全部歸位）。</p>
 
                 <div class="screenshot">
                     <img src="images/03_encoders_tab.png" alt="ENCODERS 8 組旋鈕滾輪分頁">
-                    <div class="screenshot-caption">圖 5：ENCODERS 8 組旋鈕滾輪分頁（左側 4 顆 + 中央 Layout 1~10 + 右側 4 顆 + 頂部快捷數字列）</div>
+                    <div class="screenshot-caption">圖 5：ENCODERS 分頁（頂部 LAST/NEXT/0~9 快捷列 + 左右共 8 組高精度旋鈕 + 中央新版 Layout 1~10 快速切換器）</div>
                 </div>
 
-                <h3>頂部快速工具列</h3>
-                <p>分頁頂部整合了 <code>LAST</code>、<code>NEXT</code>、<code>1 ~ 0</code> 數字鍵、<code>ENTER</code>、<code>CLR</code>，讓您在旋轉滾輪調整參數時，能直接按下 Next / Last 切換下一盞燈或輸入頻道號碼，無需跳回 Remote 頁面。</p>
+                <h3>頂部快速選燈數字列</h3>
+                <p>分頁頂部直接整合 <code>LAST</code>、<code>NEXT</code>、<code>1 ~ 0</code> 數字鍵、<code>ENTER</code> 與 <code>CLR</code>，讓您在調整 Gobo、切刀或混色旋鈕時，能直接在同畫面切換上一盞 / 下一盞燈或輸入頻道號碼。</p>
 
-                <h3>10 組內建 Layout 預設清單</h3>
+                <h3>全新重構 10 組內建 Layout 預設配置表</h3>
                 <table>
                     <tr>
-                        <th>Layout 編號</th>
-                        <th>預設主題名稱</th>
-                        <th>8 組 Encoder 預設指派參數</th>
+                        <th style="width: 14%;">Layout</th>
+                        <th style="width: 30%;">預設主題名稱</th>
+                        <th style="width: 56%;">8 組旋鈕預設指派參數 (左 1~4 / 右 5~8)</th>
                     </tr>
                     <tr>
                         <td><strong>Layout 1</strong></td>
-                        <td>Position & Basic Beam</td>
-                        <td>Pan, Tilt, Zoom, Edge, Cyan, Magenta, Yellow, Iris</td>
+                        <td>Position, Intensity &amp; Strobe</td>
+                        <td><code>Pan</code>, <code>Tilt</code>, <code>X Focus</code>, <code>Y Focus</code>, <code>Z Focus</code>, <code>Pos Speed</code>, <code>Intensity</code>, <code>Strobe</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 2</strong></td>
-                        <td>RGB & Multi-Color</td>
-                        <td>Red, Green, Blue, White, Amber, Lime, CCT (色溫), Tint</td>
+                        <td>Color CMY, CTO/CTB &amp; HS</td>
+                        <td><code>Cyan</code>, <code>Magenta</code>, <code>Yellow</code>, <code>CTO</code>, <code>CTB</code>, <code>Color Sel</code>, <code>Hue</code>, <code>Saturation</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 3</strong></td>
-                        <td>CMY & Hue/Sat</td>
-                        <td>Cyan, Magenta, Yellow, Hue, Sat, Color Select, Color Temp, Crossfade</td>
+                        <td>Additive Color (RGBW+)</td>
+                        <td><code>Red</code>, <code>Green</code>, <code>Blue</code>, <code>White</code>, <code>Amber</code>, <code>Lime</code>, <code>Indigo</code>, <code>UV</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 4</strong></td>
-                        <td>Gobo & Beam Effects</td>
-                        <td>Gobo 1, Gobo 1 Rot, Gobo 2, Gobo 2 Rot, Prism/FX, FX Speed, Anim Sel, Anim Rot</td>
+                        <td>Gobo 1/2 &amp; Prism FX 1/2</td>
+                        <td><code>Gobo 1 Sel</code>, <code>Gobo 1 Rot</code>, <code>Gobo 2 Sel</code>, <code>Gobo 2 Rot</code>, <code>Prism 1 Sel</code>, <code>Prism 1 Rot</code>, <code>Prism 2 Sel</code>, <code>Prism 2 Rot</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 5</strong></td>
-                        <td>Shutter & Framing Blades</td>
-                        <td>Blade 1A, Angle 1A, Blade 2A, Angle 2A, Blade 3A, Angle 3A, Blade 4A, Frame Assy</td>
+                        <td>Framing Blades A–D (四刀)</td>
+                        <td><code>Thrust A</code>, <code>Angle A</code>, <code>Thrust B</code>, <code>Angle B</code>, <code>Thrust C</code>, <code>Angle C</code>, <code>Thrust D</code>, <code>Angle D</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 6</strong></td>
-                        <td>Optics & Beam Form</td>
-                        <td>Zoom, Focus, Edge, Iris, Frost, Diffusion, Strobe, Shutter</td>
+                        <td>Beam Optics &amp; Frame Rot</td>
+                        <td><code>Zoom</code>, <code>Edge</code>, <code>Iris</code>, <code>Frame Rot (總成)</code>, <code>Diffusion</code>, <code>Lt Diffus</code>, <code>Edge Mode</code>, <code>Frost</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 7</strong></td>
-                        <td>Intensity & Strobe</td>
-                        <td>Intensity, Strobe, Shutter, Bg Intensity, Fade Rate, Fade Time, Delay Time, Scale</td>
+                        <td>Animation, LED FX &amp; Macros</td>
+                        <td><code>Anim Sel</code>, <code>Anim Rot</code>, <code>LED FX</code>, <code>LED Rate</code>, <code>LED Step</code>, <code>Macros</code>, <code>CCT Temp</code>, <code>Tint</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 8</strong></td>
-                        <td>Augment3d 3D Spatial</td>
-                        <td>X Pos, Y Pos, Z Pos, X Rot, Y Rot, Z Rot, X Scale, Y Scale</td>
+                        <td>Augment3d 3D Spatial Pos</td>
+                        <td><code>X Pos</code>, <code>Y Pos</code>, <code>Z Pos</code>, <code>X Rot</code>, <code>Y Rot</code>, <code>Z Rot</code>, <code>X Scale</code>, <code>Y Scale</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 9</strong></td>
-                        <td>Scroller & Wheel</td>
-                        <td>Scroller, Color Whl 1, Color Whl 2, Gobo Whl 1, Gobo Whl 2, FX Wheel, Whl Mode, Whl Speed</td>
+                        <td>Scroller, Timing &amp; Dynamics</td>
+                        <td><code>Scroller</code>, <code>Whl Mode</code>, <code>Whl Speed</code>, <code>Bg Intens</code>, <code>Fade Rate</code>, <code>Scale</code>, <code>Color XFade</code>, <code>E-Strobe</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 10</strong></td>
-                        <td>Custom User Layout</td>
-                        <td>使用者全自訂義專用佈局（可自由指定 8 顆旋鈕之參數與步進）</td>
+                        <td>Custom Quick Mix (綜合快調)</td>
+                        <td><code>Pan</code>, <code>Tilt</code>, <code>Zoom</code>, <code>Edge</code>, <code>Iris</code>, <code>Gobo 1 Sel</code>, <code>Gobo 2 Sel</code>, <code>Frame Rot</code></td>
                     </tr>
                 </table>
             </section>
@@ -922,33 +955,25 @@
             <!-- 7. 滾輪參數與自訂義詳細設定 -->
             <section id="encoder-settings">
                 <h2>7. 🎛️ 滾輪參數與自訂義詳細設定</h2>
-                <p>軟體中<strong>每一顆滾輪皆可完全由使用者自訂</strong>！點擊任何一顆滾輪上的<strong>參數名稱</strong>（例如「Pan」、「Zoom」），即可彈出自訂義滾輪配置視窗。</p>
+                <p>在 ENCODERS 與 FOCUS 分頁中，<strong>每一顆滾輪在每一個 Layout 下皆擁有獨立記憶槽</strong>！只要點擊任何一顆滾輪頂部的<strong>參數名稱</strong>（例如「Pan」、「Zoom」），即可開啟自訂義滾輪配置視窗。</p>
 
                 <div class="screenshot">
                     <img src="images/10_custom_encoder_modal.png" alt="自訂義滾輪參數配置視窗">
-                    <div class="screenshot-caption">圖 6：自訂義滾輪參數配置視窗（Category 類別、參數挑選、標籤自訂、步進設定）</div>
+                    <div class="screenshot-caption">圖 6：自訂義滾輪參數配置視窗（11 大類別、控制參數挑選、自訂顯示名稱與步進靈敏度）</div>
                 </div>
 
                 <div class="step-box">
                     <h4>🛠️ 自訂義滾輪設定步驟</h4>
                     <ol>
-                        <li>在 ENCODERS 或 FOCUS 分頁中，<strong>點擊滾輪頂部的「參數名稱標籤」</strong>。</li>
-                        <li>在彈出的視窗中選擇 <strong>參數類別 (Category)</strong>（例如 Beam / Optics 或 Shutter）。</li>
-                        <li>在 <strong>選擇控制參數 (Parameter)</strong> 下拉選單中挑選目標參數（如 Iris 光圈或 Frost 柔光片）。</li>
-                        <li>（可選）在 <strong>顯示名稱 (Display Label)</strong> 輸入您偏好的顯示文字。</li>
-                        <li>在 <strong>微調步進 (Step Size)</strong> 選擇旋轉靈敏度：
-                            <ul style="margin-top: 5px;">
-                                <li><code>標準 (1.0)</code>：適合一般數值調整。</li>
-                                <li><code>細緻 (0.5)</code>：適合顏色微調或光斑聚焦。</li>
-                                <li><code>超精確 (0.1)</code>：適合割光刀 (Shutter) 邊緣與精密位置校準。</li>
-                                <li><code>極速 (2.0)</code>：適合大幅度 Pan/Tilt 旋轉。</li>
-                            </ul>
-                        </li>
-                        <li>點擊 <strong>儲存指派</strong> 即可立即生效並儲存至設定檔中。</li>
+                        <li>在 ENCODERS（先切至想修改的 Layout 1~10）或 FOCUS 分頁中，<strong>點擊滾輪頂部的「參數名稱標籤」</strong>。</li>
+                        <li>選擇 <strong>參數類別 (Category)</strong>（涵蓋 Position、CMY、RGB、HS、Beam、Gobo、Shutter、FX、Intensity、Augment3d、Scroller 等 11 大類）。</li>
+                        <li>於 <strong>選擇控制參數 (Parameter)</strong> 挑選目標屬性（針對 Gobo Select / Color Select 等離散選取輪，系統內建 6 倍步進加速，換片更俐落）。</li>
+                        <li>可自由修改 <strong>顯示名稱 (Display Label)</strong> 與 <strong>微調步進 (Step Size：標準 1.0 / 細緻 0.5 / 超精確 0.1 / 極速 2.0)</strong>。</li>
+                        <li>點擊 <strong>儲存指派</strong> 即可立即生效並自動獨立保存於該 Layout 中。</li>
                     </ol>
                 </div>
 
-                <h3>滾輪按鈕與模式操作說明</h3>
+                <h3>滾輪控制徽章與快捷按鈕說明</h3>
                 <table>
                     <tr>
                         <th style="width: 25%;">元件 / 按鈕</th>
@@ -958,110 +983,52 @@
                     <tr>
                         <td><strong>粗調 / 細調切換鈕</strong></td>
                         <td><span class="kbd-key">C</span> / <span class="kbd-key green">F</span></td>
-                        <td>點擊滾輪左上角的藍色圓圈徽章，可在 <strong>Coarse (粗調，步進 1.0)</strong> 與 <strong>Fine (細調，步進 0.1)</strong> 之間即時切換。</td>
+                        <td>點擊滾輪左上角圓形徽章，一鍵切換 <strong>Coarse (粗調)</strong> 與 <strong>Fine (細調，精確微調模式)</strong>。</td>
                     </tr>
                     <tr>
-                        <td><strong>數值即時顯示標籤</strong></td>
+                        <td><strong>即時回傳數值徽章</strong></td>
                         <td><code>0.0°</code> / <code>100%</code></td>
-                        <td>顯示當前參數的即時數值與單位（支援角度 °、百分比 %、赫茲 Hz、色溫 K 等）。</td>
+                        <td>透過 TCP 3032 即時同步顯示 Eos 控台回傳的當前燈具參數實際數值。</td>
                     </tr>
                     <tr>
-                        <td><strong>MIN 按鈕</strong></td>
-                        <td><span class="kbd-key">MIN</span></td>
-                        <td>一鍵將該參數推至<strong>最小值 (0 / 0%)</strong>。</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MAX 按鈕</strong></td>
-                        <td><span class="kbd-key">MAX</span></td>
-                        <td>一鍵將該參數推至<strong>最大值 (Full / 100% / 540°)</strong>。</td>
-                    </tr>
-                    <tr>
-                        <td><strong>HOME 按鈕</strong></td>
-                        <td><span class="kbd-key">HOME</span></td>
-                        <td>一鍵將該參數恢復為燈具原廠或 Eos 系統預設的<strong>標準歸位值 (Home Position)</strong>。</td>
+                        <td><strong>MIN / MAX / HOME</strong></td>
+                        <td><span class="kbd-key">MIN</span> <span class="kbd-key">MAX</span> <span class="kbd-key">HOME</span></td>
+                        <td>一鍵將該參數送至最小值、最大值或歸位預設值（具備智慧防護，僅對當前燈具實際擁有的參數發送）。</td>
                     </tr>
                 </table>
-
-                <h3>支援的 11 大類參數庫一覽</h3>
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <h4>1. Position (位置)</h4>
-                        <p>Pan (水平 540°)、Tilt (垂直 270°)、X Focus、Y Focus、Z Focus。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>2. Color CMY (青洋黃)</h4>
-                        <p>Cyan、Magenta、Yellow、Color Temp (色溫 CCT)、Tint (補償)、Color Select。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>3. Color RGB (多色混色)</h4>
-                        <p>Red、Green、Blue、White、Amber (琥珀)、Lime (青檸)、Indigo (靛青)、UV (紫光)。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>4. Color HS (色相飽和)</h4>
-                        <p>Hue (0~360° 色相角)、Sat (飽和度)、Color Crossfade (交叉漸變)。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>5. Beam / Optics (光學)</h4>
-                        <p>Zoom (變焦角度)、Focus (對焦銳利)、Edge (邊緣羽化)、Iris (光圈)、Frost (柔光)、Diffusion。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>6. Gobo (圖案片)</h4>
-                        <p>Gobo 1/2 選擇、Gobo 1/2 旋轉 (Rot/Speed)、Animation 動態盤選擇與旋轉速度。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>7. Shutter / Framing (割刀)</h4>
-                        <p>Blade 1A~4A 推入量、Angle 1A~4A 旋轉角、Frame Assembly 切光框全域旋轉、Strobe 頻閃。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>8. Effects / Prism (稜鏡特效)</h4>
-                        <p>Prism 1/2 選擇、Prism Rotation 稜鏡旋轉速度與方向、Beam FX 特效輪。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>9. Intensity (亮度動力學)</h4>
-                        <p>Intensity 主亮度、Strobe 電子頻閃、Bg Intensity 背光、Fade Rate、Fade Time、Delay Time。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>10. Augment3d 3D 空間</h4>
-                        <p>X Pos / Y Pos / Z Pos 空間坐標 (m)、X Rot / Y Rot / Z Rot 3D旋轉角度、X/Y Scale 比例縮放。</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>11. Scroller / Wheel (色捲輪)</h4>
-                        <p>Scroller 色捲機框架、Color Wheel 1/2 實體色輪、Gobo Wheel 1/2 實體圖案輪、Wheel Mode/Speed。</p>
-                    </div>
-                </div>
             </section>
 
             <!-- 8. OPENFADE 分頁 -->
             <section id="openfade-tab">
-                <h2>8. OPENFADE 分頁：同屏多工工作台</h2>
-                <p><strong>OPENFADE 分頁</strong> 採用專業三欄式同屏全覽佈局，將<strong>推桿群組 (Faders)</strong>、<strong>CIE 1931 色彩選取器 (Color Picker)</strong> 與 <strong>Effect 指令矩陣 (Matrix)</strong> 整合在單一工作台上，是現場演出控光最強大的工作台。</p>
+                <h2>8. OPENFADE 分頁：三欄同屏多工工作台</h2>
+                <p><strong>OPENFADE 分頁</strong> 採用高效率三欄式同屏佈局，將<strong>推桿群組與 FAN 排扇控制</strong>、<strong>CIE 1931 色彩選取器</strong> 與 <strong>5 通道 Effect 指令矩陣</strong> 整合在同一畫面，適合現場 Busking 與快速造型調整。</p>
 
                 <div class="screenshot">
                     <img src="images/04_openfade_tab.png" alt="OPENFADE 同屏多工分頁">
-                    <div class="screenshot-caption">圖 7：OPENFADE 同屏工作台（左欄推桿與 FAN 模式 + 中欄 CIE 1931 + 右欄 Effect 指令矩陣）</div>
+                    <div class="screenshot-caption">圖 7：OPENFADE 三欄同屏工作台（左欄推桿與安全確認式 FAN + OK 鍵、中欄 CIE 1931、右欄 Effect 矩陣）</div>
                 </div>
 
                 <h3>三欄工作區詳細說明</h3>
                 <table>
                     <tr>
-                        <th style="width: 20%;">區域欄位</th>
-                        <th style="width: 30%;">核心功能</th>
-                        <th style="width: 50%;">操作亮點</th>
+                        <th style="width: 22%;">區域欄位</th>
+                        <th style="width: 28%;">核心功能</th>
+                        <th style="width: 50%;">新版操作亮點</th>
                     </tr>
                     <tr>
                         <td><strong>左欄：推桿控制<br>(Fader Deck)</strong></td>
-                        <td>Group / Effect 雙模式推桿群組，支援即時新增/刪除推桿對。</td>
-                        <td>底部整合 <strong>FAN 排扇模式</strong>（<code>Center</code> 中開、<code>Reverse</code> 反向、<code>Mirror</code> 鏡射、<code>NO</code> 一般），設定後點擊 <code>OK</code> 一鍵將扇形推桿值送出至控台。</td>
+                        <td><code>GROUP</code> / <code>EFFECT</code> 雙模式推桿，支援 <code>+ / -</code> 動態增減推桿對與 <code>RESET</code>。</td>
+                        <td>底部配備 <strong>FAN 排扇選擇器</strong>（<code>Center</code> 中開、<code>Reverse</code> 反向、<code>Mirror</code> 鏡射、<code>NO</code> 一般）。<strong>切換模式時僅改變高亮預覽不誤發指令，按下右側藍色 <code>OK</code> 鍵時才精準單次發送排扇指令至控台！</strong></td>
                     </tr>
                     <tr>
                         <td><strong>中欄：CIE 1931<br>(Color Picker)</strong></td>
-                        <td>高精度舌形色度圖 (Chromaticity Diagram)，直覺式觸控拖曳選色。</td>
-                        <td>支援 <strong>P1 / P2 雙點漸變</strong>，並附有 <code>3200K</code>、<code>4000K</code>、<code>5600K</code>、<code>Red</code>、<code>Green</code>、<code>Blue</code>、<code>Amber</code>、<code>Cyan</code> 等 8 組常用色溫色卡快捷晶片。</td>
+                        <td>高精度舌形色度圖，支援單點選色與 <strong>P1 / P2 雙點色彩漸變</strong>。</td>
+                        <td>可指定目標 <code>GRP</code> 群組號碼（預設 <code>3000</code>），內建 <code>3200K</code>、<code>4000K</code>、<code>5600K</code>、<code>Red</code>、<code>Green</code>、<code>Blue</code>、<code>Amber</code>、<code>Cyan</code> 8 組色溫色卡，點擊發送即透過 <code>CIE_X / Thru / CIE_Y</code> 完成群組漸變混色。</td>
                     </tr>
                     <tr>
                         <td><strong>右欄：Effect 矩陣<br>(Command Matrix)</strong></td>
-                        <td>5 通道獨立 Effect 觸發與管理矩陣。</td>
-                        <td>每個通道可獨立設定目標 <strong>Group ID</strong> 與 <strong>Effect ID</strong>，支援單路 <code>發送</code>、<code>ALL ON (全開)</code>、<code>ALL OFF (全關)</code> 及 <code>⚡ 一鍵全部發送 (SEND ALL)</code>。</td>
+                        <td>5 通道（<code>#1 ~ #5</code>）獨立 Group + Effect 路由觸發器。</td>
+                        <td>每列可自由設定目標 <code>G: (Group ID)</code>、<code>FX: (Effect ID)</code> 與 <code>ON / OFF</code> 狀態，支援單路 <code>發送</code>、頂部 <code>ALL ON / ALL OFF</code> 與底部 <code>⚡ 全部發送 (SEND ALL)</code>。</td>
                     </tr>
                 </table>
             </section>
@@ -1069,285 +1036,369 @@
             <!-- 9. CIE COLOR 分頁 -->
             <section id="cie-color-tab">
                 <h2>9. CIE COLOR 分頁：CIE 1931 色彩工作室</h2>
-                <p><strong>CIE COLOR 專用大分頁</strong> 專為精細調色與燈光設計師打造，以高解析度全幅呈現 CIE 1931 xyY 色度圖，支援精確色彩坐標計算與色溫校準。</p>
+                <p><strong>CIE COLOR 專用大分頁</strong> 將 CIE 1931 xyY 色度圖放大至全螢幕比例，讓燈光設計師能以最高觸控精度進行細膩選色與雙點多燈漸變調色。</p>
 
                 <div class="screenshot">
                     <img src="images/05_cie_color_tab.png" alt="CIE COLOR 專用分頁">
-                    <div class="screenshot-caption">圖 8：CIE COLOR 色彩工作室專用大分頁（全幅色域圖 + 雙點漸變 P1/P2 + 常用色溫色卡）</div>
+                    <div class="screenshot-caption">圖 8：CIE COLOR 色彩工作室專用大分頁（全幅高解析度色域圖 + P1/P2 雙點座標與色溫色卡面板）</div>
                 </div>
 
                 <div class="step-box">
-                    <h4>🎨 CIE 1931 調色操作步驟</h4>
+                    <h4>🎨 CIE 1931 雙點漸變混色步驟</h4>
                     <ol>
-                        <li>在右側面板的 <strong>目標 GROUP ID</strong> 輸入要調色的燈具群組號碼（預設 <code>3000</code>）。</li>
-                        <li>選擇 <strong>點 1 (起點 P1)</strong>，在色域圖上點擊或拖曳至目標顏色（面板將即時顯示 X / Y 坐標，例如 <code>0.3333, 0.3333</code>）。</li>
-                        <li>若需要建立色彩漸變 (Fan Color)，切換至 <strong>點 2 (終點 P2)</strong> 並拖曳至第二種顏色，圖上將顯示藍色虛線連接兩點。</li>
-                        <li>您也可以直接點擊 <strong>3200K 鎢絲</strong>、<strong>5600K 日光</strong>、<strong>Red</strong>、<strong>Green</strong>、<strong>Blue</strong>、<strong>Amber</strong> 等快捷色卡。</li>
-                        <li>點擊底部的 <strong>發送色彩坐標 (SEND COLOR)</strong>，軟體將自動發送 <code>/eos/color/xy</code> OSC 封包至 ETC 控台執行混色。</li>
+                        <li>於右側面板 <strong>目標 GROUP ID</strong> 輸入欲控色的燈具群組號碼（例如 <code>3000</code>）。</li>
+                        <li>點選 <strong>點 1 (起點 P1)</strong> 並在色度圖上拖曳選取起始顏色；若需跨燈具線性漸變，再點選 <strong>點 2 (終點 P2)</strong> 拖曳至終點顏色（若兩點相同則為單色齊亮）。</li>
+                        <li>亦可直接點擊右側 <strong>3200K 鎢絲</strong>、<strong>5600K 日光</strong>、<strong>Red 紅</strong>、<strong>Green 綠</strong>、<strong>Blue 藍</strong>、<strong>Amber 琥珀</strong> 快速套用標準座標。</li>
+                        <li>點擊 <strong>發送色彩坐標 (SEND COLOR)</strong>，系統將自動產生標準 Eos CIE X/Y 語法送入控台執行。</li>
                     </ol>
                 </div>
             </section>
 
             <!-- 10. EFFECTS 分頁 -->
             <section id="effects-tab">
-                <h2>10. EFFECTS 分頁：特效推桿與矩陣</h2>
-                <p><strong>EFFECTS 特效工作室專用分頁</strong> 將<strong>特效絕對值推桿</strong>與<strong>多通道特效矩陣</strong>放大至全螢幕，方便在排練或演出中進行複雜特效調試。</p>
+                <h2>10. EFFECTS 分頁：特效絕對推桿與矩陣</h2>
+                <p><strong>EFFECTS 特效專用分頁</strong> 將 4 軌<strong>特效絕對值推桿（Size / Rate / Trail / Grouping）</strong>與 <strong>5 通道特效觸發矩陣</strong>同屏放大。調整推桿時系統會自動透過背景 <code>User 0</code> 修改控台 Effect 數值再切回主 User，完全不打斷您當前的選燈命令列！</p>
 
                 <div class="screenshot">
                     <img src="images/06_effects_tab.png" alt="EFFECTS 特效專用分頁">
-                    <div class="screenshot-caption">圖 9：EFFECTS 分頁（左側 Size/Rate/Trail/Grouping 絕對推桿 + 右側 5 通道獨立特效矩陣）</div>
+                    <div class="screenshot-caption">圖 9：EFFECTS 特效工作室分頁（左側 4 軌絕對值推桿與數值快捷鍵 + 右側 5 通道獨立觸發矩陣）</div>
                 </div>
 
-                <h3>特效絕對值推桿 (Effect Absolute Faders)</h3>
+                <h3>特效絕對值推桿參數一覽</h3>
                 <table>
                     <tr>
                         <th>推桿名稱</th>
                         <th>控制範圍</th>
-                        <th>快捷數值按鈕</th>
+                        <th>一鍵快捷數值</th>
                         <th>功能說明</th>
                     </tr>
                     <tr>
                         <td><strong>Size (特效幅度)</strong></td>
                         <td>0 ~ 300%</td>
                         <td><code>0</code>, <code>50</code>, <code>100</code>, <code>150</code>, <code>200</code>, <code>300</code></td>
-                        <td>控制特效動作或顏色變化的幅度大小（預設 100%）。</td>
+                        <td>即時縮放特效圖形運動或亮度變化的振幅大小。</td>
                     </tr>
                     <tr>
                         <td><strong>Rate (特效速度)</strong></td>
                         <td>0 ~ 300%</td>
                         <td><code>0</code>, <code>50</code>, <code>100</code>, <code>150</code>, <code>200</code>, <code>300</code></td>
-                        <td>控制特效運行的旋轉或閃爍速度倍率（預設 100%）。</td>
+                        <td>即時調整特效運行的循環速率快慢。</td>
                     </tr>
                     <tr>
                         <td><strong>Trail (尾隨衰減)</strong></td>
                         <td>0 ~ 300%</td>
                         <td><code>0</code>, <code>50</code>, <code>100</code>, <code>150</code>, <code>200</code>, <code>300</code></td>
-                        <td>控制多燈跑燈特效的尾隨重疊時間長度。</td>
+                        <td>調整多燈跑燈特效的尾隨重疊比例與柔和度。</td>
                     </tr>
                     <tr>
                         <td><strong>Grouping (分組模式)</strong></td>
                         <td>1 ~ 20 組</td>
                         <td><code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>10</code>, <code>20</code></td>
-                        <td>設定參與特效燈具的分組循環週期。</td>
+                        <td>改變參與該特效燈具的分組循環顆粒度。</td>
                     </tr>
                 </table>
             </section>
 
             <!-- 11. DIRECT SELECTS 分頁 -->
             <section id="direct-selects-tab">
-                <h2>11. DIRECT SELECTS 分頁：直選矩陣</h2>
-                <p><strong>DIRECT SELECTS 直接選擇分頁</strong> 提供 4 大 Bank（共 20 格大型觸控磁貼），支援一鍵直接選取燈具 Channel、群組 Group、各類調色盤 (IP/FP/CP/BP)、Preset、巨集 Macro 與 Cue。</p>
+                <h2>11. DIRECT SELECTS 分頁：40 格直選矩陣與分流</h2>
+                <p>新版 <strong>DIRECT SELECTS 分頁</strong> 大幅擴充為 <strong>2 大 Bank × 20 格（每區 10 欄 × 2 列，同屏共 40 格觸控磁貼）</strong>，支援多達 <strong>14 種目標類別</strong>、<strong>P1 ~ P50 快速跳頁器</strong>，並新增關鍵的<strong>「保留 / 清除 CH 智慧指令分流」</strong>機制！</p>
 
                 <div class="screenshot">
-                    <img src="images/07_direct_selects_tab.png" alt="DIRECT SELECTS 分頁">
-                    <div class="screenshot-caption">圖 10：DIRECT SELECTS 分頁（4 組 Bank + 分頁按鈕 + 右側 Layout 1~10 快速切換）</div>
+                    <img src="images/07_direct_selects_tab.png" alt="DIRECT SELECTS 40 格分頁">
+                    <div class="screenshot-caption">圖 10：新版 DIRECT SELECTS 分頁（上下 2 大 Bank 共 40 格直選磁貼 + # 頁碼按鈕 + 右側 Layout 1~10 切換欄）</div>
                 </div>
 
                 <div class="screenshot">
-                    <img src="images/12_custom_ds_modal.png" alt="自訂義 Direct Selects 類別視窗">
-                    <div class="screenshot-caption">圖 11：自訂義 Direct Select 類別與起始號碼視窗</div>
+                    <img src="images/12_custom_ds_modal.png" alt="自訂義 Direct Selects 14 種類別視窗">
+                    <div class="screenshot-caption">圖 11：選擇直選目標類別視窗（支援 Groups、四大 Palettes、Presets、Macros、FX、Snapshots、Magic Sheets 等 14 類）</div>
+                </div>
+
+                <div class="screenshot">
+                    <img src="images/12b_ds_page_picker.png" alt="Direct Selects P1~P50 快速跳頁視窗">
+                    <div class="screenshot-caption">圖 12：點擊右側「# 1」頁碼標籤即可彈出 P1 ~ P50（涵蓋 #1 ~ #1000）一鍵跳頁視窗</div>
+                </div>
+
+                <div class="info-box">
+                    <h4>🧠 智慧「保留已選燈具」與「清空命令列」自動分流邏輯</h4>
+                    <ul>
+                        <li><strong>保留當前已選 CH 直接套用屬性（走 <code>/eos/cmd</code>）</strong>：當磁貼類別為 <code>Intensity Palettes (IP)</code>、<code>Focus Palettes (FP)</code>、<code>Color Palettes (CP)</code>、<code>Beam Palettes (BP)</code>、<code>Presets</code> 或 <code>Effects (FX)</code> 時，點擊磁貼會<strong>保留您目前選取的燈具</strong>並直接套用該調色盤或特效（例如先點 <code>GRP 1</code> 再點 <code>CP 3</code> 即可完美上色）！</li>
+                        <li><strong>自動清空命令列乾淨觸發（走 <code>/eos/newcmd</code>）</strong>：當磁貼類別為 <code>Groups</code>、<code>Channels</code>、<code>Cues</code>、<code>Macros</code>、<code>Snapshots</code>、<code>Magic Sheets</code>、<code>Submasters</code> 或 <code>Scenes</code> 時，系統會先自動清空殘留命令列再執行目標，徹底避免語法沾黏錯誤！</li>
+                    </ul>
                 </div>
 
                 <div class="step-box">
-                    <h4>🔘 Direct Selects 設定與翻頁操作</h4>
+                    <h4>🔘 Direct Selects 翻頁與 Layout 操作技巧</h4>
                     <ol>
-                        <li>點擊任何一列右側的 <strong>SELECT</strong> 按鈕，彈出類別挑選視窗。</li>
-                        <li>在 <strong>目標類別 (Target Type)</strong> 選擇要顯示的目標（<code>Channels</code>、<code>Groups</code>、<code>Intensity Palettes</code>、<code>Focus Palettes</code>、<code>Color Palettes</code>、<code>Beam Palettes</code>、<code>Presets</code>、<code>Macros</code>、<code>Cues</code>）。</li>
-                        <li>輸入 <strong>起始號碼 (Start Index)</strong>（例如 1 或 101）並儲存。</li>
-                        <li>點擊右側的 <code>▲</code> 或 <code>▼</code> 按鈕，可立即以 5 個為單位向上或向下翻頁。</li>
+                        <li>點擊任一 Bank 右側的 <strong>SELECT</strong> 按鈕，可從 14 種目標類別中挑選並指定任意起始編號（<code>1 ~ 9999</code>）。</li>
+                        <li>點擊 <code>▲</code> 或 <code>▼</code> 箭頭可每次以 <strong>20 格為單位</strong>快速上下翻頁。</li>
+                        <li><strong>點擊中間的 <code># 1</code> 頁碼文字</strong>，立即彈出 <strong>P1 ~ P50 頁碼矩陣</strong>，一秒跳轉至如 <code>P16 (#301-320)</code> 等大號碼區段！</li>
+                        <li>最右側 <strong>LAYOUT 1 ~ 10</strong> 可儲存 10 套不同的上下 Bank 組合，演出中一鍵切換不同工作面板。</li>
                     </ol>
                 </div>
             </section>
 
             <!-- 12. PLAYBACK 分頁 -->
             <section id="playback-tab">
-                <h2>12. PLAYBACK 分頁：10 軌推桿與播放</h2>
-                <p><strong>PLAYBACK 分頁</strong> 提供 10 軌高解析度垂直虛擬推桿，支援馬達推桿式視覺回饋、Submaster 監聽、Cue List 播放器控制與 Bank 翻頁。</p>
+                <h2>12. PLAYBACK 分頁：10 軌 1:1 推桿與快速換頁</h2>
+                <p>新版 <strong>PLAYBACK 分頁</strong> 重新設計為純粹、直覺的 <strong>10 軌全尺寸控台 1:1 雙向同步推桿工作台</strong>！所有 10 支推桿皆直接映射控台當前頁面的實體推桿（不再被固定 Grandmaster 覆蓋），並於最右側新增專屬的 <strong>FADER PAGE 快速換頁側邊欄</strong>。</p>
 
                 <div class="screenshot">
-                    <img src="images/08_playback_tab.png" alt="PLAYBACK 10 軌推桿分頁">
-                    <div class="screenshot-caption">圖 12：PLAYBACK 10 軌推桿分頁（左側 Bank 步進與 Master Cue + 10 支垂直推桿 + 底部 Bump 按鈕）</div>
+                    <img src="images/08_playback_tab.png" alt="PLAYBACK 10 軌推桿與換頁側欄">
+                    <div class="screenshot-caption">圖 13：新版 PLAYBACK 分頁（10 軌 1:1 控台同步推桿、自動回傳名稱與百分比、底部 Stop/Go 雙鍵與右側 P1~P10 換頁欄）</div>
                 </div>
 
                 <div class="screenshot">
                     <img src="images/11_custom_fader_modal.png" alt="自訂義推桿目標視窗">
-                    <div class="screenshot-caption">圖 13：自訂義推桿配置視窗（Submaster / Cue List / Grandmaster / 標籤自訂）</div>
+                    <div class="screenshot-caption">圖 14：自訂義推桿配置視窗（預設 Console Fader 1:1 同步，亦可獨立指派為特定 Submaster / Cue List / Grandmaster）</div>
                 </div>
 
-                <h3>推桿功能與操作說明</h3>
+                <h3>推桿介面元件與操作說明</h3>
                 <table>
                     <tr>
                         <th style="width: 25%;">元件項目</th>
-                        <th style="width: 25%;">對應位置</th>
-                        <th style="width: 50%;">操作說明</th>
+                        <th style="width: 23%;">對應位置</th>
+                        <th style="width: 52%;">功能與雙向同步說明</th>
                     </tr>
                     <tr>
-                        <td><strong>Bank 步進切換器</strong></td>
-                        <td>左側側邊欄上方</td>
-                        <td>顯示當前推桿號碼（例如 <code># 1-10</code>、<code># 11-20</code>），點擊 <code>▲ / ▼</code> 可快速整組翻頁。</td>
+                        <td><strong>控台名稱與百分比</strong></td>
+                        <td>每軌推桿最上方</td>
+                        <td>自動接收控台 <code>/eos/out/fader</code> 回傳之名稱（如 <code>F1 (Cue 1/12.5)</code>、<code>F2 (S1 Front)</code>）與即時輸出百分比。點擊標籤可開啟自訂義推桿視窗。</td>
                     </tr>
                     <tr>
-                        <td><strong>Master 播放器</strong></td>
-                        <td>左側側邊欄中央</td>
-                        <td>顯示主輸出列表目前運行的 <strong>Active Cue</strong> 與下一首 <strong>Pending Cue</strong>，配有大型 <span class="kbd-key green">GO</span> 與 <span class="kbd-key red">STOP</span> 鍵。</td>
+                        <td><strong>10 軌垂直推桿</strong></td>
+                        <td>中央主推桿區</td>
+                        <td>支援多點觸控平滑拖曳，尾幀保證送達並與控台馬達推桿 1:1 雙向同步。</td>
                     </tr>
                     <tr>
-                        <td><strong>垂直推桿本體</strong></td>
-                        <td>中央 10 軌推桿</td>
-                        <td>支援手指拖曳與滑鼠滾輪，推桿數值由 0% ~ 100% 即時同步至 Eos 控台。</td>
+                        <td><strong>Stop / Back 方塊鍵</strong></td>
+                        <td>推桿下方紅框鍵</td>
+                        <td>對應控台實體推桿上方的 Stop / Freeze / Back 鍵（<code>/eos/fader/1/{slot}/stop</code> 按壓與釋放同步）。</td>
                     </tr>
                     <tr>
-                        <td><strong>Bump 按鈕</strong></td>
-                        <td>推桿正下方按鈕</td>
-                        <td>短按觸發 Flash / Bump 功能，可即時將該 Submaster 推至滿載。</td>
+                        <td><strong>Bump / Go 三角鍵</strong></td>
+                        <td>推桿最下方綠框鍵</td>
+                        <td>對應控台實體推桿下方的 Bump / Flash / Go 執行鍵（<code>/eos/fader/1/{slot}/fire</code> 按壓與釋放同步）。</td>
                     </tr>
                     <tr>
-                        <td><strong>推桿自訂義指派</strong></td>
-                        <td>點擊推桿頂部名稱</td>
-                        <td>可將推桿指派為 <strong>Submaster</strong>、<strong>Cue List</strong>、<strong>Grandmaster</strong> 或 <strong>Manual Master</strong>，並可自訂專屬名稱。</td>
+                        <td><strong>FADER PAGE 換頁欄</strong></td>
+                        <td>畫面最右側欄</td>
+                        <td>清晰顯示目前頁碼（如 <code>PAGE 1 / 第 1 頁 / # 1 - 10</code>），提供 <code>▲ 上一頁</code>、<code>▼ 下一頁</code> 以及 <strong><code>P1 ~ P10</code> 一鍵跳頁按鈕</strong>（共 100 軌推桿），切換時立即發送 <code>/eos/fader/1/config/{page}/10</code> 與控台同步換頁！</td>
                     </tr>
                 </table>
             </section>
 
-            <!-- 13. 語音辨識與 Gemini AI 調光 -->
+            <!-- 13. SHUTTER 分頁 (NEW) -->
+            <section id="shutter-tab">
+                <h2>13. 🔪 SHUTTER 分頁：獨立自適應切刀監視器</h2>
+                <p><strong>SHUTTER 切刀監視器</strong> 是新版專為電腦裁切燈（Framing Spot / Profile Moving Lights）打造的重磅視覺化工具！100% 獨立運行於手機與瀏覽器端，直接透過 OSC 即時接收控台 <code>Pan</code>、<code>Tilt</code>、<code>Frame Thrust A~D</code>、<code>Frame Angle A~D</code> 與 <code>Frame Assembly</code> 數據，並透過<strong>視角自適應旋轉演算法</strong>解決舞台調刀時「不知該推哪一刀、往哪邊轉」的最大痛點！</p>
+
+                <div class="screenshot">
+                    <img src="images/14_shutter_tab.png" alt="SHUTTER 獨立自適應切刀監視器主畫面">
+                    <div class="screenshot-caption">圖 15：SHUTTER 切刀監視器主分頁（頂部即時 CH / Pan / Tilt 與自適應開關 + 中央 2D 幾何光斑與 ABCD 四刀實時投影 + 右側切刀數據與專案列）</div>
+                </div>
+
+                <h3>主畫面功能解析</h3>
+                <ul>
+                    <li><strong>即時 2D 幾何光斑渲染</strong>：高幀率雙緩衝畫布即時繪製圓形光孔、ABCD 四片切刀的真實推入深度與傾斜裁切多邊形、刀刃白亮邊線與外圈方位角標；當前正在轉動的焦點刀片會自動亮起<strong>金色高亮外框</strong>。</li>
+                    <li><strong>🧭 視角自適應旋轉 (Adaptive View Rotation)</strong>：點擊右上角 <span class="kbd-key green">🧭 ON</span> 即可開關自適應補償（左下角同步顯示目前補償角度如 <code>🧭 +28.5°</code>）。當燈具從基準姿態轉動 Pan 或 Tilt 時，畫布會自動反向補償視角旋轉，讓螢幕上的上、下、左、右刀片方位與您在舞台現場肉眼看到的光斑方位完全一致！</li>
+                    <li><strong>右側切刀數據與專案工具列</strong>：即時列出 <code>A / B / C / D</code> 四刀推入百分比（<code>%</code>）、角度（<code>°</code>）與總成旋轉（<code>⟳ Assembly</code>），底部提供 <code>📄 新專案</code>、<code>📂 開啟專案</code>、<code>💾 匯出專案</code>（與電腦版 JSON 格式 100% 相容）。</li>
+                </ul>
+
+                <h3>第一層設定：🔗 基準追隨管理 (Baseline Follow Manager)</h3>
+                <p>點擊右上角 <strong>⚙️ 設定</strong> 按鈕，首先進入全螢幕<strong>「基準追隨管理」</strong>視窗。同一桿位、懸掛方向相同的同型號電腦燈，只需挑選一盞作為「⭐ 基準燈」校準好刀片映射，其餘燈具打勾設為「↳ 跟隨通道」即可全部自動套用！</p>
+
+                <div class="screenshot">
+                    <img src="images/15_shutter_baseline_manager.png" alt="SHUTTER 第一層基準追隨管理視窗">
+                    <div class="screenshot-caption">圖 16：切刀設定第一層「🔗 基準追隨管理」（支援重新掃描控台 Patch、連線同步電腦版、依燈具型號分類與批次打勾建立基準群組）</div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th style="width: 26%;">頂部與樹狀圖按鈕</th>
+                        <th style="width: 74%;">功能與現場工作流說明</th>
+                    </tr>
+                    <tr>
+                        <td><strong>🔄 重新掃描控台</strong></td>
+                        <td>自動向 Eos 控台查詢 Patch 清單（<code>/eos/get/patch/...</code>），自動依燈具型號分類建立左側「📁 燈具型號」清單與右側通道樹狀圖，免手動輸入燈號！</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🌐 連線電腦版</strong></td>
+                        <td>若透過 <code>server.py</code> 運行且電腦裝有《ETC Cue 截圖記錄器》，點擊即可一鍵將電腦版已校準好的型號與通道基準設定同步匯入至手機/平板！</td>
+                    </tr>
+                    <tr>
+                        <td><strong>批次打勾與 ⭐ 建新群組</strong></td>
+                        <td>勾選未指派通道後，點擊 <code>⭐ 建新群組</code>（自動以第一盞燈為基準、其餘跟隨），或於下拉選單選擇既有基準燈並點擊 <code>確定加入</code>。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>⚙️ 設定切刀</strong></td>
+                        <td>點選任一 <code>⭐ CH [基準]</code> 列右側或底部的綠色大按鈕，即可進入第二層全螢幕四分圓盤切刀校準畫面。</td>
+                    </tr>
+                </table>
+
+                <h3>第二層設定：🔪 切刀四分圓盤與刀片物理校準</h3>
+                <p>不同廠牌電腦燈（如 High End、Robe、Martin、Claypaky、ETC）的 ABCD 刀片起始方位、切滿行程（全切 100% 或半切 50%）與順逆時針定義各不相同，第二層視窗讓您在數秒內完成直覺校準：</p>
+
+                <div class="screenshot">
+                    <img src="images/16_shutter_config_dialog.png" alt="SHUTTER 第二層切刀四分圓盤與刀片設定視窗">
+                    <div class="screenshot-caption">圖 17：切刀設定第二層「🔪 切刀設定」（頂部自適應軸向與抓取當前姿態 + 左側可拖曳 ABCD 四分圓盤 + 右側四刀深度與方向切換卡）</div>
+                </div>
+
+                <div class="step-box">
+                    <h4>🎯 現場 30 秒切刀校準流程</h4>
+                    <ol>
+                        <li><strong>鎖定基準姿態</strong>：將基準燈轉到基準照射位置（例如直打舞台中央），點擊右上角青色按鈕 <strong><code>🎯 抓取當前姿態 (Lock Live P/T)</code></strong>，並選擇主要旋轉軸向（頂光/面光選 <code>Pan 驅動</code>，側光橫掛選 <code>Tilt 驅動</code>）及正反向（<code>CW / CCW</code>）。</li>
+                        <li><strong>拖曳四分圓盤對齊 ABCD 方位</strong>：觀察舞台上推入 A 刀時光斑從哪一側被切掉，直接在左側圓盤上<strong>用手指拖曳字母 <code>A / B / C / D</code> 互換上、下、左、右位置</strong>，點擊圓盤中央 <strong><code>Apply 套用</code></strong>。</li>
+                        <li><strong>設定切滿深度與自轉方向</strong>：於右側刀片 A~D 卡片中，依燈具物理特性選擇 100% 推滿時是 <code>全切到底 (100%)</code> 或 <code>切至圓心 (50%)</code>，以及角度數值變大時刀刃為 <code>↻ 順時針 (CW)</code> 或 <code>↺ 逆時針 (CCW)</code>，最後點擊 <strong><code>💾 儲存並返回</code></strong> 即大功告成！</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- 14. 語音辨識與 Gemini AI 調光 -->
             <section id="voice-gemini">
-                <h2>13. 🎙️ 語音辨識與 Gemini AI 調光</h2>
-                <p>軟體內建業界首創的<strong>雙軌語音調光系統</strong>：結合 <strong>本地極速 NLP 正則解析引擎（1ms 離線保底）</strong> 與 <strong>Gemini 3.1 Live WebSocket 智慧語意大腦</strong>，讓您在舞台上能用口語化中文或英文直接控制燈光！</p>
+                <h2>14. 🎙️ 語音辨識與 Gemini Live AI 智慧調光</h2>
+                <p>系統搭載專為劇場燈光設計的<strong>雙軌超低延遲語音引擎</strong>：結合 <strong>本地 1ms 離線規則解析器（<code>executeLocalRuleNlp</code>）</strong> 與 <strong>Gemini Live WebSocket（預設 <code>gemini-3.8-live</code> + <code>gemini-2.5-flash</code> 保底）多工具語意大腦</strong>，不論標準口令或自然口語對話都能精準轉譯為 ETC Eos 指令！</p>
 
                 <div class="screenshot">
                     <img src="images/13_voice_overlay.png" alt="語音辨識波形覆蓋層">
-                    <div class="screenshot-caption">圖 14：語音輸入波形介面（按住說話，釋放即刻執行）</div>
+                    <div class="screenshot-caption">圖 18：語音輸入動態聲波覆蓋層（即時顯示聆聽狀態與語音轉譯文字）</div>
                 </div>
 
                 <div class="step-box">
                     <h4>🎤 語音控制操作方式</h4>
                     <ol>
-                        <li>在介面右上角點擊 <span class="kbd-key">🎙️</span> 圖示，或在 REMOTE 鍵盤左下角<strong>長按 <span class="kbd-key green">VOICE</span> 按鈕</strong>。</li>
-                        <li>螢幕將彈出動態聲波覆蓋層並提示 <code>正在聆聽指令...</code>。</li>
-                        <li>對著麥克風說出調光指令（例如：「<code>1號燈 全亮</code>」或「<code>1到5號 80</code>」）。</li>
-                        <li><strong>放開按鈕或停止說話</strong>，系統將在 0.1 秒內自動完成語意解析，並將對應的 OSC 指令（如 <code>Chan 1 At Full Enter</code>）發送至控台執行！</li>
+                        <li>點擊介面右上角 <span class="kbd-key">🎙️</span> 麥克風按鈕，或使用 REMOTE 鍵盤左下角大型 <span class="kbd-key green">VOICE</span> 鍵啟動語音輸入（Android 原生 APK 支援 80ms 極速 PCM 串流與 240ms 靜音自動收尾；Web 端支援點擊開關持續監聽）。</li>
+                        <li>畫面彈出動態聲波視窗並顯示 <code>正在聆聽指令...</code>。</li>
+                        <li>自然說出調光指令（例如：「<code>1號燈 全亮</code>」、「<code>101到108號 切暖黃色</code>」、「<code>把 Pan 往左轉 30 度</code>」或「<code>跳到場景 5</code>」）。</li>
+                        <li>系統完成解析後將立即透過 TCP 3032 / UDP 發送對應 OSC 封包至控台執行，並於頂部 <code>Info</code> 欄位顯示執行結果！</li>
                     </ol>
                 </div>
 
                 <div class="tip-box">
-                    <h4>💡 本地離線引擎 + Gemini AI 雙軌互補優勢</h4>
+                    <h4>🤖 Gemini Live 六大專業燈光語意工具管線</h4>
                     <ul>
-                        <li><strong>本地引擎 (1ms 超低延遲)</strong>：完全無需網路連線，秒速精準識別標準指令（如「3號 50」、「Group 2 Out」、「跳到場景 10」）。</li>
-                        <li><strong>Gemini AI 大腦 (智慧語意推理)</strong>：支援模糊口語與多步驟指令（如「把面光調成暖黃色」、「所有側燈暗一半」、「換下一首 cue」）。</li>
+                        <li><strong>本地離線引擎 (1ms 零延遲)</strong>：無外網環境依然可用，瞬間執行頻道/群組亮度、Full/Out、Go/Stop、Goto Cue、Next/Last、Home/Sneak/Rem Dim 與四大調色盤口令。</li>
+                        <li><strong>Gemini 多工具智慧推理</strong>：內建 6 大專業燈光工具（<code>control_light</code> 亮度與色溫色紙 Gel、<code>control_movement</code> Pan/Tilt 位置、<code>control_pattern</code> Gobo/切刀/光圈變焦、<code>control_preset</code> Cue/Palette/Effect 呼叫、<code>query_fixture_status</code> 查詢當前燈具狀態、<code>speak_to_user</code> 語音助理回覆）並具備參數範圍自動校驗保護。</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 14. 常用語法與語音指令對照表 -->
+            <!-- 15. 常用語法與語音指令對照表 -->
             <section id="syntax-ref">
-                <h2>14. 常用語法與語音指令對照表</h2>
-                <p>下表列出常用的口語指令與軟體自動轉換生成的標準 ETC Eos OSC 語法：</p>
+                <h2>15. 常用語法與語音指令對照表</h2>
+                <p>下表列出常用口語指令、系統自動轉換生成的標準 ETC Eos 語法與底層發送之 OSC 路徑（預設以 User 1 為例）：</p>
 
                 <table>
                     <tr>
                         <th style="width: 30%;">口語 / 語音輸入範例</th>
-                        <th style="width: 35%;">解析生成之 EOS 語法</th>
-                        <th style="width: 35%;">發送之 OSC 封包路徑</th>
+                        <th style="width: 34%;">解析生成之 EOS 語法</th>
+                        <th style="width: 36%;">發送之 OSC 封包路徑</th>
                     </tr>
                     <tr>
                         <td>「1號燈 全亮」 / 「1 Full」</td>
                         <td><code>Chan 1 At Full Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Chan 1 At Full Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Chan 1 At Full #"</code></td>
                     </tr>
                     <tr>
                         <td>「1到10號 50」 / 「1 Thru 10 50%」</td>
                         <td><code>Chan 1 Thru 10 At 50 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Chan 1 Thru 10 At 50 Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Chan 1 Thru 10 At 50 #"</code></td>
                     </tr>
                     <tr>
                         <td>「5號燈 關掉」 / 「5 Out」</td>
                         <td><code>Chan 5 Out Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Chan 5 Out Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Chan 5 Out #"</code></td>
                     </tr>
                     <tr>
                         <td>「群組 2 80」 / 「Group 2 80%」</td>
                         <td><code>Group 2 At 80 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Group 2 At 80 Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Group 2 At 80 #"</code></td>
                     </tr>
                     <tr>
                         <td>「執行下一場」 / 「Go」</td>
                         <td><code>Go (Master Playback)</code></td>
-                        <td><code>/eos/key/go</code></td>
+                        <td><code>/eos/user/1/key/go (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>「停止播放」 / 「Stop」</td>
-                        <td><code>Stop (Master Playback)</code></td>
-                        <td><code>/eos/key/stop</code></td>
+                        <td><code>Stop / Back</code></td>
+                        <td><code>/eos/user/1/key/stop (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>「跳到場景 5」 / 「Goto Cue 5」</td>
-                        <td><code>Goto Cue 5 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Goto Cue 5 Enter"</code></td>
+                        <td><code>Go_To_Cue 5 Enter</code></td>
+                        <td><code>/eos/user/1/newcmd = "Go_To_Cue 5 #"</code></td>
                     </tr>
                     <tr>
                         <td>「其他燈暗掉」 / 「Rem Dim」</td>
-                        <td><code>Rem Dim Enter</code></td>
-                        <td><code>/eos/key/rem_dim</code></td>
+                        <td><code>Rem Dim</code></td>
+                        <td><code>/eos/user/1/key/rem_dim (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
-                        <td>「悄悄歸位」 / 「Sneak」</td>
+                        <td>「悄悄釋放」 / 「Sneak」</td>
                         <td><code>Sneak Enter</code></td>
-                        <td><code>/eos/key/sneak</code></td>
+                        <td><code>/eos/user/1/key/sneak (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>「全部歸位」 / 「Home」</td>
                         <td><code>Home Enter</code></td>
-                        <td><code>/eos/key/home</code></td>
+                        <td><code>/eos/user/1/key/home (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
-                        <td>「換下一個燈」 / 「Next」</td>
+                        <td>「換下一盞燈」 / 「Next」</td>
                         <td><code>Next</code></td>
-                        <td><code>/eos/key/next</code></td>
+                        <td><code>/eos/user/1/key/next (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
-                        <td>「換上一個燈」 / 「Last」</td>
+                        <td>「換上一盞燈」 / 「Last」</td>
                         <td><code>Last</code></td>
-                        <td><code>/eos/key/last</code></td>
+                        <td><code>/eos/user/1/key/last (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
-                        <td>「套用顏色調色盤 3」</td>
-                        <td><code>Color Palette 3 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Color Palette 3 Enter"</code></td>
+                        <td>「套用顏色調色盤 3」（保留選燈）</td>
+                        <td><code>Color_Palette 3 Enter</code></td>
+                        <td><code>/eos/user/1/cmd = "Color_Palette 3 #"</code></td>
                     </tr>
                     <tr>
-                        <td>「套用對焦調色盤 1」</td>
-                        <td><code>Focus Palette 1 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Focus Palette 1 Enter"</code></td>
+                        <td>「套用對焦調色盤 1」（保留選燈）</td>
+                        <td><code>Focus_Palette 1 Enter</code></td>
+                        <td><code>/eos/user/1/cmd = "Focus_Palette 1 #"</code></td>
                     </tr>
                 </table>
             </section>
 
-            <!-- 15. 常見問題與故障排除 -->
+            <!-- 16. 常見問題與故障排除 -->
             <section id="troubleshoot">
-                <h2>15. 常見問題與故障排除 (FAQ)</h2>
+                <h2>16. 常見問題與故障排除 (FAQ)</h2>
 
                 <div class="warning-box">
-                    <h4>❓ Q1: 介面顯示「Disconnected from console」，按鍵無反應怎麼辦？</h4>
+                    <h4>❓ Q1: 頂部橫幅未顯示綠色「TCP 3032 雙向同步」或按鍵無反應？</h4>
                     <ul>
-                        <li><strong>檢查控台 IP</strong>：點擊設定 ⚙，確認控台 IP 是否正確（可在 Eos 控台按 <span class="kbd-key">About</span> 查詢控台實際 IP）。</li>
-                        <li><strong>檢查 Wi-Fi 網段</strong>：確認遙控裝置與控台連在同一個 Wi-Fi 路由器，且路由器未開啟「AP 隔離 (AP Isolation)」。</li>
-                        <li><strong>檢查 Eos Show Control 設定</strong>：確認 Eos 控台中的 <code>OSC RX</code> 與 <code>OSC TX</code> 均已開啟 (Enabled)，且連接埠為 <code>8000 / 8001</code>。</li>
+                        <li><strong>確認控台 IP 與 Wi-Fi 網段</strong>：在 Eos 控台按住 <span class="kbd-key">About</span> 查看控台實際 IP，並確認手機/電腦連在同一個 Wi-Fi 網段且未開啟路由器「AP 隔離」。</li>
+                        <li><strong>確認 Eos OSC 開關</strong>：進入 Eos <code>Setup &gt; System Settings &gt; Show Control &gt; OSC</code>，確認 <code>OSC RX</code> 與 <code>OSC TX</code> 已設為 <code>Enabled</code>（若使用 TCP 3032 無需在控台填寫手機 IP；若走 UDP 備援則確認連接埠為 <code>8000 / 8001</code>）。</li>
                     </ul>
                 </div>
 
                 <div class="info-box">
-                    <h4>❓ Q2: 語音輸入沒有反應或無法開啟麥克風？</h4>
+                    <h4>❓ Q2: 在 Direct Selects 點擊色盤 (CP) 時為何要先選燈？</h4>
                     <ul>
-                        <li><strong>瀏覽器麥克風權限</strong>：初次使用請允許瀏覽器存取「麥克風權限」。</li>
-                        <li><strong>HTTPS / Localhost 限制</strong>：若透過手機瀏覽器連線電腦 IP，部分瀏覽器需要 HTTPS 安全連線才能啟用 Web Speech API，推薦安裝本軟體專屬之 <strong>Android APK 原生應用</strong> 即可享有完全獨立的語音辨識功能。</li>
+                        <li>新版 Direct Selects 針對 <strong>IP / FP / CP / BP / Preset / FX</strong> 採用「保留選燈模式（<code>/eos/cmd</code>）」，讓您可以先點選 <code>Group</code> 或輸入 <code>Chan</code>，接著連續點擊多個調色盤立即套用，而不會把剛選好的燈號清空！</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h4>❓ Q3: Shutter 切刀監視器沒有顯示燈具型號或刀片角度方向相反？</h4>
+                    <ul>
+                        <li>請先在控台或 REMOTE 分頁選取一盞電腦裁切燈，接著進入 <strong>SHUTTER 分頁 &gt; ⚙️ 設定</strong>，點擊頂部 <strong><code>🔄 重新掃描控台</code></strong>（或 <strong><code>🌐 連線電腦版</code></strong> 同步既有設定）。</li>
+                        <li>將該型號第一盞燈設為基準後點選 <strong><code>⚙️ 設定切刀</code></strong>，即可在四分圓盤上拖曳調換 ABCD 刀片方位，並切換每片刀的 <code>CW / CCW</code> 自轉方向與 <code>100% / 50%</code> 切滿深度。</li>
                     </ul>
                 </div>
 
                 <div class="tip-box">
-                    <h4>❓ Q3: 如何在 Android 手機或 iPad / iPhone 上全螢幕使用？</h4>
+                    <h4>❓ Q4: 如何在 Android 手機或 iPad / iPhone 上獲得最佳全螢幕體驗？</h4>
                     <ul>
-                        <li><strong>Android 用戶</strong>：直接點擊目錄中的 <code>install_to_phone.bat</code> 將 <code>ETC_EOS_RFR.apk</code> 安裝至手機，即可享有極速原生體驗。</li>
-                        <li><strong>iOS (iPad / iPhone) 用戶</strong>：在 Safari 中開啟網址，點擊「分享」按鈕並選擇「<strong>加入主畫面 (Add to Home Screen)</strong>」，即可像原生 App 一樣以 100% 全螢幕橫向運行。</li>
+                        <li><strong>Android 裝置</strong>：建議直接安裝專案隨附之原生 <code>ETC_EOS_RFR.apk</code>（可執行 <code>install_to_phone.bat</code> 一鍵安裝），免開電腦即可直接透過 TCP 3032 連線控台並支援原生語音串流。</li>
+                        <li><strong>iOS (iPad / iPhone) 與平板</strong>：以 Safari 開啟電腦端 <code>http://[電腦IP]:8080</code>，點擊「分享」→「<strong>加入主畫面 (Add to Home Screen)</strong>」，或點擊介面右上角 <code>⛶</code> 全螢幕按鈕即可 100% 沉浸式橫向控燈。</li>
                     </ul>
                 </div>
             </section>
@@ -1355,9 +1406,9 @@
 
         <!-- 頁尾宣告 -->
         <footer class="footer">
-            <p><strong>ETC EOS OSC RFR Controller</strong> · Professional Lighting Control System</p>
-            <p>相容 ETC Eos Apex, Gio, Ion Xe, Element 2, ETCnomad (OSC 1.0 Specification)</p>
-            <p class="copy">© 2026 ETC OSC RFR Project. 保留所有權利。</p>
+            <p><strong>ETC EOS OSC RFR Controller</strong> · Professional Lighting Control &amp; Adaptive Shutter System</p>
+            <p>相容 ETC Eos Apex, Gio, Ion Xe, Element 2, ETCnomad (TCP 3032 OSC 1.0/1.1 &amp; UDP 8000/8001)</p>
+            <p class="copy">&copy; 2026 ETC OSC RFR Project. 保留所有權利。</p>
         </footer>
     </div>
 

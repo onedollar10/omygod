@@ -108,7 +108,7 @@
         .header .subtitle {
             font-size: 1.25em;
             color: #94a3b8;
-            max-width: 850px;
+            max-width: 860px;
             margin: 0 auto 15px auto;
         }
 
@@ -139,12 +139,25 @@
             color: #38bdf8;
         }
 
+        .new-pill {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #ffffff;
+            font-size: 0.72em;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            vertical-align: middle;
+            margin-left: 6px;
+            letter-spacing: 0.5px;
+        }
+
         /* Content Layout */
         .content {
             padding: 50px 45px;
         }
 
-        /* Table of Contents */
+        /* TOC */
         .toc {
             background: #f8fafc;
             padding: 30px;
@@ -158,12 +171,16 @@
         .toc h2 {
             color: #0f172a;
             font-size: 1.5em;
-            margin-bottom: 20px;
+            margin: 0 0 20px 0;
             display: flex;
             align-items: center;
             gap: 10px;
             border-bottom: 2px solid #e2e8f0;
             padding-bottom: 10px;
+        }
+
+        .toc h2::after {
+            display: none;
         }
 
         .toc-grid {
@@ -174,10 +191,12 @@
 
         .toc ul {
             list-style: none;
+            margin: 0;
         }
 
         .toc li {
             padding: 6px 0;
+            margin: 0;
         }
 
         .toc a {
@@ -207,6 +226,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         h2::after {
@@ -249,7 +269,7 @@
             margin-bottom: 8px;
         }
 
-        /* Feature Cards */
+        /* Feature Grid */
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -287,8 +307,9 @@
 
         .feature-card h4 {
             color: #0f172a;
+            margin-top: 0;
             margin-bottom: 10px;
-            font-size: 1.2em;
+            font-size: 1.18em;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -301,7 +322,7 @@
             line-height: 1.6;
         }
 
-        /* Screenshot Cards */
+        /* Screenshot Container */
         .screenshot {
             background: #0b1329;
             border-radius: 16px;
@@ -332,7 +353,7 @@
             color: #38bdf8;
         }
 
-        /* Tables */
+        /* Table */
         table {
             width: 100%;
             border-collapse: separate;
@@ -372,7 +393,7 @@
             background: #f1f5f9;
         }
 
-        /* Callout Boxes */
+        /* Boxes */
         .step-box, .info-box, .warning-box, .tip-box {
             padding: 22px 24px;
             margin: 24px 0;
@@ -445,7 +466,7 @@
             gap: 8px;
         }
 
-        /* Code & Keypad Badges */
+        /* Code & Keycap Tags */
         code {
             background: #f1f5f9;
             color: #0f172a;
@@ -501,7 +522,7 @@
             margin-top: 15px;
         }
 
-        /* Back to top */
+        /* Back to Top */
         .back-to-top {
             position: fixed;
             bottom: 30px;
@@ -537,7 +558,12 @@
             }
 
             .header {
-                padding: 35px 20px;
+                padding: 45px 20px 35px 20px;
+            }
+
+            .lang-toggle {
+                position: static;
+                margin-bottom: 15px;
             }
 
             .header h1 {
@@ -565,14 +591,7 @@
         <header class="header">
             <a href="ETC_EOS_RFR_Manual.html" class="lang-toggle">繁體中文版 🇹🇼</a>
             <h1>ETC EOS OSC RFR Controller</h1>
-            <p class="subtitle">High-Performance Professional Remote Focus Remote (RFR) for ETC Eos Family Consoles</p>
-            <div class="badge-container">
-                <span class="badge highlight">⚡ OSC UDP 8000 / 8001 Bi-Directional Bridge</span>
-                <span class="badge">🎙️ Gemini AI 3.1 Live Voice Control</span>
-                <span class="badge">🎛️ 11 Parameter Categories & Precision Encoders</span>
-                <span class="badge">🎨 CIE 1931 Color Chromaticity Picker</span>
-                <span class="badge">📱 Windows / Android APK / iOS PWA</span>
-            </div>
+            <p class="subtitle">Flagship Bi-Directional Wireless Remote Focus &amp; Adaptive Framing Shutter System for ETC Eos Family Consoles</p>
         </header>
 
         <div class="content">
@@ -581,132 +600,150 @@
                 <h2>📑 Table of Contents</h2>
                 <div class="toc-grid">
                     <ul>
-                        <li><a href="#intro">1. Introduction & System Architecture</a></li>
-                        <li><a href="#quickstart">2. Quick Start Guide (run.bat)</a></li>
+                        <li><a href="#intro">1. Introduction &amp; Dual-Track Architecture</a></li>
+                        <li><a href="#quickstart">2. Quick Start &amp; Zero-Config TCP 3032 Setup</a></li>
                         <li><a href="#osc-setup">3. ETC Eos Console OSC Configuration</a></li>
                         <li><a href="#remote-tab">4. REMOTE Tab: 72-Key Standard Keypad</a></li>
                         <li><a href="#focus-tab">5. FOCUS Tab: Integrated Focus Workspace</a></li>
-                        <li><a href="#encoders-tab">6. ENCODERS Tab: 8 Rotary Wheels</a></li>
-                        <li><a href="#encoder-settings">7. 🎛️ Encoder Customization & Step Sizes</a></li>
+                        <li><a href="#encoders-tab">6. ENCODERS Tab: 8 Wheels &amp; New Layouts 1~10</a></li>
+                        <li><a href="#encoder-settings">7. 🎛️ Encoder Customization &amp; Step Sizes</a></li>
+                        <li><a href="#openfade-tab">8. OPENFADE Tab: 3-Column Simultaneous Desk</a></li>
                     </ul>
                     <ul>
-                        <li><a href="#openfade-tab">8. OPENFADE Tab: 3-Column Simultaneous Desk</a></li>
                         <li><a href="#cie-color-tab">9. CIE COLOR Tab: CIE 1931 Color Studio</a></li>
-                        <li><a href="#effects-tab">10. EFFECTS Tab: FX Faders & Matrix</a></li>
-                        <li><a href="#direct-selects-tab">11. DIRECT SELECTS Tab: Matrix & Presets</a></li>
-                        <li><a href="#playback-tab">12. PLAYBACK Tab: 10 Faders & Cue Master</a></li>
-                        <li><a href="#voice-gemini">13. 🎙️ Voice Recognition & Gemini AI Brain</a></li>
-                        <li><a href="#syntax-ref">14. EOS Command Syntax & Voice Reference</a></li>
-                        <li><a href="#troubleshoot">15. Troubleshooting & FAQ</a></li>
+                        <li><a href="#effects-tab">10. EFFECTS Tab: Absolute FX Faders &amp; Matrix</a></li>
+                        <li><a href="#direct-selects-tab">11. DIRECT SELECTS Tab: 40-Tile Smart Matrix</a></li>
+                        <li><a href="#playback-tab">12. PLAYBACK Tab: 10 1:1 Faders &amp; Page Switcher</a></li>
+                        <li><a href="#shutter-tab">13. 🔪 SHUTTER Tab: Adaptive Shutter Monitor</a></li>
+                        <li><a href="#voice-gemini">14. 🎙️ Voice Control &amp; Gemini Live AI Brain</a></li>
+                        <li><a href="#syntax-ref">15. EOS Command Syntax &amp; Voice Reference</a></li>
+                        <li><a href="#troubleshoot">16. Troubleshooting &amp; FAQ</a></li>
                     </ul>
                 </div>
             </div>
 
             <!-- 1. Introduction & Architecture -->
             <section id="intro">
-                <h2>1. Introduction & System Architecture</h2>
-                <p><strong>ETC EOS OSC RFR Controller</strong> is an advanced, full-featured remote focus remote application engineered for the entire ETC Eos console family (including Apex, Gio, Ion Xe, Element 2, and ETCnomad). It delivers zero-latency bi-directional OSC communication, live console status feedback, customizable rotary encoders, motorized-style fader banks, CIE 1931 chromaticity diagram color mixing, and state-of-the-art <strong>Gemini 3.1 Live AI natural language understanding</strong>.</p>
+                <h2>1. Introduction &amp; Dual-Track Architecture</h2>
+                <p><strong>ETC EOS OSC RFR Controller</strong> is a flagship wireless remote focus and live busking workstation built for the entire ETC Eos console family (Apex, Gio, Ion Xe, Element 2, and ETCnomad). The latest release introduces <strong>native TCP 3032 persistent RFR bi-directional synchronization</strong> (eliminating the need to configure mobile TX IP addresses on the console), an all-new <strong>standalone Adaptive Framing Shutter Monitor</strong>, a <strong>40-tile smart-routing Direct Selects matrix</strong>, <strong>10 1:1 console-synced faders with instant page switching</strong>, and a multi-tool <strong>Gemini Live WebSocket AI semantic pipeline</strong>.</p>
 
                 <div class="screenshot">
                     <img src="images/01_remote_main.png" alt="REMOTE Tab Main Interface">
-                    <div class="screenshot-caption">Figure 1: ETC EOS OSC RFR Main Controller Interface (REMOTE 72-Key Keypad & Live Status Display)</div>
+                    <div class="screenshot-caption">Figure 1: Latest ETC EOS OSC RFR Interface (TCP 3032 Sync Banner, 9 Navigation Tabs, Live Display Panel &amp; 72-Key Keypad)</div>
                 </div>
 
-                <h3>Key System Highlights</h3>
+                <h3>Nine Core Highlights</h3>
                 <div class="feature-grid">
                     <div class="feature-card">
-                        <h4>⌨️ 72-Key Professional Keypad</h4>
-                        <p>Exact 1:1 hardware replication of ETC Eos syntax keys including Live, Sneak, Rem Dim, Palettes, Sub, and Update.</p>
+                        <h4>🟢 TCP 3032 Zero-Config Sync</h4>
+                        <p>Connects via official TCP Port 3032 (auto-detecting OSC 1.0 Packet Length and OSC 1.1 SLIP) with automatic subscription—no phone IP entry needed on Eos, with seamless UDP 8000/8001 fallback.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎛️ 8 Precision Rotary Encoders</h4>
-                        <p>Supports 11 parameter categories and over 60 fixtures attributes: Position, CMY, RGB, Optics, Framing Shutters, and Augment3d 3D space.</p>
+                        <h4>🔪 Adaptive Shutter Monitor</h4>
+                        <p>Real-time 2D beam &amp; 4-blade ABCD geometry projection with Pan/Tilt view-adaptive rotation, baseline group inheritance, draggable 4-quadrant mapping, and desktop project sync.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎨 CIE 1931 Color Picker</h4>
-                        <p>High-resolution chromaticity diagram with P1/P2 dual-point fan gradients, and 3200K / 5600K / Primary color chip presets.</p>
+                        <h4>⌨️ 72-Key Pulse-Safe Keypad</h4>
+                        <p>Exact 1:1 Eos physical key layout using 40ms precision key-pulse release to prevent stuck keys or cleared command lines, plus live LIVE/BLIND/PATCH mode tracking.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎚️ 10 Fader Tracks & FX Matrix</h4>
-                        <p>Submaster, Cue List, and Grandmaster fader tracks paired with Size, Rate, Trail, and Grouping absolute effect faders.</p>
+                        <h4>🎛️ 8 Encoders &amp; Layouts 1~10</h4>
+                        <p>Overhauled 10 production-ready layouts spanning 11 categories (60+ parameters), 6x discrete wheel acceleration, and unsupported-parameter Home protection.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🎙️ Gemini AI Voice Control</h4>
-                        <p>Dual-engine natural language voice control combining 1ms offline regex parser with Gemini 3.1 Live cloud intelligence.</p>
+                        <h4>🔲 40-Tile Smart Direct Selects</h4>
+                        <p>2 Banks × 20 tiles (40 total) supporting 14 target types, P1~P50 (#1~1000) page jumper, and smart channel-preserving vs. clean-command routing.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>📱 Cross-Platform Ecosystem</h4>
-                        <p>Native Windows PC desktop web server, Android APK native app, and iOS full-screen PWA home screen application.</p>
+                        <h4>🎚️ 10 1:1 Console Faders</h4>
+                        <p>10 full-height motorized-style faders following Eos fader wings 1:1 (live names &amp; levels), equipped with Stop/Fire buttons and a P1~P10 quick page sidebar.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎨 OpenFade &amp; CIE 1931 Desk</h4>
+                        <p>3-column simultaneous desk combining faders, confirmation-safe FAN modes (Center / Reverse / Mirror + OK single-shot send), dual-point CIE 1931 gradients, and 5-ch FX matrix.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🎙️ Gemini Live AI Voice</h4>
+                        <p>Combines a 1ms offline regex parser with Gemini Live WebSocket multi-tool reasoning for intensity, Pan/Tilt, Gel colors, Gobos, framing shutters, and status queries.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>📱 True Cross-Platform</h4>
+                        <p>Runs standalone on Android via native dual-track OSC APK, or on Windows/macOS/iPad/iOS via the ultra-low-latency Python HTTP/SSE bridge server.</p>
                     </div>
                 </div>
             </section>
 
             <!-- 2. Quick Start Guide -->
             <section id="quickstart">
-                <h2>2. Quick Start Guide (run.bat)</h2>
-                <p>The controller runs on an ultra-lightweight standalone Python bridge server. You can launch the system with a single click using <code>run.bat</code>:</p>
+                <h2>2. Quick Start &amp; Zero-Config TCP 3032 Setup</h2>
+                <p>You can connect <strong>directly from an Android phone/tablet without a PC</strong> using the native APK, or run the lightweight Python bridge server (<code>server.py</code> / <code>run.bat</code>) on Windows/macOS to serve desktop browsers and iPads via real-time SSE streaming:</p>
 
                 <div class="step-box">
-                    <h4>🚀 Windows Launch Procedure</h4>
+                    <h4>🚀 Launch &amp; Connection Procedure</h4>
                     <ol>
-                        <li>Double-click <code>run.bat</code> in the root directory.</li>
-                        <li>The standalone Python server will initialize and listen on HTTP Port <code>8080</code>.</li>
-                        <li>Open Chrome, Edge, Safari, or tablet browser at <code>http://localhost:8080</code> (or your LAN IP, e.g. <code>http://192.168.1.100:8080</code>).</li>
-                        <li>Click the <strong>Settings (⚙)</strong> gear icon in the top right corner, input your ETC Console IP, and click Save to connect!</li>
+                        <li><strong>Android Native App</strong>: Install and open <code>ETC_EOS_RFR.apk</code>. <strong>Windows / Web Edition</strong>: Double-click <code>run.bat</code> (starts HTTP/SSE server on Port <code>8080</code>) and open <code>http://localhost:8080</code> or your LAN IP in Chrome/Edge/Safari.</li>
+                        <li>Tap the <strong>Settings (⚙)</strong> gear icon in the top-right corner.</li>
+                        <li>Enter your ETC console or ETCnomad IP address in <strong>Console IP</strong> (e.g., <code>192.168.31.49</code>).</li>
+                        <li>Click <strong>Save &amp; Connect</strong>! The app automatically connects to <strong>TCP Port 3032</strong> and subscribes to all console feedback—no need to enter your phone's IP on the console!</li>
                     </ol>
                 </div>
 
                 <div class="screenshot">
                     <img src="images/09_settings_modal.png" alt="ETC EOS OSC Connection Settings Modal">
-                    <div class="screenshot-caption">Figure 2: ETC EOS OSC Connection & Configuration Modal (Settings)</div>
+                    <div class="screenshot-caption">Figure 2: Updated Connection &amp; System Settings Modal (TCP 3032 Auto-Sync, UDP Fallback Ports, User Isolation &amp; Gemini Live Model)</div>
                 </div>
 
                 <h3>Configuration Parameters Reference</h3>
                 <table>
                     <tr>
-                        <th style="width: 25%;">Setting Field</th>
+                        <th style="width: 26%;">Setting Field</th>
                         <th style="width: 20%;">Default Value</th>
-                        <th style="width: 55%;">Description & Usage</th>
+                        <th style="width: 54%;">Description &amp; Usage</th>
                     </tr>
                     <tr>
                         <td><strong>Console IP Address</strong></td>
                         <td><code>192.168.31.49</code></td>
-                        <td>The IP address of your ETC Eos console or ETCnomad workstation in the local network.</td>
+                        <td>LAN IP of your ETC Eos console or ETCnomad PC. <strong>Automatically establishes a TCP 3032 bi-directional session without configuring mobile TX IP on the console.</strong></td>
                     </tr>
                     <tr>
-                        <td><strong>OSC Send Port</strong></td>
+                        <td><strong>UDP Fallback Send Port</strong></td>
                         <td><code>8000</code></td>
-                        <td>UDP port used to send OSC commands to the ETC console (default 8000).</td>
+                        <td>Fallback UDP destination port used automatically only if TCP 3032 is unavailable (prevents duplicate packet firing).</td>
                     </tr>
                     <tr>
-                        <td><strong>OSC Listen Port</strong></td>
+                        <td><strong>UDP Fallback Listen Port</strong></td>
                         <td><code>8001</code></td>
-                        <td>UDP port on which this software receives status feedback from the ETC console.</td>
+                        <td>Shared UDP socket listen port for receiving Eos feedback when operating in UDP fallback mode.</td>
                     </tr>
                     <tr>
                         <td><strong>User Number</strong></td>
-                        <td><code>User 1</code></td>
-                        <td>Eos User ID (1~99). Multiple operators can use different User IDs simultaneously without collision.</td>
+                        <td><code>User 1 (Primary)</code></td>
+                        <td>Supports <code>User 1 ~ 6</code> and <code>User 0 (Auto / Background)</code> with strict user packet isolation for multi-operator teams.</td>
                     </tr>
                     <tr>
                         <td><strong>Voice Language</strong></td>
                         <td><code>zh-TW / en-US</code></td>
-                        <td>Speech recognition language model (Traditional Chinese, Mandarin, English US).</td>
+                        <td>Speech recognition language (Traditional Chinese, Mandarin <code>zh-CN</code>, or English US <code>en-US</code>).</td>
                     </tr>
                     <tr>
                         <td><strong>Gemini API Key</strong></td>
-                        <td>Pre-configured</td>
-                        <td>Google AI Studio API key driving Gemini 3.1 Live real-time conversational lighting commands.</td>
+                        <td>User Key / Built-in</td>
+                        <td>Google AI Studio API key (<code>AIzaSy...</code>) powering standalone cloud conversational lighting control.</td>
                     </tr>
                     <tr>
-                        <td><strong>Haptic & Audio Feedback</strong></td>
-                        <td><code>Enabled</code></td>
-                        <td>Provides tactile vibration and click audio feedback when tapping buttons.</td>
+                        <td><strong>AI Semantic Model</strong></td>
+                        <td><code>gemini-3.8-live</code></td>
+                        <td>Target Gemini Live WebSocket model ID (backed automatically by a <code>gemini-2.5-flash</code> REST fallback).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Feedback &amp; AI Toggles</strong></td>
+                        <td><code>All Enabled</code></td>
+                        <td>Independent checkboxes for Gemini AI Dimming, Haptic Vibration Feedback, and Button Click Audio.</td>
                     </tr>
                     <tr>
                         <td><strong>Command Simulation</strong></td>
                         <td>-</td>
-                        <td>Instant test field to type voice phrases or sentences and preview parsed OSC output commands.</td>
+                        <td>Type any natural phrase (e.g., <code>1 thru 5 at 80</code>) and click Test to immediately verify semantic parsing and OSC dispatch.</td>
                     </tr>
                 </table>
             </section>
@@ -714,94 +751,90 @@
             <!-- 3. ETC Eos Console OSC Configuration -->
             <section id="osc-setup">
                 <h2>3. ETC Eos Console OSC Configuration</h2>
-                <p>To enable seamless bi-directional communication between your ETC Eos console (or ETCnomad) and this controller, configure the console as follows:</p>
+                <p>With native <strong>TCP 3032 RFR subscription support</strong>, setting up your ETC Eos console takes just seconds—and you never have to update your phone's IP address on the console when DHCP leases change!</p>
 
                 <div class="step-box">
-                    <h4>🛠️ ETC Eos Console Setup Steps</h4>
+                    <h4>🛠️ Recommended: Zero-Config TCP 3032 Setup (No Phone IP Required)</h4>
                     <ol>
-                        <li>On the Eos console, press <span class="kbd-key">Displays</span> (or open Browser) → select <strong>Setup</strong>.</li>
-                        <li>Navigate to <strong>System Settings</strong> → choose <strong>Show Control</strong>.</li>
-                        <li>Under the <strong>OSC</strong> tab, configure the following parameters:
-                            <ul style="margin-top: 8px;">
-                                <li><strong>OSC RX (Receive)</strong>: Set to <code>Enabled</code>.</li>
-                                <li><strong>OSC TX (Transmit)</strong>: Set to <code>Enabled</code>.</li>
-                                <li><strong>OSC UDP RX Port</strong>: Set to <code>8000</code> (matches Send Port).</li>
-                                <li><strong>OSC UDP TX Port</strong>: Set to <code>8001</code> (matches Listen Port).</li>
-                                <li><strong>OSC UDP TX IP Address</strong>: Enter the IP of this PC/phone, or set to <code>255.255.255.255</code> (Broadcast).</li>
-                                <li><strong>String RX / TX</strong>: Set to <code>Enabled</code>.</li>
-                            </ul>
-                        </li>
-                        <li>Return to Live view. The top connection status banner will turn green: <span style="color:#00ff88; font-weight:bold;">Connected to Eos at [IP]:8000</span>.</li>
+                        <li>On your Eos console, open <strong>Browser</strong> or press <span class="kbd-key">Displays</span> → select <strong>Setup</strong>.</li>
+                        <li>Go to <strong>System Settings</strong> → <strong>Show Control</strong> → <strong>OSC</strong> tab.</li>
+                        <li>Set <strong>OSC RX</strong> and <strong>OSC TX</strong> to <code>Enabled</code> (and ensure Third Party OSC / WiFi Remote TCP 3032 is enabled in network settings).</li>
+                        <li><strong>Leave OSC UDP TX IP Address blank if desired!</strong> Upon connecting, the RFR app automatically sends <code>/eos/subscribe</code>, <code>/eos/user/&lt;n&gt;/subscribe</code>, and <code>/eos/fader/1/config/1/10</code> over TCP 3032, auto-negotiating OSC 1.0 (4-byte Packet Length) or OSC 1.1 (SLIP Framing).</li>
                     </ol>
                 </div>
 
+                <div class="info-box">
+                    <h4>🔄 Optional: Legacy UDP 8000 / 8001 Fallback Setup</h4>
+                    <p>If TCP 3032 is blocked on your network, configure <code>OSC UDP RX Port = 8000</code>, <code>OSC UDP TX Port = 8001</code>, and set <code>OSC UDP TX IP Address</code> to your controller's IP (or subnet broadcast). Whenever TCP 3032 is offline, the controller seamlessly falls back to UDP.</p>
+                </div>
+
                 <div class="warning-box">
-                    <h4>⚠️ Network & Firewall Note</h4>
-                    <p>Ensure that both the controller device and the ETC console are connected to the same Wi-Fi router or subnet. In Windows, ensure the Windows Defender Firewall allows incoming/outgoing UDP traffic on ports 8000 and 8001.</p>
+                    <h4>⚠️ Network &amp; Firewall Notes</h4>
+                    <p>Ensure your mobile device/PC and the ETC console share the same Wi-Fi/LAN subnet with "AP / Client Isolation" disabled on the router. On Windows, allow Python through Windows Defender Firewall on first launch.</p>
                 </div>
             </section>
 
             <!-- 4. REMOTE Tab -->
             <section id="remote-tab">
                 <h2>4. REMOTE Tab: 72-Key Standard Keypad</h2>
-                <p>The <strong>REMOTE Tab</strong> is the primary programming workstation. It replicates all 72 physical keys from an authentic ETC Eos console alongside a dedicated Master Playback box.</p>
+                <p>The <strong>REMOTE Tab</strong> is the primary programming surface, replicating all 72 standard ETC Eos keys, a large Voice trigger button, and a Master Playback monitor. Every keystroke uses a <strong>40ms precision pulse (1.0 press ➔ 40ms ➔ 0.0 release)</strong> to prevent stuck keys or accidentally cleared command lines over Wi-Fi.</p>
 
                 <div class="screenshot">
                     <img src="images/01_remote_main.png" alt="REMOTE Keypad Layout">
-                    <div class="screenshot-caption">Figure 3: REMOTE Tab (Live Command Line + 72-Key Keypad + Master Playback)</div>
+                    <div class="screenshot-caption">Figure 3: REMOTE Tab (Dynamic Mode Command Line + 72-Key Keypad + Live Master Playback Status)</div>
                 </div>
 
                 <h3>Live Display Status Bar</h3>
                 <table>
                     <tr>
-                        <th>Cell Label</th>
-                        <th>Format</th>
-                        <th>Function Description</th>
+                        <th style="width: 22%;">Display Field</th>
+                        <th style="width: 28%;">Sample Output</th>
+                        <th style="width: 50%;">Function Description</th>
                     </tr>
                     <tr>
-                        <td><strong>LIVE Command Line</strong></td>
-                        <td><code>LIVE: [Command] _</code></td>
-                        <td>Real-time display of active syntax string (e.g. <code>Chan 1 Thru 10 At Full Enter</code>).</td>
+                        <td><strong>Dynamic Command Line</strong></td>
+                        <td><code>LIVE: Chan 101 Thru 104 At Full #</code></td>
+                        <td>Automatically switches badge between <code>LIVE:</code>, <code>BLIND:</code>, <code>PATCH:</code>, and <code>SETUP:</code> while stripping redundant cue prefixes for clean readability.</td>
                     </tr>
                     <tr>
                         <td><strong>Chan</strong></td>
-                        <td><code>Chan: 1</code></td>
-                        <td>Currently selected fixture channel number.</td>
+                        <td><code>Chan: 101</code></td>
+                        <td>Currently selected primary fixture channel number.</td>
                     </tr>
                     <tr>
                         <td><strong>Level</strong></td>
-                        <td><code>Level: 100%</code></td>
-                        <td>Live intensity output percentage of the selected channel.</td>
+                        <td><code>Level: % 100</code></td>
+                        <td>Real-time intensity percentage of the active channel.</td>
                     </tr>
                     <tr>
-                        <td><strong>Patch</strong></td>
-                        <td><code>Patch: 1/1</code></td>
-                        <td>DMX Universe and Address assigned to the selected channel.</td>
+                        <td><strong>Patch &amp; Fixture</strong></td>
+                        <td><code>Patch: 2/1 (SolaFrame)</code></td>
+                        <td>Displays DMX Universe/Address alongside the patched fixture model name.</td>
                     </tr>
                     <tr>
                         <td><strong>Info</strong></td>
-                        <td><code>Info: Ready</code></td>
-                        <td>System messages, macro execution prompts, or encoder layout notifications.</td>
+                        <td><code>Info: TCP 3032 Ready</code></td>
+                        <td>Displays transport protocol status, fader page notifications, encoder assignments, and voice feedback.</td>
                     </tr>
                 </table>
 
                 <h3>Keypad Functional Zones</h3>
                 <div class="feature-grid">
                     <div class="feature-card">
-                        <h4>🟦 Syntax & Mode Keys</h4>
-                        <p><span class="kbd-key green">LIVE</span> <span class="kbd-key">SNEAK</span> <span class="kbd-key">REM DIM</span> <span class="kbd-key">HOME</span> <span class="kbd-key">HIGHLIGHT</span> <span class="kbd-key">FAN</span>.</p>
+                        <h4>🟦 Syntax &amp; Mode Keys</h4>
+                        <p><span class="kbd-key green">LIVE</span> <span class="kbd-key">SNEAK</span> <span class="kbd-key">REM DIM</span> <span class="kbd-key">HOME</span> <span class="kbd-key">HIGHLIGHT</span> <span class="kbd-key">FAN</span> <span class="kbd-key">CAPTURE</span> <span class="kbd-key">PARK</span>.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🟨 Palette Target Keys</h4>
-                        <p><span class="kbd-key">INT PALETTE</span> <span class="kbd-key">FOCUS PALETTE</span> <span class="kbd-key">COLOR PALETTE</span> <span class="kbd-key">BEAM PALETTE</span> <span class="kbd-key">PRESET</span>.</p>
+                        <h4>🟨 Palettes &amp; Recording</h4>
+                        <p><span class="kbd-key">INT PALETTE</span> <span class="kbd-key">FOCUS PALETTE</span> <span class="kbd-key">COLOR PALETTE</span> <span class="kbd-key">BEAM PALETTE</span> <span class="kbd-key">PRESET</span>, paired with <span class="kbd-key">RECORD</span> &amp; <span class="kbd-key">UPDATE</span>.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>🔢 Numeric & Modifier Keys</h4>
-                        <p><span class="kbd-key">0</span> ~ <span class="kbd-key">9</span>, <span class="kbd-key">THRU</span>, <span class="kbd-key">+</span>, <span class="kbd-key">-</span>, <span class="kbd-key">/</span>, <span class="kbd-key">.</span>, <span class="kbd-key">AT</span>, <span class="kbd-key">FULL</span>, <span class="kbd-key">OUT</span>, <span class="kbd-key">+%</span>, <span class="kbd-key">-%</span>.</p>
+                        <h4>🔢 Numeric &amp; Selection Keys</h4>
+                        <p><span class="kbd-key">0</span> ~ <span class="kbd-key">9</span>, <span class="kbd-key">THRU</span>, <span class="kbd-key">+</span>, <span class="kbd-key">-</span>, <span class="kbd-key">/</span>, <span class="kbd-key">.</span>, <span class="kbd-key">AT</span>, <span class="kbd-key">FULL</span>, <span class="kbd-key">OUT</span>, <span class="kbd-key">+%</span>, <span class="kbd-key">-%</span>, <span class="kbd-key">SELECT LAST / MANUAL / ACTIVE</span>.</p>
                     </div>
                     <div class="feature-card">
-                        <h4>▶️ Playback & Execution</h4>
-                        <p><span class="kbd-key green">GO (Triangle)</span>, <span class="kbd-key red">STOP / BACK (Square)</span>, with real-time Active & Pending Cue displays.</p>
+                        <h4>▶️ Master Playback</h4>
+                        <p>Tracks <code>List : Master</code> Active Cue and Pending Cue in real time with dedicated <span class="kbd-key red">STOP / BACK (Square)</span> and <span class="kbd-key green">GO (Triangle)</span> buttons.</p>
                     </div>
                 </div>
             </section>
@@ -809,146 +842,137 @@
             <!-- 5. FOCUS Tab -->
             <section id="focus-tab">
                 <h2>5. FOCUS Tab: Integrated Focus Workspace</h2>
-                <p>The <strong>FOCUS Tab</strong> is tailored for on-stage electricians and riggers during fixture focusing. It harmoniously places <strong>4 vital encoders</strong>, <strong>8 Mini Direct Select tiles</strong>, and a <strong>central syntax numpad</strong> onto one unified screen.</p>
+                <p>The <strong>FOCUS Tab</strong> is engineered for on-stage focus sessions, placing <strong>4 essential encoders (Int / Pan / Zoom / Tilt)</strong>, <strong>8 Mini Direct Select tiles</strong>, and a <strong>streamlined focusing numpad</strong> onto one ergonomic screen.</p>
 
                 <div class="screenshot">
                     <img src="images/02_focus_tab.png" alt="FOCUS Tab Interface">
-                    <div class="screenshot-caption">Figure 4: FOCUS Tab (Left Int/Pan Wheels + Center Mini Direct Selects & Numpad + Right Zoom/Tilt Wheels)</div>
+                    <div class="screenshot-caption">Figure 4: FOCUS Tab (Left Int/Pan Wheels + Center Mini Direct Selects &amp; Numpad featuring SNEAK + Right Zoom/Tilt Wheels)</div>
                 </div>
 
-                <h3>Workspace Columns Overview</h3>
+                <h3>Workspace Layout Overview</h3>
                 <table>
                     <tr>
                         <th style="width: 25%;">Section Name</th>
-                        <th style="width: 25%;">Screen Position</th>
-                        <th style="width: 50%;">Controls & Functions</th>
+                        <th style="width: 23%;">Screen Position</th>
+                        <th style="width: 52%;">Controls &amp; Highlights</th>
                     </tr>
                     <tr>
                         <td><strong>Left Encoder Column</strong></td>
-                        <td>Left vertical side</td>
-                        <td>Top: <strong>Intensity Encoder</strong>; Bottom: <strong>Pan Encoder</strong>; Center: <code>LAST</code> & <code>SELECT MANUAL</code> navigation buttons.</td>
+                        <td>Left vertical column</td>
+                        <td>Top: <strong>Int (Intensity)</strong>; Bottom: <strong>Pan</strong>; Center: <code>LAST</code> and <code>SELECT MANUAL</code> quick-selection keys.</td>
                     </tr>
                     <tr>
                         <td><strong>Mini Direct Selects</strong></td>
-                        <td>Center top (4x2 grid)</td>
-                        <td>8 instant Group selection tiles with <code>SELECT</code> category switch and <code>▲ / ▼</code> page navigation.</td>
+                        <td>Center top (4×2 grid)</td>
+                        <td>8 quick-access tiles (default <code>Group 1 ~ 8</code>) with <code>SELECT</code> category configuration and <code>▲ / ▼</code> paging.</td>
                     </tr>
                     <tr>
-                        <td><strong>Center Focusing Numpad</strong></td>
-                        <td>Center bottom (7x5 grid)</td>
-                        <td>Compact numpad with 0~9, Cue, Record, Thru, Sub, Group, Full, Level, Delay, Time, Clear, At, Enter.</td>
+                        <td><strong>Center Focus Keypad</strong></td>
+                        <td>Center bottom (7×5 grid)</td>
+                        <td>Includes 0~9, Cue, Record, Record Only, Update, Focus/Beam Palette, Rem Dim, Out, Full, Level, At, Enter, <strong>now featuring <code>SNEAK</code> in the top-right corner</strong> (replacing MARK) so electricians can smoothly release manual focus values with one tap!</td>
                     </tr>
                     <tr>
                         <td><strong>Right Encoder Column</strong></td>
-                        <td>Right vertical side</td>
-                        <td>Top: <strong>Zoom Encoder</strong>; Bottom: <strong>Tilt Encoder</strong>; Center: <code>SELECT LAST</code> & <code>NEXT</code> fixture buttons.</td>
+                        <td>Right vertical column</td>
+                        <td>Top: <strong>Zoom</strong>; Bottom: <strong>Tilt</strong>; Center: <code>SELECT LAST</code> and <code>NEXT</code> buttons for rapid fixture-by-fixture stepping.</td>
                     </tr>
                 </table>
             </section>
 
             <!-- 6. ENCODERS Tab -->
             <section id="encoders-tab">
-                <h2>6. ENCODERS Tab: 8 Rotary Wheels</h2>
-                <p>The <strong>ENCODERS Tab</strong> provides 8 full-size rotary virtual wheels supporting circular drag, vertical touch gestures, and mouse wheel rotation, complemented by <strong>Layout 1~10</strong> instant preset switches.</p>
+                <h2>6. ENCODERS Tab: 8 Wheels &amp; New Layouts 1~10</h2>
+                <p>The <strong>ENCODERS Tab</strong> delivers 8 full-size rotary wheels supporting circular drag and vertical slide gestures. All <strong>10 central LAYOUT presets</strong> have been completely overhauled for modern moving lights, adding <strong>smart OSC parameter aliasing</strong> and <strong>unsupported-attribute Home protection</strong> (preventing accidental full-fixture Home commands when tapping Home on an attribute a fixture lacks).</p>
 
                 <div class="screenshot">
                     <img src="images/03_encoders_tab.png" alt="ENCODERS Tab">
-                    <div class="screenshot-caption">Figure 5: ENCODERS Tab (4 Left Wheels + Center Layout 1~10 + 4 Right Wheels + Top Number Bar)</div>
+                    <div class="screenshot-caption">Figure 5: ENCODERS Tab (Top Quick Number Bar + 8 Precision Wheels + Central Overhauled Layouts 1~10)</div>
                 </div>
 
-                <h3>Top Quick Number Bar</h3>
-                <p>Features <code>LAST</code>, <code>NEXT</code>, <code>1 ~ 0</code> numbers, <code>ENTER</code>, and <code>CLR</code> for instant channel selection while adjusting beam or framing attributes.</p>
+                <h3>Top Quick Channel Bar</h3>
+                <p>Integrates <code>LAST</code>, <code>NEXT</code>, <code>1 ~ 0</code> digits, <code>ENTER</code>, and <code>CLR</code> right above the wheels so you can switch channels without leaving the encoder view.</p>
 
-                <h3>10 Built-in Encoder Layout Presets</h3>
+                <h3>Overhauled 10 Built-in Encoder Layout Presets</h3>
                 <table>
                     <tr>
-                        <th>Layout #</th>
-                        <th>Preset Theme Name</th>
-                        <th>8 Assigned Encoders</th>
+                        <th style="width: 14%;">Layout #</th>
+                        <th style="width: 30%;">Preset Theme</th>
+                        <th style="width: 56%;">8 Default Assigned Parameters (Left 1~4 / Right 5~8)</th>
                     </tr>
                     <tr>
                         <td><strong>Layout 1</strong></td>
-                        <td>Position & Basic Beam</td>
-                        <td>Pan, Tilt, Zoom, Edge, Cyan, Magenta, Yellow, Iris</td>
+                        <td>Position, Intensity &amp; Strobe</td>
+                        <td><code>Pan</code>, <code>Tilt</code>, <code>X Focus</code>, <code>Y Focus</code>, <code>Z Focus</code>, <code>Pos Speed</code>, <code>Intensity</code>, <code>Strobe</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 2</strong></td>
-                        <td>RGB & Multi-Color</td>
-                        <td>Red, Green, Blue, White, Amber, Lime, CCT, Tint</td>
+                        <td>Color CMY, CTO/CTB &amp; HS</td>
+                        <td><code>Cyan</code>, <code>Magenta</code>, <code>Yellow</code>, <code>CTO</code>, <code>CTB</code>, <code>Color Sel</code>, <code>Hue</code>, <code>Saturation</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 3</strong></td>
-                        <td>CMY & Hue/Sat</td>
-                        <td>Cyan, Magenta, Yellow, Hue, Sat, Color Select, Color Temp, Crossfade</td>
+                        <td>Additive Color (RGBW+)</td>
+                        <td><code>Red</code>, <code>Green</code>, <code>Blue</code>, <code>White</code>, <code>Amber</code>, <code>Lime</code>, <code>Indigo</code>, <code>UV</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 4</strong></td>
-                        <td>Gobo & Beam Effects</td>
-                        <td>Gobo 1, Gobo 1 Rot, Gobo 2, Gobo 2 Rot, Prism/FX, FX Speed, Anim Sel, Anim Rot</td>
+                        <td>Gobo 1/2 &amp; Prism FX 1/2</td>
+                        <td><code>Gobo 1 Sel</code>, <code>Gobo 1 Rot</code>, <code>Gobo 2 Sel</code>, <code>Gobo 2 Rot</code>, <code>Prism 1 Sel</code>, <code>Prism 1 Rot</code>, <code>Prism 2 Sel</code>, <code>Prism 2 Rot</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 5</strong></td>
-                        <td>Shutter & Framing Blades</td>
-                        <td>Blade 1A, Angle 1A, Blade 2A, Angle 2A, Blade 3A, Angle 3A, Blade 4A, Frame Assy</td>
+                        <td>Framing Blades A–D</td>
+                        <td><code>Thrust A</code>, <code>Angle A</code>, <code>Thrust B</code>, <code>Angle B</code>, <code>Thrust C</code>, <code>Angle C</code>, <code>Thrust D</code>, <code>Angle D</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 6</strong></td>
-                        <td>Optics & Beam Form</td>
-                        <td>Zoom, Focus, Edge, Iris, Frost, Diffusion, Strobe, Shutter</td>
+                        <td>Beam Optics &amp; Frame Rot</td>
+                        <td><code>Zoom</code>, <code>Edge</code>, <code>Iris</code>, <code>Frame Rot</code>, <code>Diffusion</code>, <code>Lt Diffus</code>, <code>Edge Mode</code>, <code>Frost</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 7</strong></td>
-                        <td>Intensity & Strobe</td>
-                        <td>Intensity, Strobe, Shutter, Bg Intensity, Fade Rate, Fade Time, Delay Time, Scale</td>
+                        <td>Animation, LED FX &amp; Macros</td>
+                        <td><code>Anim Sel</code>, <code>Anim Rot</code>, <code>LED FX</code>, <code>LED Rate</code>, <code>LED Step</code>, <code>Macros</code>, <code>CCT Temp</code>, <code>Tint</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 8</strong></td>
-                        <td>Augment3d 3D Spatial</td>
-                        <td>X Pos, Y Pos, Z Pos, X Rot, Y Rot, Z Rot, X Scale, Y Scale</td>
+                        <td>Augment3d 3D Spatial Pos</td>
+                        <td><code>X Pos</code>, <code>Y Pos</code>, <code>Z Pos</code>, <code>X Rot</code>, <code>Y Rot</code>, <code>Z Rot</code>, <code>X Scale</code>, <code>Y Scale</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 9</strong></td>
-                        <td>Scroller & Wheel</td>
-                        <td>Scroller, Color Whl 1, Color Whl 2, Gobo Whl 1, Gobo Whl 2, FX Wheel, Whl Mode, Whl Speed</td>
+                        <td>Scroller, Timing &amp; Dynamics</td>
+                        <td><code>Scroller</code>, <code>Whl Mode</code>, <code>Whl Speed</code>, <code>Bg Intens</code>, <code>Fade Rate</code>, <code>Scale</code>, <code>Color XFade</code>, <code>E-Strobe</code></td>
                     </tr>
                     <tr>
                         <td><strong>Layout 10</strong></td>
-                        <td>Custom User Layout</td>
-                        <td>Fully customizable user layout (assign any parameters and step sizes).</td>
+                        <td>Custom Quick Mix</td>
+                        <td><code>Pan</code>, <code>Tilt</code>, <code>Zoom</code>, <code>Edge</code>, <code>Iris</code>, <code>Gobo 1 Sel</code>, <code>Gobo 2 Sel</code>, <code>Frame Rot</code></td>
                     </tr>
                 </table>
             </section>
 
             <!-- 7. Encoder Customization & Step Sizes -->
             <section id="encoder-settings">
-                <h2>7. 🎛️ Encoder Customization & Step Sizes</h2>
-                <p><strong>Every single encoder wheel is completely customizable</strong>! Clicking on the parameter name label (e.g. "Pan", "Zoom") opens the Custom Encoder configuration dialog.</p>
+                <h2>7. 🎛️ Encoder Customization &amp; Step Sizes</h2>
+                <p><strong>Every wheel in every Layout (1~10) has its own independent memory slot!</strong> Tap the parameter name label atop any encoder wheel (e.g., "Pan", "Zoom") to open the Custom Encoder dialog.</p>
 
                 <div class="screenshot">
                     <img src="images/10_custom_encoder_modal.png" alt="Custom Encoder Configuration Modal">
-                    <div class="screenshot-caption">Figure 6: Custom Encoder Modal (Category, Parameter, Custom Label, Step Size Selection)</div>
+                    <div class="screenshot-caption">Figure 6: Custom Encoder Modal (11 Categories, Parameter Dropdown, Custom Label &amp; Step Sensitivity)</div>
                 </div>
 
                 <div class="step-box">
-                    <h4>🛠️ How to Customize an Encoder</h4>
+                    <h4>🛠️ Customizing an Encoder</h4>
                     <ol>
-                        <li>On the ENCODERS or FOCUS tab, <strong>click the parameter name label</strong> atop any wheel.</li>
-                        <li>In the modal, select the desired <strong>Parameter Category</strong> (e.g. Beam / Optics or Shutter).</li>
-                        <li>Choose the exact <strong>Control Parameter</strong> from the dropdown list (e.g. Iris or Frost).</li>
-                        <li>(Optional) Enter a personalized <strong>Display Label</strong>.</li>
-                        <li>Choose the <strong>Step Size</strong> sensitivity:
-                            <ul style="margin-top: 5px;">
-                                <li><code>Standard (1.0)</code>: Default for general attributes.</li>
-                                <li><code>Fine (0.5)</code>: Ideal for smooth color mixing or focus edge.</li>
-                                <li><code>Ultra Precision (0.1)</code>: Ideal for framing shutters and pinpoint pan/tilt calibration.</li>
-                                <li><code>Fast (2.0)</code>: Rapid coarse repositioning.</li>
-                            </ul>
-                        </li>
-                        <li>Click <strong>Save Assignment</strong> to apply immediately.</li>
+                        <li>Tap the <strong>parameter name label</strong> at the top of any wheel on the ENCODERS or FOCUS tab.</li>
+                        <li>Select one of the <strong>11 Parameter Categories</strong> (Position, CMY, RGB, HS, Beam, Gobo, Shutter, FX, Intensity, Augment3d, Scroller).</li>
+                        <li>Pick the target <strong>Parameter</strong> (discrete index wheels like Gobo/Color Select automatically get a 6× step boost for crisp slot stepping).</li>
+                        <li>Customize the <strong>Display Label</strong> and <strong>Step Size</strong> (<code>1.0 Standard</code>, <code>0.5 Fine</code>, <code>0.1 Ultra Precision</code>, <code>2.0 Fast</code>), then click <strong>Save Assignment</strong>.</li>
                     </ol>
                 </div>
 
-                <h3>Encoder Controls & Badges</h3>
+                <h3>Encoder Badges &amp; Quick Action Buttons</h3>
                 <table>
                     <tr>
                         <th style="width: 25%;">Component</th>
@@ -958,110 +982,52 @@
                     <tr>
                         <td><strong>Coarse / Fine Toggle</strong></td>
                         <td><span class="kbd-key">C</span> / <span class="kbd-key green">F</span></td>
-                        <td>Click the round badge on the top-left of any encoder to toggle between <strong>Coarse (1.0)</strong> and <strong>Fine (0.1)</strong> mode.</td>
+                        <td>Tap the top-left circular badge to toggle between <strong>Coarse</strong> and <strong>Fine</strong> precision modes.</td>
                     </tr>
                     <tr>
-                        <td><strong>Live Value Badge</strong></td>
+                        <td><strong>Live Feedback Value</strong></td>
                         <td><code>0.0°</code> / <code>100%</code></td>
-                        <td>Displays real-time attribute value with units (° for angles, % for percentages, Hz for strobe, K for CCT).</td>
+                        <td>Displays real-time parameter feedback streamed directly from Eos over TCP 3032.</td>
                     </tr>
                     <tr>
-                        <td><strong>MIN Button</strong></td>
-                        <td><span class="kbd-key">MIN</span></td>
-                        <td>Immediately drives the parameter to its <strong>minimum value (0 / 0%)</strong>.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MAX Button</strong></td>
-                        <td><span class="kbd-key">MAX</span></td>
-                        <td>Immediately drives the parameter to its <strong>maximum value (100% / 540°)</strong>.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>HOME Button</strong></td>
-                        <td><span class="kbd-key">HOME</span></td>
-                        <td>Restores the parameter to its standard <strong>fixture default Home value</strong>.</td>
+                        <td><strong>MIN / MAX / HOME</strong></td>
+                        <td><span class="kbd-key">MIN</span> <span class="kbd-key">MAX</span> <span class="kbd-key">HOME</span></td>
+                        <td>Jumps the parameter to minimum, maximum, or default Home position (safely gated by active fixture wheel validation).</td>
                     </tr>
                 </table>
-
-                <h3>11 Supported Parameter Categories</h3>
-                <div class="feature-grid">
-                    <div class="feature-card">
-                        <h4>1. Position</h4>
-                        <p>Pan (540°), Tilt (270°), X Focus, Y Focus, Z Focus.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>2. Color CMY</h4>
-                        <p>Cyan, Magenta, Yellow, Color Temp (CCT), Tint, Color Select.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>3. Color RGB</h4>
-                        <p>Red, Green, Blue, White, Amber, Lime, Indigo, UV.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>4. Color HS</h4>
-                        <p>Hue (0~360°), Saturation, Color Crossfade.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>5. Beam / Optics</h4>
-                        <p>Zoom, Focus, Edge, Iris, Frost, Diffusion.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>6. Gobo</h4>
-                        <p>Gobo 1/2 Select, Gobo 1/2 Rotation/Speed, Animation Select & Rotation.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>7. Shutter / Framing</h4>
-                        <p>Blade 1A~4A Thrust, Angle 1A~4A, Frame Assembly Rotation, Strobe.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>8. Effects / Prism</h4>
-                        <p>Prism 1/2 Select, Prism Rotation Speed/Direction, Beam FX Wheel.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>9. Intensity</h4>
-                        <p>Intensity, Strobe, Background Intensity, Fade Rate, Fade Time, Delay Time.</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>10. Augment3d 3D</h4>
-                        <p>X/Y/Z Pos (meters), X/Y/Z Rot (degrees), X/Y Scale (percentage).</p>
-                    </div>
-                    <div class="feature-card">
-                        <h4>11. Scroller / Wheel</h4>
-                        <p>Scroller Frame, Color Wheel 1/2, Gobo Wheel 1/2, Wheel Mode & Speed.</p>
-                    </div>
-                </div>
             </section>
 
             <!-- 8. OPENFADE Tab -->
             <section id="openfade-tab">
                 <h2>8. OPENFADE Tab: 3-Column Simultaneous Desk</h2>
-                <p>The <strong>OPENFADE Tab</strong> delivers a high-efficiency 3-column panoramic console combining <strong>Faders with Fan modes</strong>, <strong>CIE 1931 Color Picker</strong>, and an <strong>Effect Command Matrix</strong> on one synchronized screen.</p>
+                <p>The <strong>OPENFADE Tab</strong> combines <strong>Group/Effect Faders with Fanning</strong>, a <strong>CIE 1931 Color Picker</strong>, and a <strong>5-Channel Effect Matrix</strong> on one panoramic screen for high-speed live busking.</p>
 
                 <div class="screenshot">
                     <img src="images/04_openfade_tab.png" alt="OPENFADE 3-Column Interface">
-                    <div class="screenshot-caption">Figure 7: OPENFADE Panoramic Console (Left: Faders & Fan + Center: CIE 1931 + Right: Effect Matrix)</div>
+                    <div class="screenshot-caption">Figure 7: OPENFADE Panoramic Desk (Left Faders &amp; Confirmation-Safe FAN + OK Button, Center CIE 1931, Right FX Matrix)</div>
                 </div>
 
-                <h3>Column Breakdown</h3>
+                <h3>Three-Column Breakdown</h3>
                 <table>
                     <tr>
-                        <th style="width: 20%;">Column</th>
-                        <th style="width: 30%;">Core Capability</th>
-                        <th style="width: 50%;">Operational Highlights</th>
+                        <th style="width: 22%;">Column</th>
+                        <th style="width: 28%;">Core Capability</th>
+                        <th style="width: 50%;">Updated Operational Highlights</th>
                     </tr>
                     <tr>
                         <td><strong>Left Column:<br>Fader Deck</strong></td>
-                        <td>Group and Effect dual-mode faders with dynamic pair addition/removal.</td>
-                        <td>Integrated <strong>FAN modes</strong> (<code>Center</code>, <code>Reverse</code>, <code>Mirror</code>, <code>NO</code>); click <code>OK</code> to broadcast fanned values to console.</td>
+                        <td><code>GROUP</code> / <code>EFFECT</code> dual-mode fader pairs with <code>+ / -</code> controls and <code>RESET</code>.</td>
+                        <td>Equipped with <strong>FAN mode selectors</strong> (<code>Center</code>, <code>Reverse</code>, <code>Mirror</code>, <code>NO</code>). <strong>Selecting a Fan mode highlights it safely without firing; tapping the blue <code>OK</code> button dispatches the exact Eos Fan command sequence once!</strong></td>
                     </tr>
                     <tr>
                         <td><strong>Center Column:<br>CIE 1931 Picker</strong></td>
-                        <td>High-accuracy chromaticity diagram for direct touch color picking.</td>
-                        <td>Supports <strong>P1 / P2 dual-point fan gradients</strong> alongside <code>3200K</code>, <code>4000K</code>, <code>5600K</code>, <code>Red</code>, <code>Green</code>, <code>Blue</code>, <code>Amber</code>, <code>Cyan</code> chip swatches.</td>
+                        <td>High-accuracy chromaticity diagram supporting <strong>P1 / P2 dual-point gradients</strong>.</td>
+                        <td>Target any <code>GRP</code> ID (default <code>3000</code>), pick from 8 quick swatches (<code>3200K</code>, <code>4000K</code>, <code>5600K</code>, <code>Red</code>, <code>Green</code>, <code>Blue</code>, <code>Amber</code>, <code>Cyan</code>), and dispatch linear <code>CIE_X / Thru / CIE_Y</code> color fans.</td>
                     </tr>
                     <tr>
                         <td><strong>Right Column:<br>Effect Matrix</strong></td>
-                        <td>5-channel independent Effect trigger and routing matrix.</td>
-                        <td>Assign Group and Effect IDs per channel with <code>Trigger</code>, <code>ALL ON</code>, <code>ALL OFF</code>, and <code>⚡ SEND ALL</code> buttons.</td>
+                        <td>5-channel (<code>#1 ~ #5</code>) Group-to-Effect routing matrix.</td>
+                        <td>Set independent <code>G: (Group)</code> and <code>FX: (Effect)</code> IDs per row with <code>ON / OFF</code> toggles, single-row fire, <code>ALL ON / ALL OFF</code>, and <code>⚡ SEND ALL</code>.</td>
                     </tr>
                 </table>
             </section>
@@ -1069,33 +1035,31 @@
             <!-- 9. CIE COLOR Tab -->
             <section id="cie-color-tab">
                 <h2>9. CIE COLOR Tab: CIE 1931 Color Studio</h2>
-                <p>The <strong>CIE COLOR Studio Tab</strong> expands the CIE 1931 xyY chromaticity diagram to full screen for lighting designers seeking precise color calibration and smooth multi-point fan gradients.</p>
+                <p>The <strong>CIE COLOR Studio Tab</strong> expands the CIE 1931 xyY diagram to full screen for precision chromaticity picking and smooth multi-fixture P1-to-P2 color fanning.</p>
 
                 <div class="screenshot">
                     <img src="images/05_cie_color_tab.png" alt="CIE COLOR Studio Tab">
-                    <div class="screenshot-caption">Figure 8: CIE COLOR Studio Tab (Full-scale Diagram + P1/P2 Gradient + Color Temp Swatches)</div>
+                    <div class="screenshot-caption">Figure 8: CIE COLOR Studio Tab (Full-Scale Diagram + P1/P2 Gradient Coordinates &amp; CCT/Primary Swatches)</div>
                 </div>
 
                 <div class="step-box">
-                    <h4>🎨 How to Mix Color via CIE 1931</h4>
+                    <h4>🎨 Dual-Point CIE 1931 Color Mixing</h4>
                     <ol>
-                        <li>Enter the target Group number in the <strong>Target GROUP ID</strong> box (default <code>3000</code>).</li>
-                        <li>Select <strong>Point 1 (P1 Start)</strong> and drag the cursor to your desired color (coordinates update live, e.g. <code>0.3333, 0.3333</code>).</li>
-                        <li>To create a color gradient across fixtures, select <strong>Point 2 (P2 End)</strong> and position the second point.</li>
-                        <li>Or click any preset chip: <strong>3200K Tungsten</strong>, <strong>5600K Daylight</strong>, <strong>Red</strong>, <strong>Green</strong>, <strong>Blue</strong>, <strong>Amber</strong>.</li>
-                        <li>Click <strong>SEND COLOR</strong> at the bottom to dispatch <code>/eos/color/xy</code> OSC packets to the ETC console.</li>
+                        <li>Enter the target Group number in <strong>Target GROUP ID</strong> (e.g., <code>3000</code>).</li>
+                        <li>Select <strong>Point 1 (P1 Start)</strong> and drag on the horseshoe diagram; optionally select <strong>Point 2 (P2 End)</strong> to fan a two-color gradient across the group.</li>
+                        <li>Or tap any preset chip (<strong>3200K Tungsten</strong>, <strong>5600K Daylight</strong>, <strong>Red</strong>, <strong>Green</strong>, <strong>Blue</strong>, <strong>Amber</strong>) and click <strong>SEND COLOR</strong>.</li>
                     </ol>
                 </div>
             </section>
 
             <!-- 10. EFFECTS Tab -->
             <section id="effects-tab">
-                <h2>10. EFFECTS Tab: FX Faders & Matrix</h2>
-                <p>The <strong>EFFECTS Studio Tab</strong> provides dedicated full-scale <strong>Effect Absolute Value Faders</strong> and a <strong>5-Channel Matrix</strong> for controlling dynamic lighting movement and chases in real time.</p>
+                <h2>10. EFFECTS Tab: Absolute FX Faders &amp; Matrix</h2>
+                <p>The <strong>EFFECTS Tab</strong> pairs 4 full-height <strong>Effect Absolute Faders (Size / Rate / Trail / Grouping)</strong> with the <strong>5-Channel Trigger Matrix</strong>. Fader adjustments execute silently via background <code>User 0</code> before returning to your active User ID, leaving your live channel selection untouched!</p>
 
                 <div class="screenshot">
                     <img src="images/06_effects_tab.png" alt="EFFECTS Studio Tab">
-                    <div class="screenshot-caption">Figure 9: EFFECTS Tab (Left Size/Rate/Trail/Grouping Faders + Right 5-Channel Trigger Matrix)</div>
+                    <div class="screenshot-caption">Figure 9: EFFECTS Tab (Left Size/Rate/Trail/Grouping Absolute Faders &amp; Quick Pills + Right 5-Channel Matrix)</div>
                 </div>
 
                 <h3>Effect Absolute Faders Reference</h3>
@@ -1103,251 +1067,334 @@
                     <tr>
                         <th>Fader Name</th>
                         <th>Control Range</th>
-                        <th>Quick Value Buttons</th>
+                        <th>Quick Value Pills</th>
                         <th>Description</th>
                     </tr>
                     <tr>
-                        <td><strong>Size (Effect Amplitude)</strong></td>
+                        <td><strong>Size</strong></td>
                         <td>0 ~ 300%</td>
                         <td><code>0</code>, <code>50</code>, <code>100</code>, <code>150</code>, <code>200</code>, <code>300</code></td>
-                        <td>Controls the physical motion scale or color travel amplitude (default 100%).</td>
+                        <td>Scales motion amplitude or parameter swing of the target Effect.</td>
                     </tr>
                     <tr>
-                        <td><strong>Rate (Effect Speed)</strong></td>
+                        <td><strong>Rate</strong></td>
                         <td>0 ~ 300%</td>
                         <td><code>0</code>, <code>50</code>, <code>100</code>, <code>150</code>, <code>200</code>, <code>300</code></td>
-                        <td>Scales the execution speed/RPM of the active chase or pattern (default 100%).</td>
+                        <td>Scales cycle speed / BPM multiplier of the running Effect.</td>
                     </tr>
                     <tr>
-                        <td><strong>Trail (Decay Overlap)</strong></td>
+                        <td><strong>Trail</strong></td>
                         <td>0 ~ 300%</td>
                         <td><code>0</code>, <code>50</code>, <code>100</code>, <code>150</code>, <code>200</code>, <code>300</code></td>
-                        <td>Adjusts trailing overlap duration across multi-fixture chase patterns.</td>
+                        <td>Adjusts decay overlap across fixtures in chase effects.</td>
                     </tr>
                     <tr>
-                        <td><strong>Grouping (Fixture Cycles)</strong></td>
+                        <td><strong>Grouping</strong></td>
                         <td>1 ~ 20 Groups</td>
                         <td><code>1</code>, <code>2</code>, <code>4</code>, <code>8</code>, <code>10</code>, <code>20</code></td>
-                        <td>Defines the fixture grouping cycle count participating in the effect.</td>
+                        <td>Sets fixture grouping cycle count participating in the Effect.</td>
                     </tr>
                 </table>
             </section>
 
             <!-- 11. DIRECT SELECTS Tab -->
             <section id="direct-selects-tab">
-                <h2>11. DIRECT SELECTS Tab: Matrix & Presets</h2>
-                <p>The <strong>DIRECT SELECTS Tab</strong> features 4 banks of large touch tiles (20 total tiles) for immediate one-touch firing of Channels, Groups, Palettes (IP/FP/CP/BP), Presets, Macros, and Cues.</p>
+                <h2>11. DIRECT SELECTS Tab: 40-Tile Smart Matrix</h2>
+                <p>The redesigned <strong>DIRECT SELECTS Tab</strong> expands to <strong>2 Banks × 20 Tiles (10 columns × 2 rows each, 40 simultaneous touch tiles)</strong>, supporting <strong>14 target types</strong>, a <strong>P1 ~ P50 instant page jumper</strong>, and <strong>Smart Channel-Preserving vs. Clean-Command Routing</strong>!</p>
 
                 <div class="screenshot">
-                    <img src="images/07_direct_selects_tab.png" alt="DIRECT SELECTS Tab">
-                    <div class="screenshot-caption">Figure 10: DIRECT SELECTS Tab (4 Banks + Up/Down Paging + Right Layout 1~10 Bar)</div>
+                    <img src="images/07_direct_selects_tab.png" alt="DIRECT SELECTS 40-Tile Tab">
+                    <div class="screenshot-caption">Figure 10: Redesigned DIRECT SELECTS Tab (2 × 20-Tile Banks = 40 Tiles + # Page Badge + Right Layouts 1~10)</div>
                 </div>
 
                 <div class="screenshot">
-                    <img src="images/12_custom_ds_modal.png" alt="Custom Direct Select Modal">
-                    <div class="screenshot-caption">Figure 11: Custom Direct Select Target Category & Start Index Dialog</div>
+                    <img src="images/12_custom_ds_modal.png" alt="Custom Direct Select 14-Type Modal">
+                    <div class="screenshot-caption">Figure 11: Direct Select Type Dialog (14 Categories including Groups, Palettes, Presets, Macros, FX, Snapshots &amp; Magic Sheets)</div>
+                </div>
+
+                <div class="screenshot">
+                    <img src="images/12b_ds_page_picker.png" alt="Direct Select P1~P50 Page Picker">
+                    <div class="screenshot-caption">Figure 12: Tap the "# 1" Badge to Open the P1 ~ P50 (#1 ~ #1000) Instant Page Picker</div>
+                </div>
+
+                <div class="info-box">
+                    <h4>🧠 Smart Preserve-Channel vs. Clear-Command Routing</h4>
+                    <ul>
+                        <li><strong>Preserves Selected Channels (via <code>/eos/cmd</code>)</strong>: Tapping <code>Intensity Palettes (IP)</code>, <code>Focus Palettes (FP)</code>, <code>Color Palettes (CP)</code>, <code>Beam Palettes (BP)</code>, <code>Presets</code>, or <code>Effects (FX)</code> <strong>retains your active fixture selection</strong> and immediately applies the palette/effect (e.g., tap <code>GRP 1</code> then tap <code>CP 3</code>)!</li>
+                        <li><strong>Clears Command Line First (via <code>/eos/newcmd</code>)</strong>: Tapping <code>Groups</code>, <code>Channels</code>, <code>Cues</code>, <code>Macros</code>, <code>Snapshots</code>, <code>Magic Sheets</code>, <code>Submasters</code>, or <code>Scenes</code> automatically clears stale command-line text before firing cleanly.</li>
+                    </ul>
                 </div>
 
                 <div class="step-box">
-                    <h4>🔘 How to Configure Direct Selects</h4>
+                    <h4>🔘 Direct Selects Paging &amp; Layouts</h4>
                     <ol>
-                        <li>Click the <strong>SELECT</strong> button on the right side of any bank row.</li>
-                        <li>Choose the <strong>Target Type</strong> (<code>Channels</code>, <code>Groups</code>, <code>Intensity Palettes</code>, <code>Focus Palettes</code>, <code>Color Palettes</code>, <code>Beam Palettes</code>, <code>Presets</code>, <code>Macros</code>, <code>Cues</code>).</li>
-                        <li>Enter the <strong>Start Index</strong> (e.g. 1 or 101) and click Save.</li>
-                        <li>Use the <code>▲</code> / <code>▼</code> buttons to step pages up or down by 5 units instantly.</li>
+                        <li>Tap <strong>SELECT</strong> beside either bank to choose among 14 categories and set any Start Index (<code>1 ~ 9999</code>).</li>
+                        <li>Tap <code>▲</code> or <code>▼</code> to step 20 items at a time, or <strong>tap the <code># 1</code> badge</strong> to jump directly to any page from <strong>P1 to P50 (<code>#1 ~ #1000</code>)</strong>.</li>
+                        <li>Use <strong>LAYOUT 1 ~ 10</strong> on the far right to store and recall 10 complete dual-bank configurations.</li>
                     </ol>
                 </div>
             </section>
 
             <!-- 12. PLAYBACK Tab -->
             <section id="playback-tab">
-                <h2>12. PLAYBACK Tab: 10 Faders & Cue Master</h2>
-                <p>The <strong>PLAYBACK Tab</strong> provides 10 high-resolution vertical faders with motorized-style visual feedback, Submaster monitoring, Master Cue control, and bank stepping.</p>
+                <h2>12. PLAYBACK Tab: 10 1:1 Faders &amp; Page Switcher</h2>
+                <p>The updated <strong>PLAYBACK Tab</strong> delivers <strong>10 full-height vertical faders mapped 1:1 to your Eos console's active fader wing</strong> (without hardcoded Grandmaster overrides), paired with a dedicated <strong>FADER PAGE sidebar</strong> on the right.</p>
 
                 <div class="screenshot">
-                    <img src="images/08_playback_tab.png" alt="PLAYBACK 10-Track Faders Tab">
-                    <div class="screenshot-caption">Figure 12: PLAYBACK Tab (Left Bank Stepper & Master Playback + 10 Vertical Faders + Bump Keys)</div>
+                    <img src="images/08_playback_tab.png" alt="PLAYBACK 10-Track Faders & Page Sidebar">
+                    <div class="screenshot-caption">Figure 13: Updated PLAYBACK Tab (10 1:1 Console-Synced Faders with Live Names/Levels, Stop/Go Buttons &amp; Right P1~P10 Page Switcher)</div>
                 </div>
 
                 <div class="screenshot">
                     <img src="images/11_custom_fader_modal.png" alt="Custom Fader Configuration Modal">
-                    <div class="screenshot-caption">Figure 13: Custom Fader Target Configuration Modal (Submaster / Cue List / Grandmaster / Label)</div>
+                    <div class="screenshot-caption">Figure 14: Custom Fader Target Modal (Default Console Fader 1:1 Sync, or Custom Submaster / Cue List / Grandmaster)</div>
                 </div>
 
                 <h3>Playback Controls Overview</h3>
                 <table>
                     <tr>
                         <th style="width: 25%;">Control Element</th>
-                        <th style="width: 25%;">Position</th>
-                        <th style="width: 50%;">Description & Operation</th>
+                        <th style="width: 23%;">Position</th>
+                        <th style="width: 52%;">Bi-Directional Sync &amp; Operation</th>
                     </tr>
                     <tr>
-                        <td><strong>Bank Stepper</strong></td>
-                        <td>Top of left sidebar</td>
-                        <td>Shows active fader range (e.g. <code># 1-10</code>, <code># 11-20</code>); tap <code>▲ / ▼</code> to page entire fader wings.</td>
+                        <td><strong>Live Name &amp; Percentage</strong></td>
+                        <td>Top of each fader</td>
+                        <td>Automatically displays Eos <code>/eos/out/fader</code> labels (e.g., <code>F1 (Cue 1/12.5)</code>, <code>F2 (S1 Front)</code>) and output percentage. Tap the label to customize target assignment.</td>
                     </tr>
                     <tr>
-                        <td><strong>Master Playback Box</strong></td>
-                        <td>Center of left sidebar</td>
-                        <td>Monitors master cue list with <strong>Active Cue</strong> and <strong>Pending Cue</strong>; features prominent <span class="kbd-key green">GO</span> and <span class="kbd-key red">STOP</span> keys.</td>
+                        <td><strong>10 Vertical Faders</strong></td>
+                        <td>Main center bay</td>
+                        <td>Smooth multi-touch fader tracks with guaranteed tail-frame delivery and 1:1 motorized feedback sync.</td>
                     </tr>
                     <tr>
-                        <td><strong>Vertical Faders</strong></td>
-                        <td>Center 10 tracks</td>
-                        <td>Touch drag or mouse wheel to adjust 0% ~ 100% output in real time.</td>
+                        <td><strong>Stop / Back Square Key</strong></td>
+                        <td>Red button below track</td>
+                        <td>Maps 1:1 to the physical upper fader button (<code>/eos/fader/1/{slot}/stop</code> press &amp; release).</td>
                     </tr>
                     <tr>
-                        <td><strong>Bump Keys</strong></td>
-                        <td>Base of each fader</td>
-                        <td>Instant bump / flash key to drive corresponding submaster to 100% momentarily.</td>
+                        <td><strong>Bump / Go Triangle Key</strong></td>
+                        <td>Green button at base</td>
+                        <td>Maps 1:1 to the physical lower Bump / Flash / Go button (<code>/eos/fader/1/{slot}/fire</code> press &amp; release).</td>
                     </tr>
                     <tr>
-                        <td><strong>Custom Target Assign</strong></td>
-                        <td>Click top fader label</td>
-                        <td>Reassign fader as <strong>Submaster</strong>, <strong>Cue List</strong>, <strong>Grandmaster</strong>, or <strong>Manual Master</strong> with custom label.</td>
+                        <td><strong>FADER PAGE Sidebar</strong></td>
+                        <td>Rightmost column</td>
+                        <td>Displays current page (<code>PAGE 1 / # 1 - 10</code>) with <code>▲ Prev</code>, <code>▼ Next</code>, and <strong><code>P1 ~ P10</code> instant page buttons</strong> (100 faders total), sending <code>/eos/fader/1/config/{page}/10</code> to sync wings live!</td>
                     </tr>
                 </table>
             </section>
 
-            <!-- 13. Voice Recognition & Gemini AI -->
-            <section id="voice-gemini">
-                <h2>13. 🎙️ Voice Recognition & Gemini AI Brain</h2>
-                <p>The controller introduces a revolutionary <strong>dual-engine voice control architecture</strong>: a <strong>Local 1ms Offline NLP Parser</strong> for instant standard commands, combined with a <strong>Gemini 3.1 Live WebSocket AI Brain</strong> for natural language conversational lighting control!</p>
+            <!-- 13. SHUTTER Tab (NEW) -->
+            <section id="shutter-tab">
+                <h2>13. 🔪 SHUTTER Tab: Adaptive Shutter Monitor</h2>
+                <p>The all-new <strong>SHUTTER Monitor Tab</strong> is a purpose-built real-time framing visualizer for moving profile fixtures! Running 100% natively in the browser or Android app, it receives live OSC <code>Pan</code>, <code>Tilt</code>, <code>Frame Thrust A~D</code>, <code>Frame Angle A~D</code>, and <code>Frame Assembly</code> values, using a <strong>View-Adaptive Rotation Algorithm</strong> so the blades on your screen always match your real-world stage perspective!</p>
 
                 <div class="screenshot">
-                    <img src="images/13_voice_overlay.png" alt="Voice Recognition Waveform Overlay">
-                    <div class="screenshot-caption">Figure 14: Voice Recognition Dynamic Waveform Interface (Hold to Speak, Release to Fire)</div>
+                    <img src="images/14_shutter_tab.png" alt="SHUTTER Monitor Main Tab">
+                    <div class="screenshot-caption">Figure 15: SHUTTER Monitor Tab (Top Live CH / Pan / Tilt &amp; Adaptive Toggle + Real-Time 2D 4-Blade Beam Projection + Right Data &amp; Project Bar)</div>
+                </div>
+
+                <h3>Main Monitor Capabilities</h3>
+                <ul>
+                    <li><strong>Real-Time 2D Geometric Beam Projection</strong>: Double-buffered canvas renders the circular aperture, true ABCD blade thrust &amp; angle clipping polygons, crisp white blade edges, and a <strong>golden highlight ring</strong> on whichever blade you are actively adjusting.</li>
+                    <li><strong>🧭 View-Adaptive Rotation</strong>: Toggle <span class="kbd-key green">🧭 ON</span> in the top bar (compensation angle shown at bottom-left, e.g., <code>🧭 +28.5°</code>). As a fixture pans or tilts away from its locked baseline pose, the canvas automatically counter-rotates so Top/Bottom/Left/Right on screen match what you see on stage!</li>
+                    <li><strong>Live Blade Readouts &amp; Project Toolbar</strong>: Displays exact <code>A / B / C / D</code> thrust (<code>%</code>), angle (<code>°</code>), and <code>⟳ Assembly</code> rotation, plus <code>📄 New</code>, <code>📂 Open</code>, and <code>💾 Export</code> JSON project buttons (100% compatible with the desktop Cue Recorder format).</li>
+                </ul>
+
+                <h3>Layer 1 Settings: 🔗 Baseline Follow Manager</h3>
+                <p>Tap <strong>⚙️ Settings</strong> in the top-right of the Shutter tab to open the full-screen <strong>Baseline Follow Manager</strong>. Fixtures of the same model hung in the same orientation only need <strong>one calibrated Baseline fixture (<code>⭐ CH</code>)</strong>—all sibling channels can follow it with two taps!</p>
+
+                <div class="screenshot">
+                    <img src="images/15_shutter_baseline_manager.png" alt="SHUTTER Layer 1 Baseline Follow Manager">
+                    <div class="screenshot-caption">Figure 16: Shutter Settings Layer 1 "🔗 Baseline Follow Manager" (Console Patch Auto-Scan, Desktop Sync, Fixture Profiles &amp; Batch Follow Tree)</div>
+                </div>
+
+                <table>
+                    <tr>
+                        <th style="width: 26%;">Manager Tool / Button</th>
+                        <th style="width: 74%;">Workflow &amp; Function</th>
+                    </tr>
+                    <tr>
+                        <td><strong>🔄 Rescan Console</strong></td>
+                        <td>Queries Eos Patch data (<code>/eos/get/patch/...</code>) automatically to populate fixture models on the left and channel trees on the right—zero manual typing required!</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🌐 Sync Desktop App</strong></td>
+                        <td>When connected via <code>server.py</code> on a PC with <em>ETC Cue Screenshot Recorder</em> installed, imports all desktop fixture profiles and channel baselines in one click.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Batch Check &amp; ⭐ New Group</strong></td>
+                        <td>Check unassigned channels and tap <code>⭐ New Group</code> (makes the first channel the Baseline and the rest Followers), or join an existing baseline from the dropdown.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>⚙️ Configure Shutters</strong></td>
+                        <td>Select any <code>⭐ CH [Baseline]</code> row and tap the green hero button to open the Layer 2 4-quadrant physical calibration dialog.</td>
+                    </tr>
+                </table>
+
+                <h3>Layer 2 Settings: 🔪 4-Quadrant Dial &amp; Blade Calibration</h3>
+                <p>Different moving light manufacturers (High End, Robe, Martin, Claypaky, ETC) wire blades A/B/C/D at different physical quadrants, stroke depths, and rotation polarities. Layer 2 calibrates any fixture in under 30 seconds:</p>
+
+                <div class="screenshot">
+                    <img src="images/16_shutter_config_dialog.png" alt="SHUTTER Layer 2 4-Quadrant Calibration Dialog">
+                    <div class="screenshot-caption">Figure 17: Shutter Settings Layer 2 "🔪 Shutter Config" (Adaptive Drive Axis &amp; Lock Live P/T + Draggable ABCD Quadrant Dial + Per-Blade Stroke/Polarity Cards)</div>
                 </div>
 
                 <div class="step-box">
-                    <h4>🎤 How to Use Voice Control</h4>
+                    <h4>🎯 30-Second On-Stage Calibration Workflow</h4>
                     <ol>
-                        <li>Tap the <span class="kbd-key">🎙️</span> icon in the top header or <strong>press and hold the <span class="kbd-key green">VOICE</span> button</strong> on the REMOTE keypad.</li>
-                        <li>A dynamic glowing soundwave modal will appear showing <code>Listening for command...</code>.</li>
-                        <li>Speak your command naturally (e.g., "<code>Channel 1 Full</code>", "<code>1 thru 10 at 50</code>", or "<code>Goto Cue 5</code>").</li>
-                        <li><strong>Release the button or stop speaking</strong>: the system parses the sentence and dispatches the exact OSC syntax string to the console in under 0.1 seconds!</li>
+                        <li><strong>Lock Baseline Pose</strong>: Aim your baseline fixture at your reference position (e.g., center stage), tap <strong><code>🎯 Lock Live P/T</code></strong>, and choose the primary drive axis (<code>Pan</code> for overhead/FOH pipes, <code>Tilt</code> for vertical side booms) and <code>CW / CCW</code> direction.</li>
+                        <li><strong>Drag ABCD Letters on the Quadrant Dial</strong>: Push Blade A slightly on the console to see where it enters on stage, then <strong>drag the letters <code>A / B / C / D</code> directly on the circular dial</strong> to swap Top/Right/Bottom/Left positions and tap center <strong><code>Apply</code></strong>.</li>
+                        <li><strong>Set Max Stroke &amp; Angle Polarity</strong>: On each Blade A~D card, select <code>100% Full Cut</code> or <code>50% Half Cut (to center)</code> and <code>↻ CW</code> or <code>↺ CCW</code> blade angle polarity, then tap <strong><code>💾 Save &amp; Return</code></strong>!</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- 14. Voice Recognition & Gemini AI -->
+            <section id="voice-gemini">
+                <h2>14. 🎙️ Voice Control &amp; Gemini Live AI Brain</h2>
+                <p>The controller features a <strong>dual-engine ultra-low-latency voice architecture</strong>: a <strong>1ms Local Offline Rule Parser (<code>executeLocalRuleNlp</code>)</strong> paired with a <strong>Gemini Live WebSocket multi-tool AI brain (default <code>gemini-3.8-live</code> + <code>gemini-2.5-flash</code> fallback)</strong> for natural conversational lighting control!</p>
+
+                <div class="screenshot">
+                    <img src="images/13_voice_overlay.png" alt="Voice Recognition Waveform Overlay">
+                    <div class="screenshot-caption">Figure 18: Dynamic Voice Recognition Waveform Overlay (Live Listening State &amp; Real-Time Transcript)</div>
+                </div>
+
+                <div class="step-box">
+                    <h4>🎤 Using Voice Commands</h4>
+                    <ol>
+                        <li>Tap the <span class="kbd-key">🎙️</span> microphone button in the top bar or use the large <span class="kbd-key green">VOICE</span> key on the REMOTE keypad (Android APK supports high-accuracy 80ms PCM streaming with 240ms silence flush; Web supports click-toggle continuous listening).</li>
+                        <li>Speak naturally when the glowing soundwave overlay appears (e.g., "<code>Channel 1 Full</code>", "<code>101 thru 108 warm amber</code>", "<code>Pan left 30 degrees</code>", or "<code>Goto Cue 5</code>").</li>
+                        <li>The parsed Eos command is dispatched immediately over TCP 3032 / UDP and confirmed in the <code>Info</code> status bar!</li>
                     </ol>
                 </div>
 
                 <div class="tip-box">
-                    <h4>💡 Dual-Engine Advantage</h4>
+                    <h4>🤖 Six Specialized Gemini Lighting Semantic Tools</h4>
                     <ul>
-                        <li><strong>Local Engine (1ms latency)</strong>: Works 100% offline without internet; instantly executes standard commands (e.g. "Chan 1 50", "Group 2 Out", "Goto Cue 10").</li>
-                        <li><strong>Gemini AI Brain (Conversational Reasoning)</strong>: Handles complex natural phrasing (e.g. "Make the front wash warm amber", "Dim all side lights by half", "Next cue").</li>
+                        <li><strong>Local Offline Engine (1ms latency)</strong>: Works 100% without internet for standard channel/group levels, Full/Out, Go/Stop, Goto Cue, Next/Last, Home/Sneak/Rem Dim, and Palettes.</li>
+                        <li><strong>Gemini Multi-Tool Pipeline</strong>: Equipped with 6 validated lighting tools—<code>control_light</code> (intensity &amp; Rosco/Lee Gels/CCT), <code>control_movement</code> (Pan/Tilt), <code>control_pattern</code> (Gobos, Shutters, Iris/Zoom), <code>control_preset</code> (Cues/Palettes/Effects), <code>query_fixture_status</code> (live fixture inspection), and <code>speak_to_user</code>.</li>
                     </ul>
                 </div>
             </section>
 
-            <!-- 14. EOS Syntax Reference Table -->
+            <!-- 15. EOS Syntax Reference Table -->
             <section id="syntax-ref">
-                <h2>14. EOS Command Syntax & Voice Reference</h2>
-                <p>Common spoken voice phrases and their corresponding ETC Eos OSC syntax commands:</p>
+                <h2>15. EOS Command Syntax &amp; Voice Reference</h2>
+                <p>Common spoken voice phrases, generated ETC Eos syntax strings, and underlying OSC packet addresses (shown for User 1):</p>
 
                 <table>
                     <tr>
                         <th style="width: 30%;">Spoken Voice Phrase</th>
-                        <th style="width: 35%;">Generated EOS Syntax String</th>
-                        <th style="width: 35%;">Dispatched OSC Packet Address</th>
+                        <th style="width: 34%;">Generated EOS Syntax</th>
+                        <th style="width: 36%;">Dispatched OSC Packet Address</th>
                     </tr>
                     <tr>
                         <td>"Channel 1 Full" / "1 Full"</td>
                         <td><code>Chan 1 At Full Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Chan 1 At Full Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Chan 1 At Full #"</code></td>
                     </tr>
                     <tr>
                         <td>"1 Thru 10 at 50" / "1 to 10 50%"</td>
                         <td><code>Chan 1 Thru 10 At 50 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Chan 1 Thru 10 At 50 Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Chan 1 Thru 10 At 50 #"</code></td>
                     </tr>
                     <tr>
                         <td>"Channel 5 Out" / "5 Out"</td>
                         <td><code>Chan 5 Out Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Chan 5 Out Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Chan 5 Out #"</code></td>
                     </tr>
                     <tr>
                         <td>"Group 2 at 80" / "Group 2 80%"</td>
                         <td><code>Group 2 At 80 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Group 2 At 80 Enter"</code></td>
+                        <td><code>/eos/user/1/newcmd = "Group 2 At 80 #"</code></td>
                     </tr>
                     <tr>
                         <td>"Go" / "Next Cue"</td>
                         <td><code>Go (Master Playback)</code></td>
-                        <td><code>/eos/key/go</code></td>
+                        <td><code>/eos/user/1/key/go (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>"Stop" / "Back"</td>
-                        <td><code>Stop (Master Playback)</code></td>
-                        <td><code>/eos/key/stop</code></td>
+                        <td><code>Stop / Back</code></td>
+                        <td><code>/eos/user/1/key/stop (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>"Goto Cue 5" / "Jump to Cue 5"</td>
-                        <td><code>Goto Cue 5 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Goto Cue 5 Enter"</code></td>
+                        <td><code>Go_To_Cue 5 Enter</code></td>
+                        <td><code>/eos/user/1/newcmd = "Go_To_Cue 5 #"</code></td>
                     </tr>
                     <tr>
                         <td>"Rem Dim" / "Remainder Dim"</td>
-                        <td><code>Rem Dim Enter</code></td>
-                        <td><code>/eos/key/rem_dim</code></td>
+                        <td><code>Rem Dim</code></td>
+                        <td><code>/eos/user/1/key/rem_dim (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>"Sneak"</td>
                         <td><code>Sneak Enter</code></td>
-                        <td><code>/eos/key/sneak</code></td>
+                        <td><code>/eos/user/1/key/sneak (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>"Home"</td>
                         <td><code>Home Enter</code></td>
-                        <td><code>/eos/key/home</code></td>
+                        <td><code>/eos/user/1/key/home (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>"Next" / "Next Fixture"</td>
                         <td><code>Next</code></td>
-                        <td><code>/eos/key/next</code></td>
+                        <td><code>/eos/user/1/key/next (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
                         <td>"Last" / "Previous Fixture"</td>
                         <td><code>Last</code></td>
-                        <td><code>/eos/key/last</code></td>
+                        <td><code>/eos/user/1/key/last (1.0 ➔ 0.0)</code></td>
                     </tr>
                     <tr>
-                        <td>"Color Palette 3"</td>
-                        <td><code>Color Palette 3 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Color Palette 3 Enter"</code></td>
+                        <td>"Color Palette 3" (keeps selection)</td>
+                        <td><code>Color_Palette 3 Enter</code></td>
+                        <td><code>/eos/user/1/cmd = "Color_Palette 3 #"</code></td>
                     </tr>
                     <tr>
-                        <td>"Focus Palette 1"</td>
-                        <td><code>Focus Palette 1 Enter</code></td>
-                        <td><code>/eos/user/1/cmd = "Focus Palette 1 Enter"</code></td>
+                        <td>"Focus Palette 1" (keeps selection)</td>
+                        <td><code>Focus_Palette 1 Enter</code></td>
+                        <td><code>/eos/user/1/cmd = "Focus_Palette 1 #"</code></td>
                     </tr>
                 </table>
             </section>
 
-            <!-- 15. Troubleshooting & FAQ -->
+            <!-- 16. Troubleshooting & FAQ -->
             <section id="troubleshoot">
-                <h2>15. Troubleshooting & FAQ</h2>
+                <h2>16. Troubleshooting &amp; FAQ</h2>
 
                 <div class="warning-box">
-                    <h4>❓ Q1: Top bar shows "Disconnected from console" and buttons do not respond?</h4>
+                    <h4>❓ Q1: Top banner does not turn green ("TCP 3032 Sync") or keys do not respond?</h4>
                     <ul>
-                        <li><strong>Verify Console IP</strong>: Open Settings ⚙ and verify the Console IP (press <span class="kbd-key">About</span> on your Eos console to confirm its active IP).</li>
-                        <li><strong>Wi-Fi Subnet Check</strong>: Ensure your phone/PC and the console are on the same Wi-Fi subnet and that "AP Isolation" is disabled on the router.</li>
-                        <li><strong>Show Control Setting</strong>: Verify in Eos <code>Setup > System Settings > Show Control > OSC</code> that <code>OSC RX</code> and <code>OSC TX</code> are both <code>Enabled</code> on ports <code>8000 / 8001</code>.</li>
+                        <li><strong>Verify Console IP &amp; Subnet</strong>: Hold <span class="kbd-key">About</span> on your Eos console to verify its active IP, and make sure your device is on the same Wi-Fi/LAN subnet without router AP Isolation.</li>
+                        <li><strong>Verify Eos OSC Toggles</strong>: In Eos <code>Setup &gt; System Settings &gt; Show Control &gt; OSC</code>, verify <code>OSC RX</code> and <code>OSC TX</code> are <code>Enabled</code> (no mobile TX IP entry is needed for TCP 3032; if using UDP fallback, verify ports <code>8000 / 8001</code>).</li>
                     </ul>
                 </div>
 
                 <div class="info-box">
-                    <h4>❓ Q2: Voice input does not activate or requests microphone permission?</h4>
+                    <h4>❓ Q2: How does Direct Selects handle fixture selection when tapping Color Palettes?</h4>
                     <ul>
-                        <li><strong>Browser Microphone Permission</strong>: Allow microphone access when prompted by the browser.</li>
-                        <li><strong>HTTPS / Localhost Policy</strong>: Browsers require HTTPS for Web Speech API when accessing remote IP addresses. For mobile phones, install the included <strong>Android APK</strong> for fully native standalone speech recognition.</li>
+                        <li>Palette and Effect tiles (<strong>IP / FP / CP / BP / Preset / FX</strong>) purposefully use channel-preserving <code>/eos/cmd</code> routing so you can tap a <code>Group</code> tile (or select channels) first and then tap multiple palettes sequentially without losing your channel selection!</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h4>❓ Q3: How do I load fixtures or invert blade rotation in the Shutter Monitor?</h4>
+                    <ul>
+                        <li>Open <strong>SHUTTER &gt; ⚙️ Settings</strong> and tap <strong><code>🔄 Rescan Console</code></strong> (or <strong><code>🌐 Sync Desktop App</code></strong>) to populate all patched moving lights automatically.</li>
+                        <li>Set one fixture as a Baseline, tap <strong><code>⚙️ Configure Shutters</code></strong>, drag ABCD letters on the 4-quadrant dial to match physical blade entry sides, and toggle <code>CW / CCW</code> and <code>100% / 50%</code> stroke per blade.</li>
                     </ul>
                 </div>
 
                 <div class="tip-box">
-                    <h4>❓ Q3: How to run full-screen on Android or iPad / iPhone?</h4>
+                    <h4>❓ Q4: How do I run full-screen on Android phones or iPads / iPhones?</h4>
                     <ul>
-                        <li><strong>Android Devices</strong>: Run <code>install_to_phone.bat</code> to install <code>ETC_EOS_RFR.apk</code> directly via ADB for native experience.</li>
-                        <li><strong>iOS (iPad / iPhone)</strong>: Open the web address in Safari, tap the "Share" button, and select <strong>"Add to Home Screen"</strong> to run in landscape full-screen PWA mode without browser address bars.</li>
+                        <li><strong>Android</strong>: Install the native <code>ETC_EOS_RFR.apk</code> (via <code>install_to_phone.bat</code>) for standalone PC-free TCP 3032 connection and native audio streaming.</li>
+                        <li><strong>iOS (iPad / iPhone)</strong>: Open <code>http://[PC-IP]:8080</code> in Safari, tap Share → <strong>Add to Home Screen</strong>, or tap the top-right <code>⛶</code> Fullscreen button.</li>
                     </ul>
                 </div>
             </section>
@@ -1355,14 +1402,14 @@
 
         <!-- Footer -->
         <footer class="footer">
-            <p><strong>ETC EOS OSC RFR Controller</strong> · Professional Lighting Control System</p>
-            <p>Compatible with ETC Eos Apex, Gio, Ion Xe, Element 2, ETCnomad (OSC 1.0 Specification)</p>
-            <p class="copy">© 2026 ETC OSC RFR Project. All Rights Reserved.</p>
+            <p><strong>ETC EOS OSC RFR Controller</strong> · Professional Lighting Control &amp; Adaptive Shutter System</p>
+            <p>Compatible with ETC Eos Apex, Gio, Ion Xe, Element 2, ETCnomad (TCP 3032 OSC 1.0/1.1 &amp; UDP 8000/8001)</p>
+            <p class="copy">&copy; 2026 ETC OSC RFR Project. All Rights Reserved.</p>
         </footer>
     </div>
 
-    <!-- Back to top -->
-    <a href="#" class="back-to-top" title="Back to top">▲</a>
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" title="Back to Top">▲</a>
 </body>
 
 </html>
