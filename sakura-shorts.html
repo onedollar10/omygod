@@ -211,6 +211,10 @@
             const videoId = extractYouTubeId(ep.url);
             const t = uiText[lang];
 
+            isWide = Boolean(ep.wide);
+            document.getElementById("player-frame").classList.toggle("is-wide", isWide);
+            document.getElementById("btn-aspect").textContent = isWide ? t.aspectPortrait : t.aspectWide;
+
             document.getElementById("current-ep-badge").textContent = ep.ep;
             document.getElementById("latest-tag").style.display = currentIndex === episodes.length - 1 ? "inline-block" : "none";
             document.getElementById("latest-tag").textContent = t.latest;

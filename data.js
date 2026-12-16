@@ -289,7 +289,8 @@ const freeTools = [
             { ep: "EP13", url: "https://www.youtube.com/shorts/LG0456irHB8", title: "EP13 條燈梯居然沒電升不上去！" },
             { ep: "EP14", url: "https://www.youtube.com/shorts/wVOwWELLzs8", title: "EP14 控台上面綠色數字是幹什麼的？" },
             { ep: "EP15", url: "https://www.youtube.com/shorts/y5WYHBNOUnQ", title: "EP15 學長好久不見最近在忙什麼？綠燈一打秒變反派：我去兼差演毀滅博士了！" },
-            { ep: "EP16", url: "https://www.youtube.com/shorts/r8bsdOfHCls", title: "EP16 幫我看一下低點到了嗎？舞台地板順利停定，學長看手機秒崩潰：說好的地板低點呢——啊！" }
+            { ep: "EP16", url: "https://www.youtube.com/shorts/r8bsdOfHCls", title: "EP16 幫我看一下低點到了嗎？舞台地板順利停定，學長看手機秒崩潰：說好的地板低點呢——啊！" },
+            { ep: "MV", url: "https://youtu.be/1QiqOwAguuk", title: "MV《螢幕微光》官方完整版 1080P｜「白天為了生活消耗自己，夜晚是靈魂的秘密基地」", wide: true }
         ]
     },
     {
